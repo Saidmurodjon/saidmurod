@@ -4,6 +4,7 @@ import { useAdminAuth } from "./useAdminAuth";
 
 const NAV = [
   { to: "/admin/portfolio", label: "Portfolio" },
+  { to: "/admin/professions", label: "Professions" },
   { to: "/admin/messages", label: "Messages" },
 ];
 

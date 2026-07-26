@@ -17,7 +17,7 @@ export async function getAllPortfolioItems() {
 export interface PortfolioItemPatch {
   title?: string;
   description?: string;
-  category?: "developer" | "energy-audit" | "researcher" | "data-science" | "other";
+  category?: string;
   status?: "draft" | "published";
   techStack?: string[];
   demoUrl?: string | null;
@@ -39,7 +39,7 @@ export interface NewPortfolioItem {
   slug: string;
   title: string;
   description: string;
-  category: "developer" | "energy-audit" | "researcher" | "data-science" | "other";
+  category: string;
   techStack: string[];
   demoUrl?: string | null;
   githubUrl?: string | null;

@@ -15,6 +15,13 @@
       "when": 1785035942665,
       "tag": "0001_clear_goblin_queen",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1785047206464,
+      "tag": "0002_broad_the_call",
+      "breakpoints": true
     }
   ]
 }

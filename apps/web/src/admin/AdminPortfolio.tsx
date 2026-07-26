@@ -1,14 +1,12 @@
 import { useEffect, useState } from "react";
-import type { PortfolioCategory, PortfolioItem } from "@saidmurod/shared";
+import type { PortfolioItem, Profession } from "@saidmurod/shared";
 import { API_BASE_URL } from "../config";
-
-const CATEGORIES: PortfolioCategory[] = ["developer", "energy-audit", "researcher", "data-science", "other"];
 
 interface ProjectForm {
   slug: string;
   title: string;
   description: string;
-  category: PortfolioCategory;
+  category: string;
   techStack: string;
   demoUrl: string;
   githubUrl: string;
@@ -61,10 +59,12 @@ function ProjectFields({
   form,
   setForm,
   includeSlug,
+  professions,
 }: {
   form: ProjectForm;
   setForm: (form: ProjectForm) => void;
   includeSlug?: boolean;
+  professions: Profession[];
 }) {
   return (
     <div className="flex flex-col gap-3">
@@ -85,12 +85,13 @@ function ProjectFields({
         className={fieldClass}
       />
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value as PortfolioCategory })} className={fieldClass}>
-          {CATEGORIES.map((c) => (
-            <option key={c} value={c}>
-              {c}
+        <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className={fieldClass}>
+          {professions.map((p) => (
+            <option key={p.slug} value={p.slug}>
+              {p.title}
             </option>
           ))}
+          <option value="other">other</option>
         </select>
         <input
           value={form.techStack}
@@ -110,6 +111,7 @@ function ProjectFields({
 
 export function AdminPortfolio() {
   const [items, setItems] = useState<PortfolioItem[] | null>(null);
+  const [professions, setProfessions] = useState<Profession[]>([]);
   const [pendingId, setPendingId] = useState<number | "new" | null>(null);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [form, setForm] = useState<ProjectForm | null>(null);
@@ -126,6 +128,9 @@ export function AdminPortfolio() {
     fetch(`${API_BASE_URL}/api/admin/portfolio`, { credentials: "include" })
       .then((res) => res.json())
       .then((body: { data: PortfolioItem[] }) => setItems(body.data));
+    fetch(`${API_BASE_URL}/api/admin/professions`, { credentials: "include" })
+      .then((res) => res.json())
+      .then((body: { data: Profession[] }) => setProfessions(body.data));
   }, []);
 
   async function patchItem(id: number, patch: Record<string, unknown>) {
@@ -243,7 +248,7 @@ export function AdminPortfolio() {
 
       {creating && (
         <div className="mb-6 rounded-2xl bg-bg-raised p-4">
-          <ProjectFields form={newForm} setForm={setNewForm} includeSlug />
+          <ProjectFields form={newForm} setForm={setNewForm} includeSlug professions={professions} />
           <div className="mt-3 flex items-center gap-3">
             <button
               type="button"
@@ -333,7 +338,7 @@ export function AdminPortfolio() {
 
               {isEditing && form && (
                 <div className="mt-4 border-t border-line-soft pt-4">
-                  <ProjectFields form={form} setForm={setForm} />
+                  <ProjectFields form={form} setForm={setForm} professions={professions} />
                   <div className="mt-3 flex items-center gap-3">
                     <button
                       type="button"

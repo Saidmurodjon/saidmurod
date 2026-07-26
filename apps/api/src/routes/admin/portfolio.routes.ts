@@ -4,7 +4,10 @@ import { z } from "zod";
 import { listAllPortfolioItems, postPortfolioItem, patchPortfolioItem, removePortfolioItem } from "../../controllers/admin/portfolio.controller";
 import { requireAdminAuth } from "../../middlewares/requireAdminAuth";
 
-const category = z.enum(["developer", "energy-audit", "researcher", "data-science", "other"]);
+const category = z
+  .string()
+  .min(1)
+  .regex(/^[a-z0-9-]+$/, "category: only lowercase letters, numbers and hyphens");
 
 const createSchema = z.object({
   slug: z

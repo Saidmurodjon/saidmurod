@@ -1,11 +1,12 @@
 import { useState } from "react";
-import type { PortfolioCategory } from "@saidmurod/shared";
 import { PageShell } from "../components/PageShell";
 import { useLocale } from "../i18n/LocaleContext";
 import { usePortfolio } from "../hooks/usePortfolio";
+import { useProfessions } from "../hooks/useProfessions";
 
-const FILTERS: { value: PortfolioCategory | "all"; labelKey: string }[] = [
-  { value: "all", labelKey: "portfolio.filterAll" },
+// Static fallback pills shown while /api/professions hasn't resolved yet
+// (same fallback pattern as Portfolio.tsx / Professions.tsx).
+const FALLBACK_FILTERS: { value: string; labelKey: string }[] = [
   { value: "developer", labelKey: "professions.developer.title" },
   { value: "energy-audit", labelKey: "professions.energyAudit.title" },
   { value: "researcher", labelKey: "professions.researcher.title" },
@@ -15,7 +16,13 @@ const FILTERS: { value: PortfolioCategory | "all"; labelKey: string }[] = [
 export function PortfolioPage() {
   const { t } = useLocale();
   const { items, loading } = usePortfolio();
-  const [filter, setFilter] = useState<PortfolioCategory | "all">("all");
+  const { professions } = useProfessions();
+  const [filter, setFilter] = useState<string>("all");
+
+  const filters =
+    professions && professions.length > 0
+      ? professions.map((p) => ({ value: p.slug, label: p.title }))
+      : FALLBACK_FILTERS.map((f) => ({ value: f.value, label: t(f.labelKey) }));
 
   const filtered = (items ?? []).filter((item) => filter === "all" || item.category === filter);
 
@@ -25,7 +32,16 @@ export function PortfolioPage() {
         <h1 className="text-4xl font-medium tracking-tight text-ink sm:text-5xl">{t("portfolio.pageTitle")}</h1>
 
         <div className="mt-8 flex flex-wrap gap-2">
-          {FILTERS.map((f) => (
+          <button
+            type="button"
+            onClick={() => setFilter("all")}
+            className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+              filter === "all" ? "bg-accent text-[var(--pill-primary-ink)]" : "bg-bg-raised text-muted hover:text-ink"
+            }`}
+          >
+            {t("portfolio.filterAll")}
+          </button>
+          {filters.map((f) => (
             <button
               key={f.value}
               type="button"
@@ -34,7 +50,7 @@ export function PortfolioPage() {
                 filter === f.value ? "bg-accent text-[var(--pill-primary-ink)]" : "bg-bg-raised text-muted hover:text-ink"
               }`}
             >
-              {t(f.labelKey)}
+              {f.label}
             </button>
           ))}
         </div>

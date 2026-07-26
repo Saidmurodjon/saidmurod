@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useLocale } from "../i18n/LocaleContext";
 import { useReveal } from "../hooks/useReveal";
-import { PROFESSION_SLUGS } from "../data/professions";
+import { useProfessions } from "../hooks/useProfessions";
+import { professionIconPath } from "../data/professionIcons";
 
 function ProfessionCard({
   icon,
@@ -42,9 +43,45 @@ function ProfessionCard({
 
 const iconProps = { viewBox: "0 0 24 24", className: "h-[19px] w-[19px] stroke-accent fill-none", strokeWidth: 1.7 };
 
+// Static content shown until /api/professions has published rows (same
+// fallback pattern Portfolio.tsx uses with FALLBACK_ITEMS).
+const FALLBACK_KEYS = ["developer", "energyAudit", "researcher", "dataScience"] as const;
+const FALLBACK_ICON: Record<(typeof FALLBACK_KEYS)[number], string> = {
+  developer: "code",
+  energyAudit: "bolt",
+  researcher: "book",
+  dataScience: "chart",
+};
+const FALLBACK_SLUG: Record<(typeof FALLBACK_KEYS)[number], string> = {
+  developer: "developer",
+  energyAudit: "energy-audit",
+  researcher: "researcher",
+  dataScience: "data-science",
+};
+
 export function Professions() {
   const { t, locale } = useLocale();
+  const { professions } = useProfessions();
   const base = `/${locale}/professions`;
+
+  const items =
+    professions && professions.length > 0
+      ? professions.map((p, i) => ({
+          key: p.slug,
+          delay: i * 0.08,
+          title: p.title,
+          desc: p.shortDescription,
+          to: `${base}/${p.slug}`,
+          icon: professionIconPath(p.icon),
+        }))
+      : FALLBACK_KEYS.map((key, i) => ({
+          key,
+          delay: i * 0.08,
+          title: t(`professions.${key}.title`),
+          desc: t(`professions.${key}.desc`),
+          to: `${base}/${FALLBACK_SLUG[key]}`,
+          icon: professionIconPath(FALLBACK_ICON[key]),
+        }));
 
   return (
     <section id="professions" className="py-14 sm:py-20 md:py-24">
@@ -56,57 +93,17 @@ export function Professions() {
           </a>
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <ProfessionCard
-            delay={0}
-            detailsLabel={t("professions.details")}
-            title={t("professions.developer.title")}
-            desc={t("professions.developer.desc")}
-            to={`${base}/${PROFESSION_SLUGS.developer}`}
-            icon={
-              <svg {...iconProps}>
-                <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12" />
-              </svg>
-            }
-          />
-          <ProfessionCard
-            delay={0.08}
-            detailsLabel={t("professions.details")}
-            title={t("professions.energyAudit.title")}
-            desc={t("professions.energyAudit.desc")}
-            to={`${base}/${PROFESSION_SLUGS.energyAudit}`}
-            icon={
-              <svg {...iconProps}>
-                <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
-              </svg>
-            }
-          />
-          <ProfessionCard
-            delay={0.16}
-            detailsLabel={t("professions.details")}
-            title={t("professions.researcher.title")}
-            desc={t("professions.researcher.desc")}
-            to={`${base}/${PROFESSION_SLUGS.researcher}`}
-            icon={
-              <svg {...iconProps}>
-                <path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5V6.5A2.5 2.5 0 016.5 4H20v15" />
-              </svg>
-            }
-          />
-          <ProfessionCard
-            delay={0.24}
-            detailsLabel={t("professions.details")}
-            title={t("professions.dataScience.title")}
-            desc={t("professions.dataScience.desc")}
-            to={`${base}/${PROFESSION_SLUGS.dataScience}`}
-            icon={
-              <svg {...iconProps}>
-                <circle cx="6" cy="18" r="2" />
-                <circle cx="18" cy="6" r="2" />
-                <circle cx="18" cy="18" r="2" />
-                <path d="M8 18h8M7.4 16.6L16.6 7.4" />
-              </svg>
-            }
-          />
+          {items.map((item) => (
+            <ProfessionCard
+              key={item.key}
+              delay={item.delay}
+              detailsLabel={t("professions.details")}
+              title={item.title}
+              desc={item.desc}
+              to={item.to}
+              icon={<svg {...iconProps}>{item.icon}</svg>}
+            />
+          ))}
         </div>
       </div>
     </section>

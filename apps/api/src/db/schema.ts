@@ -16,6 +16,28 @@ export const portfolioItems = pgTable("portfolio_items", {
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });
 
+// A "profession" is one of the disciplines shown on the home page and as a
+// filter on /portfolio (e.g. Full-stack developer, Energy auditor). Fully
+// admin-managed: title/description/icon for the card+pill, plus the detail
+// page content (intro, skills, optional note and CTA button).
+export const professions = pgTable("professions", {
+  id: serial("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  title: text("title").notNull(),
+  shortDescription: text("short_description").notNull(),
+  icon: text("icon").notNull().default("code"),
+  detailIntro: text("detail_intro").notNull(),
+  skillsLabel: text("skills_label"),
+  skills: text("skills").array().notNull().default([]),
+  note: text("note"),
+  ctaLabel: text("cta_label"),
+  ctaPath: text("cta_path"),
+  status: text("status").notNull().default("draft"),
+  sortOrder: integer("sort_order").notNull().default(0),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
 export const publications = pgTable("publications", {
   id: serial("id").primaryKey(),
   title: text("title").notNull(),

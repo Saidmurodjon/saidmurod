@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useParams } from "react-router-dom";
 import { ThemeProvider } from "./theme/ThemeContext";
 import { LocaleProvider } from "./i18n/LocaleContext";
 import { LocaleLayout } from "./i18n/LocaleLayout";
@@ -11,8 +11,13 @@ import { ContactPage } from "./routes/ContactPage";
 import { AdminLogin } from "./admin/AdminLogin";
 import { AdminLayout } from "./admin/AdminLayout";
 import { AdminPortfolio } from "./admin/AdminPortfolio";
+import { AdminProfessions } from "./admin/AdminProfessions";
 import { AdminMessages } from "./admin/AdminMessages";
-import { PROFESSION_SLUGS } from "./data/professions";
+
+function ProfessionPageRoute() {
+  const { slug } = useParams<{ slug: string }>();
+  return <ProfessionPage slug={slug ?? ""} />;
+}
 
 export default function App() {
   return (
@@ -25,10 +30,7 @@ export default function App() {
             <Route path="/:locale" element={<LocaleLayout />}>
               <Route index element={<Home />} />
               <Route path="about" element={<About />} />
-              <Route path={`professions/${PROFESSION_SLUGS.developer}`} element={<ProfessionPage professionKey="developer" />} />
-              <Route path={`professions/${PROFESSION_SLUGS.energyAudit}`} element={<ProfessionPage professionKey="energyAudit" />} />
-              <Route path={`professions/${PROFESSION_SLUGS.researcher}`} element={<ProfessionPage professionKey="researcher" />} />
-              <Route path={`professions/${PROFESSION_SLUGS.dataScience}`} element={<ProfessionPage professionKey="dataScience" />} />
+              <Route path="professions/:slug" element={<ProfessionPageRoute />} />
               <Route path="portfolio" element={<PortfolioPage />} />
               <Route path="research" element={<ResearchPage />} />
               <Route path="contact" element={<ContactPage />} />
@@ -40,6 +42,14 @@ export default function App() {
               element={
                 <AdminLayout>
                   <AdminPortfolio />
+                </AdminLayout>
+              }
+            />
+            <Route
+              path="/admin/professions"
+              element={
+                <AdminLayout>
+                  <AdminProfessions />
                 </AdminLayout>
               }
             />
