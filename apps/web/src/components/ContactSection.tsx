@@ -1,15 +1,23 @@
 import { Link } from "react-router-dom";
 import { useLocale } from "../i18n/LocaleContext";
+import { useContactChannels } from "../hooks/useContactChannels";
 import { contactIcon } from "../data/contactIcons";
 
-const QUICK_CHANNELS = [
-  { key: "email", href: "mailto:info@saidmurod.com", label: "info@saidmurod.com" },
-  { key: "telegram", href: "https://t.me/saidmurod_hamdam", label: "Telegram" },
-  { key: "github", href: "https://github.com/Saidmurodjon", label: "GitHub" },
+// Shown only while /api/contact-channels hasn't resolved yet.
+const FALLBACK_QUICK_CHANNELS = [
+  { key: "email", iconKey: "email", href: "mailto:info@saidmurod.com", value: "info@saidmurod.com" },
+  { key: "telegram", iconKey: "telegram", href: "https://t.me/saidmurod_hamdam", value: "Telegram" },
+  { key: "github", iconKey: "github", href: "https://github.com/Saidmurodjon", value: "GitHub" },
 ];
 
 export function ContactSection() {
   const { t, locale } = useLocale();
+  const { channels } = useContactChannels();
+
+  const quickChannels =
+    channels && channels.length > 0
+      ? channels.slice(0, 3).map((c) => ({ key: String(c.id), iconKey: c.iconKey, href: c.href, value: c.value }))
+      : FALLBACK_QUICK_CHANNELS;
 
   return (
     <section id="contact" className="py-14 sm:py-20 md:py-24">
@@ -26,18 +34,18 @@ export function ContactSection() {
             {t("hero.ctaContact")}
           </Link>
           <div className="flex gap-2">
-            {QUICK_CHANNELS.map((c) => (
+            {quickChannels.map((c) => (
               <a
                 key={c.key}
                 href={c.href}
-                target={c.key === "email" ? undefined : "_blank"}
-                rel={c.key === "email" ? undefined : "noreferrer"}
-                aria-label={c.label}
-                title={c.label}
+                target={c.iconKey === "email" ? undefined : "_blank"}
+                rel={c.iconKey === "email" ? undefined : "noreferrer"}
+                aria-label={c.value}
+                title={c.value}
                 className="flex h-11 w-11 items-center justify-center rounded-full border border-line-soft text-ink transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent"
               >
                 <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] stroke-current fill-none" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-                  {contactIcon(c.key)}
+                  {contactIcon(c.iconKey)}
                 </svg>
               </a>
             ))}

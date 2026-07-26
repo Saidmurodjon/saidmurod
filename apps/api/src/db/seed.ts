@@ -1,7 +1,7 @@
 // Seeds the curated projects/publications from SAHIFALAR.md (sections 3.1
 // and 5). Run with: bun run db:seed
 import { getDb } from "./client";
-import { portfolioItems, professions, publications, researchProfile, researchProfileLinks, educationStages } from "./schema";
+import { portfolioItems, professions, publications, researchProfile, researchProfileLinks, educationStages, contactChannels } from "./schema";
 
 async function seed() {
   const db = getDb();
@@ -293,6 +293,46 @@ async function seed() {
       },
     ])
     .onConflictDoNothing({ target: educationStages.slug });
+
+  await db
+    .insert(contactChannels)
+    .values([
+      { iconKey: "email", group: "direct", value: "info@saidmurod.com", href: "mailto:info@saidmurod.com", status: "published", sortOrder: 1 },
+      { iconKey: "phone", group: "direct", value: "+998 91 131 20 71", href: "tel:+998911312071", status: "published", sortOrder: 2 },
+      {
+        iconKey: "telegram",
+        group: "direct",
+        value: "@saidmurod_hamdam",
+        href: "https://t.me/saidmurod_hamdam",
+        status: "published",
+        sortOrder: 3,
+      },
+      {
+        iconKey: "github",
+        group: "social",
+        value: "GitHub",
+        href: "https://github.com/Saidmurodjon",
+        status: "published",
+        sortOrder: 4,
+      },
+      {
+        iconKey: "linkedin",
+        group: "social",
+        value: "LinkedIn",
+        href: "https://www.linkedin.com/in/saidmurodjon/",
+        status: "published",
+        sortOrder: 5,
+      },
+      {
+        iconKey: "instagram",
+        group: "social",
+        value: "Instagram",
+        href: "https://www.instagram.com/saidmurodjon.khamdamov/",
+        status: "published",
+        sortOrder: 6,
+      },
+    ])
+    .onConflictDoNothing({ target: contactChannels.iconKey });
 
   console.log("Seed complete.");
 }

@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 
-// Fixed set of contact/social channel icons — unlike skillIcon/profileLinkIcon
-// these aren't matched against free text (the channels are hardcoded in
-// Footer.tsx/ContactPage.tsx, not admin-entered), so a plain keyed record is
-// enough. Most are simplified line-art marks matching the site's existing
-// icon language; GitHub/LinkedIn are recognisable brand glyphs (filled,
-// since a stroke rendering of the octocat silhouette doesn't read cleanly
-// at icon size) used only to identify the outbound link, not as branding.
+// Fixed set of contact/social channel icons, selected by key from
+// contact_channels.icon_key (admin picks one from this exact set via a
+// <select> in AdminContactChannels.tsx — unlike skillIcon/profileLinkIcon
+// there's no free-text keyword matching, since the channel types are known
+// in advance). Most are simplified line-art marks matching the site's
+// existing icon language; GitHub/LinkedIn are recognisable brand glyphs
+// (filled, since a stroke rendering of the octocat silhouette doesn't read
+// cleanly at icon size) used only to identify the outbound link.
 export const CONTACT_ICON_PATHS: Record<string, ReactNode> = {
   email: (
     <>
@@ -38,6 +39,8 @@ export const CONTACT_ICON_PATHS: Record<string, ReactNode> = {
     </>
   ),
 };
+
+export const CONTACT_ICON_KEYS = Object.keys(CONTACT_ICON_PATHS);
 
 export function contactIcon(key: string): ReactNode {
   return CONTACT_ICON_PATHS[key] ?? null;

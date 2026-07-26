@@ -2,21 +2,29 @@ import { useState, type FormEvent } from "react";
 import { PageShell } from "../components/PageShell";
 import { useLocale } from "../i18n/LocaleContext";
 import { API_BASE_URL } from "../config";
+import { useContactChannels } from "../hooks/useContactChannels";
 import { contactIcon } from "../data/contactIcons";
 
 type Status = "idle" | "sending" | "success" | "error";
 
-// Same contact details as Footer.tsx — proper nouns/identifiers, not
-// localized (same convention as research profile links).
-const SOCIAL_CHANNELS = [
-  { key: "github", label: "GitHub", href: "https://github.com/Saidmurodjon" },
-  { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/saidmurodjon/" },
-  { key: "instagram", label: "Instagram", href: "https://www.instagram.com/saidmurodjon.khamdamov/" },
+// Shown only while /api/contact-channels hasn't resolved yet (loading, or
+// the API isn't seeded) — same fallback pattern as Professions.tsx.
+const FALLBACK_CHANNELS = [
+  { key: "email", group: "direct" as const, iconKey: "email", value: "info@saidmurod.com", href: "mailto:info@saidmurod.com" },
+  { key: "phone", group: "direct" as const, iconKey: "phone", value: "+998 91 131 20 71", href: "tel:+998911312071" },
+  { key: "telegram", group: "direct" as const, iconKey: "telegram", value: "@saidmurod_hamdam", href: "https://t.me/saidmurod_hamdam" },
+  { key: "github", group: "social" as const, iconKey: "github", value: "GitHub", href: "https://github.com/Saidmurodjon" },
+  { key: "linkedin", group: "social" as const, iconKey: "linkedin", value: "LinkedIn", href: "https://www.linkedin.com/in/saidmurodjon/" },
+  { key: "instagram", group: "social" as const, iconKey: "instagram", value: "Instagram", href: "https://www.instagram.com/saidmurodjon.khamdamov/" },
 ];
 
-function ChannelIcon({ iconKey, className }: { iconKey: string; className?: string }) {
+// Channels the card copies to the clipboard on click instead of navigating
+// (email/phone) — everything else (Telegram, social) opens as a link.
+const COPYABLE_ICON_KEYS = new Set(["email", "phone"]);
+
+function ChannelIcon({ iconKey, className }: { iconKey: string; className: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={className ?? "h-[18px] w-[18px] stroke-current fill-none"} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" className={className} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
       {contactIcon(iconKey)}
     </svg>
   );
@@ -24,7 +32,7 @@ function ChannelIcon({ iconKey, className }: { iconKey: string; className?: stri
 
 function CopyIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4 stroke-current fill-none" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 stroke-current fill-none" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
       <rect x="9" y="9" width="12" height="12" rx="2" />
       <path d="M5 15V5a2 2 0 012-2h10" />
     </svg>
@@ -33,64 +41,70 @@ function CopyIcon() {
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4 stroke-current fill-none" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 stroke-current fill-none" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
       <path d="M20 6L9 17l-5-5" />
     </svg>
   );
 }
 
-// One row in the "direct contact" card list — either copies its value to
-// the clipboard (email/phone) or opens an external link (Telegram).
-function ChannelCard({
+// Compact row: sub-label (direct channels only) + value, with a trailing
+// copy/check icon for email+phone or an arrow for everything that links out.
+function ChannelRow({
   iconKey,
   sublabel,
   value,
-  action,
+  href,
+  copyable,
+  copied,
+  copiedLabel,
+  onCopy,
 }: {
   iconKey: string;
-  sublabel: string;
+  sublabel: string | null;
   value: string;
-  action: { type: "copy"; onCopy: () => void; copied: boolean; copiedLabel: string } | { type: "link"; href: string };
+  href: string;
+  copyable: boolean;
+  copied: boolean;
+  copiedLabel: string;
+  onCopy: () => void;
 }) {
   const cardClass =
-    "group flex w-full items-center gap-3 rounded-2xl border border-line-soft bg-bg-raised p-3.5 text-left no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--shadow)]";
+    "group flex w-full items-center gap-2.5 rounded-xl border border-line-soft bg-bg-raised px-3 py-2 text-left no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--shadow)]";
 
   const body = (
     <>
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-[var(--pill-primary-ink)] transition-transform duration-300 group-hover:scale-110">
-        <ChannelIcon iconKey={iconKey} />
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-[var(--pill-primary-ink)] transition-transform duration-300 group-hover:scale-110">
+        <ChannelIcon iconKey={iconKey} className="h-3.5 w-3.5 stroke-current fill-none" />
       </span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-[0.7rem] font-medium uppercase tracking-wide text-muted">{sublabel}</span>
-        <span className="block truncate text-sm font-semibold text-ink">
-          {action.type === "copy" && action.copied ? action.copiedLabel : value}
-        </span>
+      <span className="min-w-0 flex-1 leading-tight">
+        {sublabel && <span className="block text-[0.65rem] font-medium uppercase tracking-wide text-muted">{sublabel}</span>}
+        <span className="block truncate text-[0.83rem] font-medium text-ink">{copied ? copiedLabel : value}</span>
       </span>
       <span className="shrink-0 text-muted transition-colors group-hover:text-accent">
-        {action.type === "copy" ? (
-          action.copied ? (
+        {copyable ? (
+          copied ? (
             <CheckIcon />
           ) : (
             <CopyIcon />
           )
         ) : (
-          <span className="inline-block transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+          <span className="inline-block text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
         )}
       </span>
     </>
   );
 
-  if (action.type === "link") {
+  if (copyable) {
     return (
-      <a href={action.href} target="_blank" rel="noreferrer" className={cardClass}>
+      <button type="button" onClick={onCopy} className={cardClass}>
         {body}
-      </a>
+      </button>
     );
   }
   return (
-    <button type="button" onClick={action.onCopy} className={cardClass}>
+    <a href={href} target="_blank" rel="noreferrer" className={cardClass}>
       {body}
-    </button>
+    </a>
   );
 }
 
@@ -98,6 +112,21 @@ export function ContactPage() {
   const { t } = useLocale();
   const [status, setStatus] = useState<Status>("idle");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const { channels } = useContactChannels();
+
+  const sublabelKey: Record<string, string> = {
+    email: t("contact.channels.emailLabel"),
+    phone: t("contact.channels.phoneLabel"),
+    telegram: t("contact.channels.telegramLabel"),
+  };
+
+  const displayChannels =
+    channels && channels.length > 0
+      ? channels.map((c) => ({ key: String(c.id), group: c.group, iconKey: c.iconKey, value: c.value, href: c.href }))
+      : FALLBACK_CHANNELS;
+
+  const directChannels = displayChannels.filter((c) => c.group === "direct");
+  const socialChannels = displayChannels.filter((c) => c.group === "social");
 
   function copyValue(key: string, value: string) {
     navigator.clipboard.writeText(value).then(() => {
@@ -139,7 +168,7 @@ export function ContactPage() {
         <h1 className="text-4xl font-medium tracking-tight text-ink sm:text-5xl">{t("contact.title")}</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{t("contact.lede")}</p>
 
-        <div className="mt-9 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_320px]">
+        <div className="mt-9 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_280px]">
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <input name="name" required placeholder={t("contact.form.name")} className={fieldClass} />
             <input type="email" name="email" required placeholder={t("contact.form.email")} className={fieldClass} />
@@ -167,63 +196,48 @@ export function ContactPage() {
             {status === "error" && <p className="text-sm text-[var(--pulse)]">{t("contact.form.error")}</p>}
           </form>
 
-          <div className="flex flex-col gap-6">
-            <div>
-              <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">{t("footer.contact")}</h2>
-              <div className="flex flex-col gap-2.5">
-                <ChannelCard
-                  iconKey="email"
-                  sublabel={t("contact.channels.emailLabel")}
-                  value="info@saidmurod.com"
-                  action={{
-                    type: "copy",
-                    onCopy: () => copyValue("email", "info@saidmurod.com"),
-                    copied: copiedKey === "email",
-                    copiedLabel: t("contact.channels.copied"),
-                  }}
-                />
-                <ChannelCard
-                  iconKey="phone"
-                  sublabel={t("contact.channels.phoneLabel")}
-                  value="+998 91 131 20 71"
-                  action={{
-                    type: "copy",
-                    onCopy: () => copyValue("phone", "+998911312071"),
-                    copied: copiedKey === "phone",
-                    copiedLabel: t("contact.channels.copied"),
-                  }}
-                />
-                <ChannelCard
-                  iconKey="telegram"
-                  sublabel={t("contact.channels.telegramLabel")}
-                  value="@saidmurod_hamdam"
-                  action={{ type: "link", href: "https://t.me/saidmurod_hamdam" }}
-                />
+          <div className="flex flex-col gap-5">
+            {directChannels.length > 0 && (
+              <div>
+                <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">{t("footer.contact")}</h2>
+                <div className="flex flex-col gap-1.5">
+                  {directChannels.map((c) => (
+                    <ChannelRow
+                      key={c.key}
+                      iconKey={c.iconKey}
+                      sublabel={sublabelKey[c.iconKey] ?? null}
+                      value={c.value}
+                      href={c.href}
+                      copyable={COPYABLE_ICON_KEYS.has(c.iconKey)}
+                      copied={copiedKey === c.key}
+                      copiedLabel={t("contact.channels.copied")}
+                      onCopy={() => copyValue(c.key, c.value)}
+                    />
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
-            <div>
-              <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">{t("footer.social")}</h2>
-              <div className="flex flex-col gap-2.5">
-                {SOCIAL_CHANNELS.map((c) => (
-                  <a
-                    key={c.key}
-                    href={c.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group flex items-center gap-3 rounded-2xl border border-line-soft bg-bg-raised p-3 no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--shadow)]"
-                  >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-bg text-ink transition-colors group-hover:text-accent">
-                      <ChannelIcon iconKey={c.key} className="h-4 w-4 stroke-current fill-none" />
-                    </span>
-                    <span className="flex-1 text-sm font-medium text-ink">{c.label}</span>
-                    <span className="shrink-0 text-muted transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent">
-                      ↗
-                    </span>
-                  </a>
-                ))}
+            {socialChannels.length > 0 && (
+              <div>
+                <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">{t("footer.social")}</h2>
+                <div className="flex flex-col gap-1.5">
+                  {socialChannels.map((c) => (
+                    <ChannelRow
+                      key={c.key}
+                      iconKey={c.iconKey}
+                      sublabel={null}
+                      value={c.value}
+                      href={c.href}
+                      copyable={false}
+                      copied={false}
+                      copiedLabel=""
+                      onCopy={() => {}}
+                    />
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </div>

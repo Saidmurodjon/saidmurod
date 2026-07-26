@@ -129,6 +129,27 @@ export const educationStages = pgTable("education_stages", {
   sortOrder: integer("sort_order").notNull().default(0),
 });
 
+// Email/phone/Telegram/GitHub/LinkedIn/Instagram etc. shown on /contact,
+// the home contact teaser and the footer — single source of truth so
+// admin can publish/unpublish/reorder/edit them from one place instead
+// of them being hardcoded in three components. `iconKey` must match one
+// of the keys in data/contactIcons.tsx (validated in the admin route,
+// not the DB) so the frontend knows which glyph to render. `group`
+// splits the list into the two sections shown on /contact ("direct" —
+// email/phone/Telegram — vs "social" — GitHub/LinkedIn/Instagram).
+export const contactChannels = pgTable("contact_channels", {
+  id: serial("id").primaryKey(),
+  // Unique so the seed script's onConflictDoNothing is actually
+  // idempotent (see the publications.title comment above for the bug
+  // this exact omission caused there).
+  iconKey: text("icon_key").notNull().unique(),
+  group: text("group").notNull().default("direct"),
+  value: text("value").notNull(),
+  href: text("href").notNull(),
+  status: text("status").notNull().default("draft"),
+  sortOrder: integer("sort_order").notNull().default(0),
+});
+
 export const contactMessages = pgTable("contact_messages", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),

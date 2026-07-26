@@ -1,0 +1,1 @@
+ALTER TABLE "contact_channels" ADD CONSTRAINT "contact_channels_icon_key_unique" UNIQUE("icon_key");

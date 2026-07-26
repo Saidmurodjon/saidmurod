@@ -57,6 +57,16 @@ const NAV = [
     ),
   },
   {
+    to: "/admin/contact-info",
+    label: "Contact info",
+    icon: (
+      <svg {...iconProps}>
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="M3 7l9 6 9-6" />
+      </svg>
+    ),
+  },
+  {
     to: "/admin/messages",
     label: "Messages",
     icon: (

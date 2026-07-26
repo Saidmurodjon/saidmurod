@@ -1,7 +1,30 @@
 import { useLocale } from "../i18n/LocaleContext";
+import { useContactChannels } from "../hooks/useContactChannels";
+
+// Shown only while /api/contact-channels hasn't resolved yet.
+const FALLBACK_DIRECT = [
+  { key: "email", href: "mailto:info@saidmurod.com", value: "info@saidmurod.com" },
+  { key: "phone", href: "tel:+998911312071", value: "+998 91 131 20 71" },
+  { key: "telegram", href: "https://t.me/saidmurod_hamdam", value: "Telegram" },
+];
+const FALLBACK_SOCIAL = [
+  { key: "github", href: "https://github.com/Saidmurodjon", value: "GitHub" },
+  { key: "linkedin", href: "https://www.linkedin.com/in/saidmurodjon/", value: "LinkedIn" },
+  { key: "instagram", href: "https://www.instagram.com/saidmurodjon.khamdamov/", value: "Instagram" },
+];
 
 export function Footer() {
   const { t } = useLocale();
+  const { channels } = useContactChannels();
+
+  const directLinks =
+    channels && channels.length > 0
+      ? channels.filter((c) => c.group === "direct").map((c) => ({ key: String(c.id), href: c.href, value: c.value }))
+      : FALLBACK_DIRECT;
+  const socialLinks =
+    channels && channels.length > 0
+      ? channels.filter((c) => c.group === "social").map((c) => ({ key: String(c.id), href: c.href, value: c.value }))
+      : FALLBACK_SOCIAL;
 
   return (
     <footer className="border-t border-line-soft py-11">
@@ -11,30 +34,19 @@ export function Footer() {
           <div className="flex flex-wrap gap-12">
             <div>
               <h4 className="mb-3 text-xs font-semibold text-muted">{t("footer.contact")}</h4>
-              <a href="mailto:info@saidmurod.com" className="mb-2 block text-sm text-ink no-underline hover:text-accent">
-                info@saidmurod.com
-              </a>
-              <a href="tel:+998911312071" className="mb-2 block text-sm text-ink no-underline hover:text-accent">
-                +998 91 131 20 71
-              </a>
-              <a href="https://t.me/saidmurod_hamdam" className="mb-2 block text-sm text-ink no-underline hover:text-accent">
-                Telegram
-              </a>
+              {directLinks.map((c) => (
+                <a key={c.key} href={c.href} className="mb-2 block text-sm text-ink no-underline hover:text-accent">
+                  {c.value}
+                </a>
+              ))}
             </div>
             <div>
               <h4 className="mb-3 text-xs font-semibold text-muted">{t("footer.social")}</h4>
-              <a href="https://github.com/Saidmurodjon" className="mb-2 block text-sm text-ink no-underline hover:text-accent">
-                GitHub
-              </a>
-              <a href="https://www.linkedin.com/in/saidmurodjon/" className="mb-2 block text-sm text-ink no-underline hover:text-accent">
-                LinkedIn
-              </a>
-              <a
-                href="https://www.instagram.com/saidmurodjon.khamdamov/"
-                className="mb-2 block text-sm text-ink no-underline hover:text-accent"
-              >
-                Instagram
-              </a>
+              {socialLinks.map((c) => (
+                <a key={c.key} href={c.href} className="mb-2 block text-sm text-ink no-underline hover:text-accent">
+                  {c.value}
+                </a>
+              ))}
             </div>
             <div>
               <h4 className="mb-3 text-xs font-semibold text-muted">{t("footer.research")}</h4>
