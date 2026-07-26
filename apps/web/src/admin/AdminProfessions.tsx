@@ -23,9 +23,9 @@ interface ProfessionForm {
   skillsLabelUz: string;
   skillsLabelEn: string;
   skillsLabelRu: string;
-  skillsUz: string;
-  skillsEn: string;
-  skillsRu: string;
+  skillsUz: string[];
+  skillsEn: string[];
+  skillsRu: string[];
   noteUz: string;
   noteEn: string;
   noteRu: string;
@@ -51,9 +51,9 @@ const EMPTY_FORM: ProfessionForm = {
   skillsLabelUz: "",
   skillsLabelEn: "",
   skillsLabelRu: "",
-  skillsUz: "",
-  skillsEn: "",
-  skillsRu: "",
+  skillsUz: [],
+  skillsEn: [],
+  skillsRu: [],
   noteUz: "",
   noteEn: "",
   noteRu: "",
@@ -80,9 +80,9 @@ function toForm(item: ProfessionRecord): ProfessionForm {
     skillsLabelUz: item.skillsLabelUz ?? "",
     skillsLabelEn: item.skillsLabelEn ?? "",
     skillsLabelRu: item.skillsLabelRu ?? "",
-    skillsUz: item.skillsUz.join(", "),
-    skillsEn: item.skillsEn.join(", "),
-    skillsRu: item.skillsRu.join(", "),
+    skillsUz: item.skillsUz,
+    skillsEn: item.skillsEn,
+    skillsRu: item.skillsRu,
     noteUz: item.noteUz ?? "",
     noteEn: item.noteEn ?? "",
     noteRu: item.noteRu ?? "",
@@ -90,13 +90,6 @@ function toForm(item: ProfessionRecord): ProfessionForm {
     ctaLabelEn: item.ctaLabelEn ?? "",
     ctaLabelRu: item.ctaLabelRu ?? "",
   };
-}
-
-function splitSkills(value: string): string[] {
-  return value
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
 }
 
 function toPayload(form: ProfessionForm) {
@@ -116,9 +109,9 @@ function toPayload(form: ProfessionForm) {
     skillsLabelUz: form.skillsLabelUz.trim() || null,
     skillsLabelEn: form.skillsLabelEn.trim() || null,
     skillsLabelRu: form.skillsLabelRu.trim() || null,
-    skillsUz: splitSkills(form.skillsUz),
-    skillsEn: splitSkills(form.skillsEn),
-    skillsRu: splitSkills(form.skillsRu),
+    skillsUz: form.skillsUz,
+    skillsEn: form.skillsEn,
+    skillsRu: form.skillsRu,
     noteUz: form.noteUz.trim() || null,
     noteEn: form.noteEn.trim() || null,
     noteRu: form.noteRu.trim() || null,
@@ -131,6 +124,62 @@ function toPayload(form: ProfessionForm) {
 const fieldClass =
   "w-full rounded-xl border border-line-soft bg-bg px-3.5 py-2.5 text-sm text-ink outline-none placeholder:text-muted focus:border-accent";
 
+// Add/remove chip editor for one locale's skill list — types a skill,
+// Enter (or "Add") appends it as a chip; each chip has its own × to remove.
+function SkillEditor({ skills, onChange }: { skills: string[]; onChange: (skills: string[]) => void }) {
+  const [draft, setDraft] = useState("");
+
+  function addSkill() {
+    const value = draft.trim();
+    if (value && !skills.includes(value)) {
+      onChange([...skills, value]);
+    }
+    setDraft("");
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex flex-wrap gap-1.5">
+        {skills.map((skill) => (
+          <span key={skill} className="flex items-center gap-1.5 rounded-full bg-bg px-3 py-1 text-xs text-ink">
+            {skill}
+            <button
+              type="button"
+              onClick={() => onChange(skills.filter((s) => s !== skill))}
+              aria-label={`Remove ${skill}`}
+              className="text-muted hover:text-[var(--pulse)]"
+            >
+              ×
+            </button>
+          </span>
+        ))}
+        {skills.length === 0 && <span className="text-xs text-muted">No skills yet</span>}
+      </div>
+      <div className="flex gap-2">
+        <input
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              addSkill();
+            }
+          }}
+          placeholder="Type a skill, press Enter"
+          className={fieldClass}
+        />
+        <button
+          type="button"
+          onClick={addSkill}
+          className="shrink-0 rounded-xl border border-line-soft px-3 text-sm text-ink hover:border-accent hover:text-accent"
+        >
+          Add
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function ProfessionFields({
   form,
   setForm,
@@ -141,9 +190,12 @@ function ProfessionFields({
   includeSlug?: boolean;
 }) {
   const [tab, setTab] = useState<FormLocale>("Uz");
-  type LocalizedBase = "title" | "shortDescription" | "detailIntro" | "skillsLabel" | "skills" | "note" | "ctaLabel";
-  const get = (base: LocalizedBase): string => form[`${base}${tab}` as keyof ProfessionForm];
+  type LocalizedBase = "title" | "shortDescription" | "detailIntro" | "skillsLabel" | "note" | "ctaLabel";
+  const get = (base: LocalizedBase): string => form[`${base}${tab}` as keyof ProfessionForm] as string;
   const set = (base: LocalizedBase) => (value: string) => setForm({ ...form, [`${base}${tab}`]: value });
+  const skillsKey = `skills${tab}` as "skillsUz" | "skillsEn" | "skillsRu";
+  const skills = form[skillsKey];
+  const setSkills = (next: string[]) => setForm({ ...form, [skillsKey]: next });
 
   return (
     <div className="flex flex-col gap-3">
@@ -208,19 +260,15 @@ function ProfessionFields({
         rows={3}
         className={fieldClass}
       />
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <input
-          value={get("skillsLabel")}
-          onChange={(e) => set("skillsLabel")(e.target.value)}
-          placeholder={`Skills section label (${tab}) — optional`}
-          className={fieldClass}
-        />
-        <input
-          value={get("skills")}
-          onChange={(e) => set("skills")(e.target.value)}
-          placeholder={`Skills (${tab}, comma separated)`}
-          className={fieldClass}
-        />
+      <input
+        value={get("skillsLabel")}
+        onChange={(e) => set("skillsLabel")(e.target.value)}
+        placeholder={`Skills section label (${tab}) — optional`}
+        className={fieldClass}
+      />
+      <div>
+        <p className="mb-1.5 text-xs text-muted">Skills ({tab})</p>
+        <SkillEditor skills={skills} onChange={setSkills} />
       </div>
       <textarea
         value={get("note")}
