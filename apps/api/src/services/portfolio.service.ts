@@ -1,13 +1,19 @@
-import { eq, asc } from "drizzle-orm";
+import { eq, asc, and, or, isNull } from "drizzle-orm";
 import { getDb } from "../db/client";
-import { portfolioItems } from "../db/schema";
+import { portfolioItems, professions } from "../db/schema";
 
+// A published item stays hidden if the profession it belongs to (matched by
+// category === professions.slug) is unpublished — e.g. unpublishing "Data
+// science" also hides "Restaurant business analysis". Items whose category
+// doesn't match any profession (e.g. "other") are unaffected.
 export async function getPublishedPortfolioItems() {
-  return getDb()
-    .select()
+  const rows = await getDb()
+    .select({ item: portfolioItems })
     .from(portfolioItems)
-    .where(eq(portfolioItems.status, "published"))
+    .leftJoin(professions, eq(portfolioItems.category, professions.slug))
+    .where(and(eq(portfolioItems.status, "published"), or(isNull(professions.slug), eq(professions.status, "published"))))
     .orderBy(asc(portfolioItems.sortOrder));
+  return rows.map((row) => row.item);
 }
 
 export async function getAllPortfolioItems() {

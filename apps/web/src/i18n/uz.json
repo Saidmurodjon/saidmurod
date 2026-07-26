@@ -66,6 +66,7 @@
     "viewAll": "Barcha loyihalar",
     "filterAll": "Barchasi",
     "empty": "Bu toifada hali chop etilgan loyiha yo'q.",
+    "skillsTitle": "Yo'nalish bo'yicha ko'nikmalar",
     "mediaBot": {
       "title": "media-downloader-bot",
       "desc": "Instagram va TikTok'dan video yuklab beruvchi Telegram bot."

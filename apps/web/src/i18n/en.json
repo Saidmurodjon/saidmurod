@@ -66,6 +66,7 @@
     "viewAll": "All projects",
     "filterAll": "All",
     "empty": "No published projects in this category yet.",
+    "skillsTitle": "Skills by discipline",
     "mediaBot": {
       "title": "media-downloader-bot",
       "desc": "A Telegram bot that downloads videos from Instagram and TikTok."

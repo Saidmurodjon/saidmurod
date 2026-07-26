@@ -66,6 +66,7 @@
     "viewAll": "Все проекты",
     "filterAll": "Все",
     "empty": "В этой категории пока нет опубликованных проектов.",
+    "skillsTitle": "Навыки по направлениям",
     "mediaBot": {
       "title": "media-downloader-bot",
       "desc": "Telegram-бот для скачивания видео из Instagram и TikTok."

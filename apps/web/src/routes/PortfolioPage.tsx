@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../components/PageShell";
+import { ProfessionSkills } from "../components/ProfessionSkills";
 import { useLocale } from "../i18n/LocaleContext";
 import { usePortfolio } from "../hooks/usePortfolio";
 import { useProfessions } from "../hooks/useProfessions";
@@ -84,6 +85,8 @@ export function PortfolioPage() {
         </div>
 
         {!loading && filtered.length === 0 && <p className="mt-10 text-muted">{t("portfolio.empty")}</p>}
+
+        <ProfessionSkills />
       </div>
     </PageShell>
   );
