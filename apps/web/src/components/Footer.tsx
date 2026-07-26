@@ -15,16 +15,24 @@ const FALLBACK_SOCIAL = [
 
 export function Footer() {
   const { t } = useLocale();
-  const { channels } = useContactChannels();
+  const { channels, loading: channelsLoading } = useContactChannels();
 
+  // Only fall back once the fetch has actually finished and come back
+  // empty — never while still loading, or an unpublished channel would
+  // flash back in on every page load (the footer renders on every page,
+  // so this was the most visible spot for that bug).
   const directLinks =
     channels && channels.length > 0
       ? channels.filter((c) => c.group === "direct").map((c) => ({ key: String(c.id), href: c.href, value: c.value }))
-      : FALLBACK_DIRECT;
+      : channelsLoading
+        ? []
+        : FALLBACK_DIRECT;
   const socialLinks =
     channels && channels.length > 0
       ? channels.filter((c) => c.group === "social").map((c) => ({ key: String(c.id), href: c.href, value: c.value }))
-      : FALLBACK_SOCIAL;
+      : channelsLoading
+        ? []
+        : FALLBACK_SOCIAL;
 
   return (
     <footer className="border-t border-line-soft py-11">

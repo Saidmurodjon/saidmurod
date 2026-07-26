@@ -112,7 +112,7 @@ export function ContactPage() {
   const { t } = useLocale();
   const [status, setStatus] = useState<Status>("idle");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const { channels } = useContactChannels();
+  const { channels, loading: channelsLoading } = useContactChannels();
 
   const sublabelKey: Record<string, string> = {
     email: t("contact.channels.emailLabel"),
@@ -120,10 +120,16 @@ export function ContactPage() {
     telegram: t("contact.channels.telegramLabel"),
   };
 
+  // Only fall back to the hardcoded list once the fetch has actually
+  // finished and come back empty — never while it's still in flight, or a
+  // channel the admin just unpublished would flash back in on every load
+  // (the fallback doesn't know about draft/published state).
   const displayChannels =
     channels && channels.length > 0
       ? channels.map((c) => ({ key: String(c.id), group: c.group, iconKey: c.iconKey, value: c.value, href: c.href }))
-      : FALLBACK_CHANNELS;
+      : channelsLoading
+        ? []
+        : FALLBACK_CHANNELS;
 
   const directChannels = displayChannels.filter((c) => c.group === "direct");
   const socialChannels = displayChannels.filter((c) => c.group === "social");

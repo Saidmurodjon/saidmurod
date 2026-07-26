@@ -12,12 +12,17 @@ const FALLBACK_QUICK_CHANNELS = [
 
 export function ContactSection() {
   const { t, locale } = useLocale();
-  const { channels } = useContactChannels();
+  const { channels, loading: channelsLoading } = useContactChannels();
 
+  // Only fall back once the fetch has actually finished and come back
+  // empty — never while still loading, or an unpublished channel would
+  // flash back in on every page load (see ContactPage.tsx for the same fix).
   const quickChannels =
     channels && channels.length > 0
       ? channels.slice(0, 3).map((c) => ({ key: String(c.id), iconKey: c.iconKey, href: c.href, value: c.value }))
-      : FALLBACK_QUICK_CHANNELS;
+      : channelsLoading
+        ? []
+        : FALLBACK_QUICK_CHANNELS;
 
   return (
     <section id="contact" className="py-14 sm:py-20 md:py-24">
