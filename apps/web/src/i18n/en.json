@@ -115,15 +115,10 @@
   "research": {
     "title": "Research",
     "intro": "My research sits at the intersection of electrical power engineering and applied AI, focused on the reliability of distribution networks.",
-    "affiliationLabel": "Affiliation",
-    "affiliation": "Institute of Energy Problems of the Academy of Sciences of the Republic of Uzbekistan",
     "interestsLabel": "Research interests",
     "interests": "Power Engineering|Renewable Energy|Energy Audit|Data Science|Artificial Intelligence",
     "profilesLabel": "Profiles",
     "publicationsLabel": "Publications",
-    "statsLabel": "Metrics",
-    "citations": "citations (Google Scholar)",
-    "hIndex": "h-index (Google Scholar)",
     "educationLabel": "Education stages",
     "education": {
       "bachelorLabel": "Bachelor's",

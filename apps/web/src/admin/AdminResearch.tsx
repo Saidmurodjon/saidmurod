@@ -41,14 +41,9 @@ interface ProfileForm {
   introUz: string;
   introEn: string;
   introRu: string;
-  affiliationUz: string;
-  affiliationEn: string;
-  affiliationRu: string;
   interestsUz: string[];
   interestsEn: string[];
   interestsRu: string[];
-  citations: string;
-  hIndex: string;
 }
 
 function toProfileForm(r: ResearchProfileRecord): ProfileForm {
@@ -56,14 +51,9 @@ function toProfileForm(r: ResearchProfileRecord): ProfileForm {
     introUz: r.introUz,
     introEn: r.introEn,
     introRu: r.introRu,
-    affiliationUz: r.affiliationUz,
-    affiliationEn: r.affiliationEn,
-    affiliationRu: r.affiliationRu,
     interestsUz: r.interestsUz,
     interestsEn: r.interestsEn,
     interestsRu: r.interestsRu,
-    citations: String(r.citations),
-    hIndex: String(r.hIndex),
   };
 }
 
@@ -90,11 +80,7 @@ function ProfileSection() {
         method: "PATCH",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...form,
-          citations: Number(form.citations) || 0,
-          hIndex: Number(form.hIndex) || 0,
-        }),
+        body: JSON.stringify(form),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => null);
@@ -112,8 +98,8 @@ function ProfileSection() {
 
   if (!form) return <p className="text-muted">Loading…</p>;
 
-  const get = (base: "intro" | "affiliation"): string => form[`${base}${tab}` as keyof ProfileForm] as string;
-  const set = (base: "intro" | "affiliation") => (value: string) => setForm({ ...form, [`${base}${tab}`]: value });
+  const get = (base: "intro"): string => form[`${base}${tab}` as keyof ProfileForm] as string;
+  const set = (base: "intro") => (value: string) => setForm({ ...form, [`${base}${tab}`]: value });
   const interestsKey = `interests${tab}` as "interestsUz" | "interestsEn" | "interestsRu";
 
   return (
@@ -127,34 +113,12 @@ function ProfileSection() {
           rows={3}
           className={fieldClass}
         />
-        <input
-          value={get("affiliation")}
-          onChange={(e) => set("affiliation")(e.target.value)}
-          placeholder={`Affiliation (${tab})`}
-          className={fieldClass}
-        />
         <div>
           <p className="mb-1.5 text-xs text-muted">Research interests ({tab})</p>
           <ChipListEditor
             values={form[interestsKey]}
             onChange={(next) => setForm({ ...form, [interestsKey]: next })}
             placeholder="Type an interest, press Enter"
-          />
-        </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <input
-            value={form.citations}
-            onChange={(e) => setForm({ ...form, citations: e.target.value })}
-            placeholder="Citations (Google Scholar)"
-            type="number"
-            className={fieldClass}
-          />
-          <input
-            value={form.hIndex}
-            onChange={(e) => setForm({ ...form, hIndex: e.target.value })}
-            placeholder="h-index (Google Scholar)"
-            type="number"
-            className={fieldClass}
           />
         </div>
         <div className="flex items-center gap-3">

@@ -115,15 +115,10 @@
   "research": {
     "title": "Ilmiy faoliyat",
     "intro": "Ilmiy faoliyatim elektr energetikasi va amaliy sun'iy intellekt kesishmasida, tarmoqlar barqarorligiga qaratilgan.",
-    "affiliationLabel": "Ilmiy tashkilot",
-    "affiliation": "O'zbekiston Respublikasi Fanlar akademiyasi Energetika muammolari instituti",
     "interestsLabel": "Ilmiy qiziqish sohalari",
     "interests": "Elektr energetikasi|Qayta tiklanuvchi energiya|Energo audit|Data Science|Sun'iy intellekt",
     "profilesLabel": "Profillar",
     "publicationsLabel": "Nashrlar",
-    "statsLabel": "Statistika",
-    "citations": "iqtibos (Google Scholar)",
-    "hIndex": "h-index (Google Scholar)",
     "educationLabel": "Ta'lim bosqichlari",
     "education": {
       "bachelorLabel": "Bakalavr",

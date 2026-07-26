@@ -80,10 +80,7 @@ export interface Publication {
 export interface ResearchProfile {
   id: number;
   intro: string;
-  affiliation: string;
   interests: string[];
-  citations: number;
-  hIndex: number;
 }
 
 // Admin shape: full record with all three locales, edited as one form
@@ -93,14 +90,9 @@ export interface ResearchProfileRecord {
   introUz: string;
   introEn: string;
   introRu: string;
-  affiliationUz: string;
-  affiliationEn: string;
-  affiliationRu: string;
   interestsUz: string[];
   interestsEn: string[];
   interestsRu: string[];
-  citations: number;
-  hIndex: number;
 }
 
 // Google Scholar / ORCID / Scopus / Web of Science etc. — not localized
