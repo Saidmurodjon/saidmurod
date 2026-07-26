@@ -19,11 +19,6 @@
     "objects": "audit qilingan obyekt",
     "publications": "ilmiy nashr"
   },
-  "status": {
-    "active": "FAOL",
-    "grid": "GRID",
-    "uptime": "TAJRIBA"
-  },
   "professions": {
     "title": "To'rt yo'nalish",
     "viewAll": "Barchasini ko'rish",

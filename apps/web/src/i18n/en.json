@@ -19,11 +19,6 @@
     "objects": "audited facilities",
     "publications": "publications"
   },
-  "status": {
-    "active": "ACTIVE",
-    "grid": "GRID",
-    "uptime": "EXPERIENCE"
-  },
   "professions": {
     "title": "Four disciplines",
     "viewAll": "View all",
