@@ -138,6 +138,13 @@
       "sending": "Sending…",
       "success": "Thanks — your message has been sent. I'll reply by email soon.",
       "error": "Something went wrong. Please try again or email me directly."
+    },
+    "channels": {
+      "emailLabel": "Email",
+      "phoneLabel": "Phone",
+      "telegramLabel": "Telegram",
+      "copied": "Copied!",
+      "copyHint": "Click to copy"
     }
   },
   "footer": {

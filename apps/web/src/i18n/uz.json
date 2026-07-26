@@ -138,6 +138,13 @@
       "sending": "Yuborilmoqda…",
       "success": "Rahmat — xabaringiz yuborildi. Tez orada email orqali javob beraman.",
       "error": "Nimadir xato ketdi. Qayta urinib ko'ring yoki to'g'ridan-to'g'ri email yozing."
+    },
+    "channels": {
+      "emailLabel": "Email",
+      "phoneLabel": "Telefon",
+      "telegramLabel": "Telegram",
+      "copied": "Nusxalandi!",
+      "copyHint": "Nusxalash uchun bosing"
     }
   },
   "footer": {
