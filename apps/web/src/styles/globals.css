@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+:root {
+  /* Kun - "Blueprint" */
+  --bg: #ffffff;
+  --bg-raised: #f4f7fc;
+  --ink: #0f2338;
+  --muted: #4c6780;
+  --accent: #1e63c9;
+  --pulse: #b5651d;
+  --line: rgba(30, 99, 201, 0.18);
+  --line-soft: rgba(15, 35, 56, 0.09);
+  --pill-primary-ink: #ffffff;
+  --pill-secondary-bg: rgba(30, 99, 201, 0.08);
+  --pill-secondary-border: rgba(15, 35, 56, 0.1);
+  --particle: rgba(15, 35, 56, 0.32);
+  --particle-accent: rgba(30, 99, 201, 0.65);
+  --glow: 0 0 0 rgba(0, 0, 0, 0);
+  --shadow: 0 1px 2px rgba(15, 35, 56, 0.05), 0 12px 32px rgba(15, 35, 56, 0.07);
+  --confetti-1: 59, 91, 219; /* indigo-blue */
+  --confetti-2: 147, 51, 234; /* violet */
+  --confetti-3: 217, 119, 6; /* amber-gold */
+  --confetti-4: 225, 29, 72; /* rose-red */
+  --confetti-link: rgba(15, 35, 56, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Tun - "HUD/Oscilloscope" */
+    --bg: #05070a;
+    --bg-raised: #0a0f14;
+    --ink: #d9f1fb;
+    --muted: #6b8794;
+    --accent: #2fe6ff;
+    --pulse: #ffb020;
+    --line: rgba(47, 230, 255, 0.16);
+    --line-soft: rgba(217, 241, 251, 0.1);
+    --pill-primary-ink: #05070a;
+    --pill-secondary-bg: rgba(47, 230, 255, 0.1);
+    --pill-secondary-border: rgba(217, 241, 251, 0.12);
+    --particle: rgba(217, 241, 251, 0.3);
+    --particle-accent: rgba(47, 230, 255, 0.75);
+    --glow: 0 0 16px rgba(47, 230, 255, 0.35);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px rgba(0, 0, 0, 0.4);
+    --confetti-1: 79, 140, 255;
+    --confetti-2: 192, 132, 252;
+    --confetti-3: 251, 191, 36;
+    --confetti-4: 251, 113, 133;
+    --confetti-link: rgba(217, 241, 251, 0.14);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #05070a;
+  --bg-raised: #0a0f14;
+  --ink: #d9f1fb;
+  --muted: #6b8794;
+  --accent: #2fe6ff;
+  --pulse: #ffb020;
+  --line: rgba(47, 230, 255, 0.16);
+  --line-soft: rgba(217, 241, 251, 0.1);
+  --pill-primary-ink: #05070a;
+  --pill-secondary-bg: rgba(47, 230, 255, 0.1);
+  --pill-secondary-border: rgba(217, 241, 251, 0.12);
+  --particle: rgba(217, 241, 251, 0.3);
+  --particle-accent: rgba(47, 230, 255, 0.75);
+  --glow: 0 0 16px rgba(47, 230, 255, 0.35);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px rgba(0, 0, 0, 0.4);
+  --confetti-1: 79, 140, 255;
+  --confetti-2: 192, 132, 252;
+  --confetti-3: 251, 191, 36;
+  --confetti-4: 251, 113, 133;
+  --confetti-link: rgba(217, 241, 251, 0.14);
+}
+
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-raised: #f4f7fc;
+  --ink: #0f2338;
+  --muted: #4c6780;
+  --accent: #1e63c9;
+  --pulse: #b5651d;
+  --line: rgba(30, 99, 201, 0.18);
+  --line-soft: rgba(15, 35, 56, 0.09);
+  --pill-primary-ink: #ffffff;
+  --pill-secondary-bg: rgba(30, 99, 201, 0.08);
+  --pill-secondary-border: rgba(15, 35, 56, 0.1);
+  --particle: rgba(15, 35, 56, 0.32);
+  --particle-accent: rgba(30, 99, 201, 0.65);
+  --glow: 0 0 0 rgba(0, 0, 0, 0);
+  --shadow: 0 1px 2px rgba(15, 35, 56, 0.05), 0 12px 32px rgba(15, 35, 56, 0.07);
+  --confetti-1: 59, 91, 219;
+  --confetti-2: 147, 51, 234;
+  --confetti-3: 217, 119, 6;
+  --confetti-4: 225, 29, 72;
+  --confetti-link: rgba(15, 35, 56, 0.14);
+}
+
+/* Tailwind v4 CSS-first theme: expose our runtime tokens as utility colors
+   (bg-bg, text-ink, bg-accent, ...) via `inline` so they track the live
+   custom property instead of being baked in at build time. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-raised: var(--bg-raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-pulse: var(--pulse);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 2.2s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blink {
+    animation: none;
+  }
+}

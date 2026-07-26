@@ -1,0 +1,79 @@
+import { Resend } from "resend";
+import { env } from "../config/env";
+import type { ContactMessage } from "@saidmurod/shared";
+
+let cachedClient: Resend | null = null;
+
+function getResendClient(): Resend {
+  if (!cachedClient) {
+    if (!env.resendApiKey) {
+      throw new Error("RESEND_API_KEY is not set");
+    }
+    cachedClient = new Resend(env.resendApiKey);
+  }
+  return cachedClient;
+}
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+}
+
+function nl2br(value: string): string {
+  return escapeHtml(value).replace(/\n/g, "<br>");
+}
+
+// The Resend SDK does not throw on API errors — it resolves with
+// `{ data: null, error }`. Without this check a failed send (bad recipient,
+// rate limit, etc.) would silently look like success to every caller.
+async function assertSent(result: Awaited<ReturnType<Resend["emails"]["send"]>>): Promise<void> {
+  if (result.error) {
+    throw new Error(`Resend failed to send email: ${result.error.message}`);
+  }
+}
+
+// Best-effort — a contact message is already saved to the DB before this
+// runs, so a Resend outage should never make the form itself look broken.
+export async function sendContactNotification(message: ContactMessage): Promise<void> {
+  const client = getResendClient();
+  const dashboardUrl = `${env.webBaseUrl}/admin/messages`;
+
+  const result = await client.emails.send({
+    from: "saidmurod.com <noreply@saidmurod.com>",
+    to: env.contactNotifyEmail,
+    replyTo: message.email,
+    subject: message.subject ? `[saidmurod.com] ${message.subject}` : `[saidmurod.com] New message from ${message.name}`,
+    html: `
+      <p><strong>Name:</strong> ${escapeHtml(message.name)}</p>
+      <p><strong>Email:</strong> ${escapeHtml(message.email)}</p>
+      ${message.subject ? `<p><strong>Subject:</strong> ${escapeHtml(message.subject)}</p>` : ""}
+      <p><strong>Message:</strong></p>
+      <p>${nl2br(message.message)}</p>
+      <hr>
+      <p><a href="${dashboardUrl}">Reply in the admin dashboard →</a></p>
+      <p style="color:#888;font-size:12px">Sent from ${env.webBaseUrl}</p>
+    `,
+  });
+  await assertSent(result);
+}
+
+// Sends the admin's reply directly to the original sender, quoting their
+// message for context. Reply-To is the notify inbox so a follow-up reply
+// from the visitor lands back with the admin, not with Resend/no-reply.
+export async function sendContactReply(to: string, originalMessage: string, replyText: string): Promise<void> {
+  const client = getResendClient();
+
+  const result = await client.emails.send({
+    from: "Saidmurod Hamdam <noreply@saidmurod.com>",
+    to,
+    replyTo: env.contactNotifyEmail,
+    subject: "Re: your message to saidmurod.com",
+    html: `
+      <p>${nl2br(replyText)}</p>
+      <hr>
+      <p style="color:#888;font-size:13px">Your original message:</p>
+      <p style="color:#888;font-size:13px">${nl2br(originalMessage)}</p>
+      <p style="color:#888;font-size:12px">${env.webBaseUrl}</p>
+    `,
+  });
+  await assertSent(result);
+}

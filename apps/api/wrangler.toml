@@ -1,0 +1,6 @@
+name = "saidmurod-api"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+# Set with: wrangler secret put DATABASE_URL
+# Set with: wrangler secret put JWT_SECRET

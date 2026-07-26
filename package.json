@@ -1,0 +1,14 @@
+{
+  "name": "saidmurod-com",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "bun --cwd apps/web run dev",
+    "dev:api": "bun --cwd apps/api run dev",
+    "build:web": "bun --cwd apps/web run build",
+    "test": "bun test"
+  }
+}

@@ -1,0 +1,42 @@
+import { Hono } from "hono";
+import { zValidator } from "@hono/zod-validator";
+import { z } from "zod";
+import { listAllPortfolioItems, postPortfolioItem, patchPortfolioItem, removePortfolioItem } from "../../controllers/admin/portfolio.controller";
+import { requireAdminAuth } from "../../middlewares/requireAdminAuth";
+
+const category = z.enum(["developer", "energy-audit", "researcher", "data-science", "other"]);
+
+const createSchema = z.object({
+  slug: z
+    .string()
+    .min(1)
+    .regex(/^[a-z0-9-]+$/, "slug: only lowercase letters, numbers and hyphens"),
+  title: z.string().min(1),
+  description: z.string().min(1),
+  category,
+  techStack: z.array(z.string()).default([]),
+  demoUrl: z.string().url().nullable().optional(),
+  githubUrl: z.string().url().nullable().optional(),
+  imageUrl: z.string().url().nullable().optional(),
+  status: z.enum(["draft", "published"]).default("draft"),
+  sortOrder: z.number().int().default(0),
+});
+
+const patchSchema = z.object({
+  title: z.string().min(1).optional(),
+  description: z.string().min(1).optional(),
+  category: category.optional(),
+  status: z.enum(["draft", "published"]).optional(),
+  techStack: z.array(z.string()).optional(),
+  demoUrl: z.string().url().nullable().optional(),
+  githubUrl: z.string().url().nullable().optional(),
+  imageUrl: z.string().url().nullable().optional(),
+  sortOrder: z.number().int().optional(),
+});
+
+export const adminPortfolioRoutes = new Hono()
+  .use("*", requireAdminAuth)
+  .get("/", listAllPortfolioItems)
+  .post("/", zValidator("json", createSchema), postPortfolioItem)
+  .patch("/:id", zValidator("json", patchSchema), patchPortfolioItem)
+  .delete("/:id", removePortfolioItem);

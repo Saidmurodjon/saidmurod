@@ -1,0 +1,66 @@
+import type { ReactNode } from "react";
+import { PageShell } from "../components/PageShell";
+import { useLocale } from "../i18n/LocaleContext";
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="border-t border-line-soft py-10 first:border-t-0 first:pt-0">
+      <h2 className="mb-5 text-xl font-medium">{title}</h2>
+      {children}
+    </div>
+  );
+}
+
+export function About() {
+  const { t } = useLocale();
+
+  return (
+    <PageShell>
+      <div className="mx-auto max-w-[860px] px-5 py-16 sm:px-8 sm:py-20">
+        <p className="text-[0.85rem] font-medium text-muted">{t("about.role")}</p>
+        <h1 className="mt-3 text-4xl font-medium tracking-tight text-ink sm:text-5xl">{t("about.title")}</h1>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{t("about.bio")}</p>
+
+        <Section title={t("about.skills.title")}>
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {["dev", "energy", "research", "data"].map((key) => (
+              <li key={key} className="rounded-2xl bg-bg-raised p-4 text-sm leading-relaxed text-muted">
+                {t(`about.skills.${key}`)}
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section title={t("about.timeline.title")}>
+          <ol className="flex flex-col gap-4 border-l border-line-soft pl-5">
+            {["item1", "item2", "item3", "item4"].map((key) => (
+              <li key={key} className="relative text-sm leading-relaxed text-muted before:absolute before:-left-[1.42rem] before:top-1.5 before:h-2 before:w-2 before:rounded-full before:bg-accent">
+                {t(`about.timeline.${key}`)}
+              </li>
+            ))}
+          </ol>
+        </Section>
+
+        <Section title={t("about.education.title")}>
+          <ul className="flex flex-col gap-3">
+            {["bachelor", "master", "phd"].map((key) => (
+              <li key={key} className="text-sm leading-relaxed text-muted">
+                {t(`about.education.${key}`)}
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section title={t("about.certificates.title")}>
+          <ul className="flex flex-col gap-3">
+            {["eab", "eas", "basic", "advanced"].map((key) => (
+              <li key={key} className="text-sm leading-relaxed text-muted">
+                {t(`about.certificates.${key}`)}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      </div>
+    </PageShell>
+  );
+}

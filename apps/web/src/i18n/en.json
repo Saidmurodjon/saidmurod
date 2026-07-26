@@ -1,0 +1,153 @@
+{
+  "nav": {
+    "home": "Home",
+    "professions": "Expertise",
+    "portfolio": "Portfolio",
+    "research": "Research",
+    "contact": "Contact",
+    "blog": "Blog"
+  },
+  "hero": {
+    "eyebrow": "Power Engineering · Software · Research · Data Science",
+    "lede": "<strong>Full-stack developer</strong> and <strong>energy auditor</strong> — I research voltage stability in power grids and connect code with energy in a single system.",
+    "ctaPortfolio": "View portfolio",
+    "ctaContact": "Get in touch"
+  },
+  "stats": {
+    "dev": "years of software experience",
+    "audit": "years of energy audit experience",
+    "objects": "audited facilities",
+    "publications": "publications"
+  },
+  "status": {
+    "active": "ACTIVE",
+    "grid": "GRID",
+    "uptime": "EXPERIENCE"
+  },
+  "professions": {
+    "title": "Four disciplines",
+    "viewAll": "View all",
+    "details": "Details",
+    "developer": {
+      "title": "Full-stack developer",
+      "desc": "Web apps, Telegram bots and mobile solutions built with Node.js, React, TypeScript and Python."
+    },
+    "energyAudit": {
+      "title": "Energy auditor",
+      "desc": "Energy inspections, thermography and energy-balance calculations for buildings and industrial plants."
+    },
+    "researcher": {
+      "title": "Researcher",
+      "desc": "Research on voltage unbalance and transformer thermal behaviour in electrical distribution networks."
+    },
+    "dataScience": {
+      "title": "Data scientist",
+      "desc": "Cleaning, analysing and visualising data with Python, Pandas and SQL."
+    }
+  },
+  "professionPages": {
+    "developer": {
+      "intro": "I build web applications, Telegram bots and mobile solutions — from a video-downloading bot to government-service backends and hackathon projects.",
+      "skills": "JavaScript/TypeScript|Node.js|Express|React|Tailwind CSS|Bootstrap|MongoDB|MySQL|REST API|Python|Dart/Flutter|Telegraf"
+    },
+    "energyAudit": {
+      "intro": "Full-cycle energy audits for buildings and industrial plants: inspection reports, thermography, and energy-saving recommendations backed by a certified methodology.",
+      "services": "Energy inspection & audit report|Energy-saving recommendations|Thermography|Energy-balance calculation",
+      "note": "Most audited facilities are strategic sites, so names and locations are kept confidential; case studies are shown in anonymised form."
+    },
+    "researcher": {
+      "intro": "My research sits at the intersection of power engineering and applied AI: modelling voltage unbalance and predicting transformer thermal behaviour in electrical distribution networks.",
+      "cta": "View full research profile"
+    },
+    "dataScience": {
+      "intro": "Trained through Mohir Dev's Data Science & AI programme: Python fundamentals, data wrangling, SQL/PostgreSQL, visualisation, and machine learning.",
+      "skills": "Python|Data analysis|SQL / PostgreSQL|Data visualisation|Machine learning|Deep learning basics",
+      "projectsNote": "2 of 5 practice projects from the programme are complete and shown in the portfolio below; the rest are in progress."
+    }
+  },
+  "portfolio": {
+    "title": "Selected projects",
+    "pageTitle": "Portfolio",
+    "viewAll": "All projects",
+    "filterAll": "All",
+    "empty": "No published projects in this category yet.",
+    "mediaBot": {
+      "title": "media-downloader-bot",
+      "desc": "A Telegram bot that downloads videos from Instagram and TikTok."
+    },
+    "restaurant": {
+      "title": "Restaurant business analysis",
+      "desc": "Business analysis built by extracting, cleaning and merging data from a database."
+    },
+    "energyAuditor": {
+      "title": "Energy Auditor",
+      "desc": "A system for digitising and managing energy-audit reports."
+    }
+  },
+  "about": {
+    "title": "About",
+    "role": "Full-stack developer · Energy auditor · Power-engineering researcher",
+    "bio": "Saidmurod Hamdam combines two disciplines that rarely meet: software engineering and electrical power engineering. Over 5+ years he has built web apps, Telegram bots and mobile solutions, and over the last 2+ years has carried out energy audits for more than 100 buildings and industrial facilities across Uzbekistan. His research focuses on voltage stability and transformer thermal behaviour in electrical distribution networks.",
+    "skills": {
+      "title": "Skills",
+      "dev": "Development: JavaScript/TypeScript, Node.js, Express, React, Python, SQL, MongoDB, Tailwind CSS, Telegram Bot API",
+      "energy": "Energy audit: energy inspection reports, thermography, energy-balance calculations",
+      "research": "Research: power distribution network modelling, voltage unbalance analysis",
+      "data": "Data science: Python, Pandas, SQL, data cleaning & visualisation"
+    },
+    "timeline": {
+      "title": "Path",
+      "item1": "2023 — Bachelor's degree in Power Engineering, Fergana Polytechnic Institute",
+      "item2": "2023–2026 — Full-stack development across 70+ personal and client projects",
+      "item3": "2025 — Master's degree in Power Supply, TIIAME National Research University; energy-audit certification",
+      "item4": "2024–2025 — First peer-reviewed publications on distribution-network asymmetry and transformer thermal modelling"
+    },
+    "education": {
+      "title": "Education",
+      "bachelor": "Bachelor's — Fergana Polytechnic Institute, \"Power Engineering (hydro power engineering)\", Energy Engineer, 1 July 2023, Fergana",
+      "master": "Master's — \"TIIAME\" National Research University, \"Power supply (by networks)\", Power Engineer, 20 June 2025, Tashkent",
+      "phd": "PhD candidate — specialty 05.05.01 (in progress)"
+    },
+    "certificates": {
+      "title": "Certificates",
+      "eab": "Energy Auditor Certificate (buildings) — No. EAB-250001264, score 44, issued by the National Agency for Energy Efficiency & Uzenergoinspeksiya",
+      "eas": "Energy Auditor Certificate (industry) — No. EAS-250000060, score 40, same issuing bodies",
+      "basic": "Energy Expert Basic Course — Ajou University in Tashkent / Energy Expert Training Center, July 2025",
+      "advanced": "Energy Expert Advanced Course — Ajou University in Tashkent / Energy Expert Training Center, August 2025"
+    }
+  },
+  "research": {
+    "title": "Research",
+    "intro": "My research sits at the intersection of electrical power engineering and applied AI, focused on the reliability of distribution networks.",
+    "affiliationLabel": "Affiliation",
+    "affiliation": "Institute of Energy Problems of the Academy of Sciences of the Republic of Uzbekistan",
+    "interestsLabel": "Research interests",
+    "interests": "Power Engineering|Renewable Energy|Energy Audit|Data Science|Artificial Intelligence",
+    "profilesLabel": "Profiles",
+    "publicationsLabel": "Publications",
+    "statsLabel": "Metrics",
+    "citations": "citations (Google Scholar)",
+    "hIndex": "h-index (Google Scholar)"
+  },
+  "contact": {
+    "title": "Get in touch",
+    "lede": "For projects, collaboration or energy-audit questions, reach out through any of the channels below.",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject (optional)",
+      "message": "Message",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "success": "Thanks — your message has been sent. I'll reply by email soon.",
+      "error": "Something went wrong. Please try again or email me directly."
+    }
+  },
+  "footer": {
+    "bio": "Saidmurod Hamdam — full-stack developer, energy auditor and power-engineering researcher. Graduate of Fergana Polytechnic Institute and TIIAME NRU.",
+    "contact": "Contact",
+    "social": "Social",
+    "research": "Research profiles",
+    "copyright": "© 2026 Saidmurod Hamdam. All rights reserved."
+  }
+}
