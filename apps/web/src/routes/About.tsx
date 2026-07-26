@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { PageShell } from "../components/PageShell";
 import { useLocale } from "../i18n/LocaleContext";
+import { useEducationStages } from "../hooks/useEducationStages";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -12,7 +13,12 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 export function About() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const { stages } = useEducationStages(locale);
+  const educationItems =
+    stages && stages.length > 0
+      ? stages.map((s) => ({ key: s.slug, text: s.description }))
+      : (["bachelor", "master", "phd"] as const).map((key) => ({ key, text: t(`about.education.${key}`) }));
 
   return (
     <PageShell>
@@ -43,9 +49,9 @@ export function About() {
 
         <Section title={t("about.education.title")}>
           <ul className="flex flex-col gap-3">
-            {["bachelor", "master", "phd"].map((key) => (
-              <li key={key} className="text-sm leading-relaxed text-muted">
-                {t(`about.education.${key}`)}
+            {educationItems.map((item) => (
+              <li key={item.key} className="text-sm leading-relaxed text-muted">
+                {item.text}
               </li>
             ))}
           </ul>

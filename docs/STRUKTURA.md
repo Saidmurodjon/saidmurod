@@ -35,13 +35,15 @@ saidmurod/
 │   │   │   │   ├── About.tsx
 │   │   │   │   ├── ProfessionPage.tsx          # Umumiy komponent, `slug` prop → /api/professions/:slug (DB bo'lmasa 4 ta asl professiya uchun statik fallback)
 │   │   │   │   ├── PortfolioPage.tsx           # Kategoriya filtri bilan to'liq portfolio
-│   │   │   │   ├── ResearchPage.tsx            # Scholar/ORCID/Scopus/WoS + /api/publications
+│   │   │   │   ├── ResearchPage.tsx            # /api/research-profile, /api/research-links, /api/education-stages, /api/publications (barchasi DB'dan, statik fallback bilan)
 │   │   │   │   └── ContactPage.tsx             # Ishlaydigan forma → /api/contact
 │   │   │   ├── admin/                        # Himoyalangan, i18n'siz, public nav'da yo'q
 │   │   │   │   ├── AdminLogin.tsx              # /admin/login
 │   │   │   │   ├── AdminLayout.tsx             # useAdminAuth orqali himoya + Portfolio/Messages nav
 │   │   │   │   ├── AdminPortfolio.tsx          # /admin/portfolio — to'liq tahrirlash + publish/draft
 │   │   │   │   ├── AdminProfessions.tsx        # /admin/professions — to'liq CRUD (ro'yxat kartasi + batafsil sahifa matni)
+│   │   │   │   ├── AdminResearch.tsx           # /admin/research — profil (intro/tashkilot/qiziqish/statistika), profil havolalari, ta'lim bosqichlari, nashrlar — 4 bo'lim, bittasi CRUD ro'yxat emas (profil — yagona yozuv)
+│   │   │   │   ├── ChipListEditor.tsx          # Umumiy "yoz + Enter → chip, ×  bilan o'chir" komponenti (skills, research interests)
 │   │   │   │   ├── AdminMessages.tsx           # /admin/messages — xabarlarni ko'rish va javob yozish
 │   │   │   │   └── useAdminAuth.ts             # /api/admin/auth/me orqali sessiya tekshiruvi
 │   │   │   ├── components/
@@ -54,6 +56,7 @@ saidmurod/
 │   │   │   │   ├── useReveal.ts, useCountUp.ts
 │   │   │   │   ├── usePortfolio.ts, usePublications.ts
 │   │   │   │   ├── useProfessions.ts, useProfession.ts   # /api/professions (ro'yxat) va /api/professions/:slug (bitta)
+│   │   │   │   ├── useResearchProfile.ts, useProfileLinks.ts, useEducationStages.ts
 │   │   │   ├── i18n/
 │   │   │   │   ├── uz.json, en.json, ru.json     # Bir xil kalitlar to'plami
 │   │   │   │   ├── LocaleContext.tsx, LocaleLayout.tsx, paths.ts
@@ -67,15 +70,22 @@ saidmurod/
 │       ├── src/
 │       │   ├── index.ts, app.ts
 │       │   ├── routes/
-│       │   │   ├── index.ts                      # /api/health, /portfolio, /professions, /contact, /publications, /admin
-│       │   │   ├── portfolio.routes.ts             # GET — faqat published
+│       │   │   ├── index.ts                      # /api/health, /portfolio, /professions, /contact, /publications, /research-profile, /research-links, /education-stages, /admin
+│       │   │   ├── portfolio.routes.ts             # GET — faqat published (+ profession'i published bo'lganlar, kaskad)
 │       │   │   ├── professions.routes.ts           # GET / (faqat published), GET /:slug
 │       │   │   ├── contact.routes.ts                # POST — validatsiya + DB + Resend bildirishnoma
-│       │   │   ├── publications.routes.ts           # GET — barchasi
+│       │   │   ├── publications.routes.ts           # GET — faqat published
+│       │   │   ├── researchProfile.routes.ts        # GET — yagona yozuv, ?locale=
+│       │   │   ├── researchProfileLinks.routes.ts   # GET — faqat published
+│       │   │   ├── educationStages.routes.ts        # GET — faqat published, ?locale=
 │       │   │   └── admin/
 │       │   │       ├── auth.routes.ts                 # POST /login, POST /logout, GET /me
 │       │   │       ├── portfolio.routes.ts            # GET (barchasi), PATCH /:id (to'liq tahrirlash)
 │       │   │       ├── professions.routes.ts          # GET (barchasi), POST, PATCH /:id, DELETE /:id
+│       │   │       ├── researchProfile.routes.ts      # GET, PATCH (yagona yozuv, create/delete yo'q)
+│       │   │       ├── researchProfileLinks.routes.ts # GET (barchasi), POST, PATCH /:id, DELETE /:id
+│       │   │       ├── educationStages.routes.ts      # GET (barchasi), POST, PATCH /:id, DELETE /:id
+│       │   │       ├── publications.routes.ts         # GET (barchasi), POST, PATCH /:id, DELETE /:id
 │       │   │       └── contact.routes.ts              # GET (barchasi), POST /:id/reply
 │       │   ├── controllers/ (+ admin/)
 │       │   ├── services/ (+ admin/)
@@ -93,7 +103,7 @@ saidmurod/
 │       ├── drizzle/                              # Migratsiya fayllari (git'ga qo'shiladi)
 │       ├── drizzle.config.ts, wrangler.toml
 │
-├── packages/shared/src/types.ts   # PortfolioItem, Profession, Publication, ContactMessage, ContactMessageRecord, Locale
+├── packages/shared/src/types.ts   # PortfolioItem, Profession(Record), Publication, ResearchProfile(Record), ProfileLink, EducationStage(Record), ContactMessage(Record), Locale
 │
 ├── .env / .env.example
 ├── package.json (Bun workspaces), tsconfig.json
@@ -124,11 +134,12 @@ Qoida: **route → controller → service → db** (backend), **sahifa → hook 
 | `/{locale}/about` | Men haqimda (bio, ko'nikmalar, yo'l, ta'lim, sertifikatlar) | ✅ |
 | `/{locale}/professions/:slug` | Har bir yo'nalish (umumiy komponent, `/api/professions/:slug`dan) | ✅ |
 | `/{locale}/portfolio` | To'liq portfolio, `/api/professions`dan olingan dinamik kategoriya filtri | ✅ (real Neon ma'lumoti bilan) |
-| `/{locale}/research` | Ilmiy profil havolalari + `/api/publications`dan nashrlar | ✅ |
+| `/{locale}/research` | Ilmiy profil (intro/tashkilot/qiziqish/statistika), profil havolalari, ta'lim bosqichlari, nashrlar — barchasi DB'dan, `/admin/research` orqali boshqariladi | ✅ |
 | `/{locale}/contact` | Ishlaydigan forma → DB + Resend | ✅ |
 | `/admin/login` | Admin kirish | ✅ |
 | `/admin/portfolio` | Portfolio: publish/draft + to'liq tahrirlash formasi | ✅ |
 | `/admin/professions` | Professions: publish/draft + to'liq tahrirlash (ro'yxat kartasi va batafsil sahifa matni) | ✅ |
+| `/admin/research` | Research: profil formasi + profil havolalari/ta'lim bosqichlari/nashrlar uchun publish/draft CRUD | ✅ |
 | `/admin/messages` | Kelgan xabarlar ro'yxati + javob yozish (Resend orqali) | ✅ |
 
 ## 5. i18n
@@ -148,11 +159,14 @@ Qoida: **route → controller → service → db** (backend), **sahifa → hook 
 |---|---|---|
 | `portfolio_items` | `id`, `slug`, `title`, `description`, `category` (erkin matn, `professions.slug`ga mos bo'lishi kutiladi, lekin FK yo'q), `tech_stack[]`, `demo_url`, `github_url`, `image_url`, `status` (`draft`/`published`), `sort_order`, `created_at`, `updated_at` | Seed: 3 ta real loyiha (`media-downloader-bot`, restoran tahlili, Energy Auditor), barchasi `published` |
 | `professions` | `id`, `slug`, `title`, `short_description`, `icon`, `detail_intro`, `skills_label` (ixtiyoriy), `skills[]`, `note` (ixtiyoriy), `cta_label`/`cta_path` (ixtiyoriy), `status` (`draft`/`published`), `sort_order`, `created_at`, `updated_at` | Bosh sahifadagi kartalar, `/portfolio` filtri va `/professions/:slug` batafsil sahifasini boshqaradi — to'liq `/admin/professions` orqali CRUD. Seed: asl 4 professiya (`developer`, `energy-audit`, `researcher`, `data-science`), barchasi `published` |
-| `publications` | `id`, `title`, `authors`, `venue`, `year`, `url`, `citation_count`, `sort_order` | Seed: 3 ta real nashr (ORCID/Scholar'dan) |
+| `publications` | `id`, `title` (**unique** — seed/admin `onConflictDoNothing` shu ustunga tayanadi), `authors`, `venue`, `year`, `url`, `citation_count`, `status` (`draft`/`published`, **default `published`** — boshqa jadvallardan farqli, aks holda migratsiya mavjud 3 ta nashrni yashirib qo'yardi; yangi admin yozuvlari `draft`dan boshlanadi), `sort_order` | Seed: 3 ta real nashr (ORCID/Scholar'dan), Google Scholar API integratsiyasi yo'q — qo'lda admin CRUD orqali boshqariladi |
+| `research_profile` | `id`, `intro_{uz,en,ru}`, `affiliation_{uz,en,ru}`, `interests_{uz,en,ru}[]`, `citations`, `h_index`, `updated_at` | Yagona qator (`/research` sahifasining "kimman" xulosasi) — publish/draft yo'q, doim ko'rinadi, `/admin/research`dan tahrirlanadi |
+| `research_profile_links` | `id`, `label`, `href`, `mono`, `tone` (`accent`/`pulse`), `sub` (ixtiyoriy), `status`, `sort_order` | Google Scholar/ORCID/Scopus/WoS kartalari — tarjima qilinmaydi (atoqli nom/ID). Seed: 4 ta mavjud havola, `published` |
+| `education_stages` | `id`, `slug`, `label_{uz,en,ru}`, `description_{uz,en,ru}`, `year`, `ongoing`, `status`, `sort_order` | `/about` va `/research`ning ta'lim ro'yxati shu yerdan (ikkalasi ham bir manbadan o'qiydi, ajralib ketmasligi uchun). Seed: `bachelor`/`master`/`phd` (`published`); "umumiy o'rta ta'lim" va "o'rta maxsus/litsey" bosqichlari **qasddan seed qilinmagan** (haqiqiy ma'lumot yo'q) — admin `/admin/research`dan qo'shishi kerak |
 | `contact_messages` | `id`, `name`, `email`, `subject`, `message`, `is_read`, **`reply_text`**, **`replied_at`**, `created_at` | `reply_text`/`replied_at` — admin javobi yuborilgach to'ldiriladi |
 | `admin_users` | `id`, `email`, `password_hash`, `created_at` | 1 ta yozuv: `info@saidmurod.com` |
 
-Migratsiyalar: `apps/api/drizzle/0000_...sql` (boshlang'ich sxema), `0001_...sql` (`reply_text`/`replied_at` qo'shildi), `0002_...sql` (`professions` jadvali). `bun run db:generate` / `db:migrate` / `db:seed`.
+Migratsiyalar: `apps/api/drizzle/0000_...sql` (boshlang'ich sxema), `0001_...sql` (`reply_text`/`replied_at`), `0002_...sql` (`professions`), `0003_...sql` (`portfolio_items.is_featured`), `0004_...sql` (`research_profile`, `research_profile_links`, `education_stages`, `publications.status`), `0005_...sql` (`publications.title` unique). `bun run db:generate` / `db:migrate` / `db:seed`.
 
 **Muhim arxitektura qarori**: `db/client.ts`dagi `getDb()` **lazy** — `DATABASE_URL` bo'lmasa ham server (va `/api/health`) ishga tushadi, DB faqat haqiqatan kerak bo'lgan so'rovda ulanadi. Bu birinchi versiyada butun serverni yiqitib qo'ygan xato edi, tuzatildi.
 
@@ -170,6 +184,11 @@ Migratsiyalar: `apps/api/drizzle/0000_...sql` (boshlang'ich sxema), `0001_...sql
 
 - **`/admin/portfolio`**: har bir yozuv uchun Publish/Unpublish tugmasi + "Edit" — sarlavha, tavsif, kategoriya (`/admin/professions`dan dinamik ro'yxat), texnologiyalar, GitHub/Demo/Rasm URL'larini to'liq tahrirlash (`PATCH /api/admin/portfolio/:id`).
 - **`/admin/professions`**: yangi professiya qo'shish/tahrirlash/o'chirish + Publish/Unpublish — sarlavha, qisqa tavsif, icon, batafsil sahifa matni (intro, skills/services ro'yxati va yorlig'i, ixtiyoriy izoh, ixtiyoriy CTA tugma) (`POST`/`PATCH /api/admin/professions/:id`/`DELETE /api/admin/professions/:id`).
+- **`/admin/research`** — 4 bo'lim:
+  - **Profil**: intro/tashkilot/qiziqish teglari (3 tilda) + citations/h-index — yagona forma, publish/draft yo'q (`GET`/`PATCH /api/admin/research-profile`).
+  - **Profil havolalari**: Scholar/ORCID/Scopus/WoS kabi kartalar — to'liq CRUD + publish/draft (`/api/admin/research-links`).
+  - **Ta'lim bosqichlari**: har biri 3 tilli label+tavsif, yil, "davom etmoqda" belgisi, publish/draft — bu yerdan yangi bosqich (masalan o'rta ta'lim, litsey) qo'shiladi (`/api/admin/education-stages`).
+  - **Nashrlar**: sarlavha/mualliflar/jurnal/yil/iqtibos/URL — to'liq CRUD + publish/draft (`/api/admin/publications`). Google Scholar bilan avtomatik sinxronlanmaydi — qo'lda kiritiladi.
 - **`/admin/messages`**: barcha kelgan xabarlar (`GET /api/admin/contact`), har biriga javob yozish maydoni — yuborilganda Resend orqali xabar yuboruvchiga real email boradi va yozuv `replied_at`/`reply_text` bilan belgilanadi (`POST /api/admin/contact/:id/reply`).
 
 ## 10. Email (Resend)

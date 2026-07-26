@@ -13,6 +13,7 @@ import { AdminLayout } from "./admin/AdminLayout";
 import { AdminDashboard } from "./admin/AdminDashboard";
 import { AdminPortfolio } from "./admin/AdminPortfolio";
 import { AdminProfessions } from "./admin/AdminProfessions";
+import { AdminResearch } from "./admin/AdminResearch";
 import { AdminMessages } from "./admin/AdminMessages";
 
 function ProfessionPageRoute() {
@@ -60,6 +61,14 @@ export default function App() {
               element={
                 <AdminLayout>
                   <AdminProfessions />
+                </AdminLayout>
+              }
+            />
+            <Route
+              path="/admin/research"
+              element={
+                <AdminLayout>
+                  <AdminResearch />
                 </AdminLayout>
               }
             />

@@ -3,6 +3,9 @@ import { portfolioRoutes } from "./portfolio.routes";
 import { professionsRoutes } from "./professions.routes";
 import { contactRoutes } from "./contact.routes";
 import { publicationsRoutes } from "./publications.routes";
+import { researchProfileRoutes } from "./researchProfile.routes";
+import { researchProfileLinksRoutes } from "./researchProfileLinks.routes";
+import { educationStagesRoutes } from "./educationStages.routes";
 import { adminRoutes } from "./admin";
 
 export const routes = new Hono()
@@ -11,4 +14,7 @@ export const routes = new Hono()
   .route("/professions", professionsRoutes)
   .route("/contact", contactRoutes)
   .route("/publications", publicationsRoutes)
+  .route("/research-profile", researchProfileRoutes)
+  .route("/research-links", researchProfileLinksRoutes)
+  .route("/education-stages", educationStagesRoutes)
   .route("/admin", adminRoutes);

@@ -67,12 +67,70 @@ export const professions = pgTable("professions", {
 
 export const publications = pgTable("publications", {
   id: serial("id").primaryKey(),
-  title: text("title").notNull(),
+  // Unique so admin creates + the seed script can both use
+  // onConflictDoNothing to stay idempotent (this table previously had no
+  // unique key at all, so re-running the seed silently duplicated every row).
+  title: text("title").notNull().unique(),
   authors: text("authors").notNull(),
   venue: text("venue").notNull(),
   year: integer("year").notNull(),
   url: text("url"),
   citationCount: integer("citation_count").notNull().default(0),
+  // Defaults to "published" (unlike portfolio_items/professions, which
+  // default to "draft") so adding this column doesn't retroactively hide
+  // the publications that were already live; new admin-created rows are
+  // defaulted to "draft" at the application layer instead (see
+  // routes/admin/publications.routes.ts).
+  status: text("status").notNull().default("published"),
+  sortOrder: integer("sort_order").notNull().default(0),
+});
+
+// Singleton "about my research" summary shown on /research — always live,
+// no publish toggle (it's identity info, not a list of items).
+export const researchProfile = pgTable("research_profile", {
+  id: serial("id").primaryKey(),
+  introUz: text("intro_uz").notNull(),
+  introEn: text("intro_en").notNull(),
+  introRu: text("intro_ru").notNull(),
+  affiliationUz: text("affiliation_uz").notNull(),
+  affiliationEn: text("affiliation_en").notNull(),
+  affiliationRu: text("affiliation_ru").notNull(),
+  interestsUz: text("interests_uz").array().notNull().default([]),
+  interestsEn: text("interests_en").array().notNull().default([]),
+  interestsRu: text("interests_ru").array().notNull().default([]),
+  citations: integer("citations").notNull().default(0),
+  hIndex: integer("h_index").notNull().default(0),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+// Google Scholar / ORCID / Scopus / Web of Science profile cards — label,
+// href and the id shown as `sub` are proper nouns/identifiers, not translated.
+export const researchProfileLinks = pgTable("research_profile_links", {
+  id: serial("id").primaryKey(),
+  label: text("label").notNull(),
+  href: text("href").notNull(),
+  mono: text("mono").notNull(),
+  tone: text("tone").notNull().default("accent"),
+  sub: text("sub"),
+  status: text("status").notNull().default("draft"),
+  sortOrder: integer("sort_order").notNull().default(0),
+});
+
+// Replaces the previously-fixed bachelor/master/phd tuple — shared by both
+// ResearchPage's accordion and About's education list, so admin can add
+// stages (e.g. school, lyceum) without a code change.
+export const educationStages = pgTable("education_stages", {
+  id: serial("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  labelUz: text("label_uz").notNull(),
+  labelEn: text("label_en").notNull(),
+  labelRu: text("label_ru").notNull(),
+  descriptionUz: text("description_uz").notNull(),
+  descriptionEn: text("description_en").notNull(),
+  descriptionRu: text("description_ru").notNull(),
+  year: text("year"),
+  ongoing: boolean("ongoing").notNull().default(false),
+  status: text("status").notNull().default("draft"),
   sortOrder: integer("sort_order").notNull().default(0),
 });
 

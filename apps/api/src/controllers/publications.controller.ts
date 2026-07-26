@@ -1,7 +1,7 @@
 import type { Context } from "hono";
-import { getAllPublications } from "../services/publications.service";
+import { getPublishedPublications } from "../services/publications.service";
 
 export async function listPublications(c: Context) {
-  const items = await getAllPublications();
+  const items = await getPublishedPublications();
   return c.json({ data: items });
 }

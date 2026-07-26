@@ -1,7 +1,7 @@
 // Seeds the curated projects/publications from SAHIFALAR.md (sections 3.1
 // and 5). Run with: bun run db:seed
 import { getDb } from "./client";
-import { portfolioItems, professions, publications } from "./schema";
+import { portfolioItems, professions, publications, researchProfile, researchProfileLinks, educationStages } from "./schema";
 
 async function seed() {
   const db = getDb();
@@ -192,7 +192,115 @@ async function seed() {
         sortOrder: 3,
       },
     ])
+    .onConflictDoNothing({ target: publications.title });
+
+  await db
+    .insert(researchProfile)
+    .values([
+      {
+        introUz: "Ilmiy faoliyatim elektr energetikasi va amaliy sun'iy intellekt kesishmasida, tarmoqlar barqarorligiga qaratilgan.",
+        introEn: "My research sits at the intersection of electrical power engineering and applied AI, focused on the reliability of distribution networks.",
+        introRu: "Мои исследования — на стыке электроэнергетики и прикладного ИИ, сфокусированы на надёжности распределительных сетей.",
+        affiliationUz: "O'zbekiston Respublikasi Fanlar akademiyasi Energetika muammolari instituti",
+        affiliationEn: "Institute of Energy Problems of the Academy of Sciences of the Republic of Uzbekistan",
+        affiliationRu: "Институт проблем энергетики Академии наук Республики Узбекистан",
+        interestsUz: ["Elektr energetikasi", "Qayta tiklanuvchi energiya", "Energo audit", "Data Science", "Sun'iy intellekt"],
+        interestsEn: ["Power Engineering", "Renewable Energy", "Energy Audit", "Data Science", "Artificial Intelligence"],
+        interestsRu: ["Электроэнергетика", "Возобновляемая энергия", "Энергоаудит", "Data Science", "Искусственный интеллект"],
+        citations: 6,
+        hIndex: 2,
+      },
+    ])
     .onConflictDoNothing();
+
+  await db
+    .insert(researchProfileLinks)
+    .values([
+      {
+        label: "Google Scholar",
+        mono: "GS",
+        href: "https://scholar.google.com/citations?user=BaANHkUAAAAJ&hl=en",
+        tone: "accent",
+        status: "published",
+        sortOrder: 1,
+      },
+      {
+        label: "ORCID",
+        mono: "OR",
+        href: "https://orcid.org/0009-0001-5136-5830",
+        tone: "pulse",
+        sub: "0009-0001-5136-5830",
+        status: "published",
+        sortOrder: 2,
+      },
+      {
+        label: "Scopus",
+        mono: "SC",
+        href: "https://www.scopus.com/authid/detail.uri?authorId=59227849800",
+        tone: "accent",
+        sub: "59227849800",
+        status: "published",
+        sortOrder: 3,
+      },
+      {
+        label: "Web of Science",
+        mono: "WS",
+        href: "https://www.webofscience.com/wos/author/record/QQC-3251-2026",
+        tone: "pulse",
+        sub: "QQC-3251-2026",
+        status: "published",
+        sortOrder: 4,
+      },
+    ])
+    .onConflictDoNothing();
+
+  await db
+    .insert(educationStages)
+    .values([
+      {
+        slug: "bachelor",
+        labelUz: "Bakalavr",
+        labelEn: "Bachelor's",
+        labelRu: "Бакалавриат",
+        descriptionUz: "Bakalavr — Farg'ona politexnika instituti, \"Energetika (gidroenergetika)\", Muhandis-energetik, 2023-yil 1-iyul, Farg'ona",
+        descriptionEn: "Bachelor's — Fergana Polytechnic Institute, \"Power Engineering (hydro power engineering)\", Energy Engineer, 1 July 2023, Fergana",
+        descriptionRu: "Бакалавр — Ферганский политехнический институт, «Энергетика (гидроэнергетика)», инженер-энергетик, 1 июля 2023, Фергана",
+        year: "2023",
+        ongoing: false,
+        status: "published",
+        sortOrder: 3,
+      },
+      {
+        slug: "master",
+        labelUz: "Magistr",
+        labelEn: "Master's",
+        labelRu: "Магистратура",
+        descriptionUz:
+          "Magistr — \"TIIAME\" Milliy tadqiqot universiteti, \"Elektr ta'minoti (tarmoqlar bo'yicha)\", Muhandis-energetik, 2025-yil 20-iyun, Toshkent",
+        descriptionEn:
+          "Master's — \"TIIAME\" National Research University, \"Power supply (by networks)\", Power Engineer, 20 June 2025, Tashkent",
+        descriptionRu:
+          "Магистр — Национальный исследовательский университет «TIIAME», «Электроснабжение (по сетям)», инженер-энергетик, 20 июня 2025, Ташкент",
+        year: "2025",
+        ongoing: false,
+        status: "published",
+        sortOrder: 4,
+      },
+      {
+        slug: "phd",
+        labelUz: "PhD izlanuvchisi",
+        labelEn: "PhD candidate",
+        labelRu: "Соискатель PhD",
+        descriptionUz: "PhD izlanuvchisi — 05.05.01 ixtisosligi bo'yicha (davom etmoqda)",
+        descriptionEn: "PhD candidate — specialty 05.05.01 (in progress)",
+        descriptionRu: "Соискатель PhD — специальность 05.05.01 (в процессе)",
+        year: null,
+        ongoing: true,
+        status: "published",
+        sortOrder: 5,
+      },
+    ])
+    .onConflictDoNothing({ target: educationStages.slug });
 
   console.log("Seed complete.");
 }

@@ -48,6 +48,15 @@ const NAV = [
     ),
   },
   {
+    to: "/admin/research",
+    label: "Research",
+    icon: (
+      <svg {...iconProps}>
+        <path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5V6.5A2.5 2.5 0 016.5 4H20v15" />
+      </svg>
+    ),
+  },
+  {
     to: "/admin/messages",
     label: "Messages",
     icon: (

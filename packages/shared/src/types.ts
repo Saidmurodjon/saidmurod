@@ -72,6 +72,76 @@ export interface Publication {
   year: number;
   url?: string;
   citationCount?: number;
+  status: PortfolioStatus;
+  sortOrder: number;
+}
+
+// Public shape: locale-resolved research summary shown on /research.
+export interface ResearchProfile {
+  id: number;
+  intro: string;
+  affiliation: string;
+  interests: string[];
+  citations: number;
+  hIndex: number;
+}
+
+// Admin shape: full record with all three locales, edited as one form
+// (no publish toggle — it's the site owner's identity info, always live).
+export interface ResearchProfileRecord {
+  id: number;
+  introUz: string;
+  introEn: string;
+  introRu: string;
+  affiliationUz: string;
+  affiliationEn: string;
+  affiliationRu: string;
+  interestsUz: string[];
+  interestsEn: string[];
+  interestsRu: string[];
+  citations: number;
+  hIndex: number;
+}
+
+// Google Scholar / ORCID / Scopus / Web of Science etc. — not localized
+// (label/href/id are proper nouns).
+export interface ProfileLink {
+  id: number;
+  label: string;
+  href: string;
+  mono: string;
+  tone: "accent" | "pulse";
+  sub?: string | null;
+  status: PortfolioStatus;
+  sortOrder: number;
+}
+
+// Public shape: locale-resolved education timeline entry (school, lyceum,
+// bachelor's, master's, PhD, ...).
+export interface EducationStage {
+  id: number;
+  slug: string;
+  label: string;
+  description: string;
+  year?: string | null;
+  ongoing: boolean;
+  status: PortfolioStatus;
+  sortOrder: number;
+}
+
+export interface EducationStageRecord {
+  id: number;
+  slug: string;
+  labelUz: string;
+  labelEn: string;
+  labelRu: string;
+  descriptionUz: string;
+  descriptionEn: string;
+  descriptionRu: string;
+  year?: string | null;
+  ongoing: boolean;
+  status: PortfolioStatus;
+  sortOrder: number;
 }
 
 export interface ContactMessage {

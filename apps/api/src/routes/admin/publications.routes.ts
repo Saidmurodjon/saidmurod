@@ -1,0 +1,37 @@
+import { Hono } from "hono";
+import { zValidator } from "@hono/zod-validator";
+import { z } from "zod";
+import { listAllPublications, postPublication, patchPublication, removePublication } from "../../controllers/admin/publications.controller";
+import { requireAdminAuth } from "../../middlewares/requireAdminAuth";
+
+const createSchema = z.object({
+  title: z.string().min(1),
+  authors: z.string().min(1),
+  venue: z.string().min(1),
+  year: z.number().int(),
+  url: z.string().url().nullable().optional(),
+  citationCount: z.number().int().default(0),
+  // Unlike the DB column default (published, so the migration didn't hide
+  // existing rows), new admin-created publications start as drafts — same
+  // convention as portfolio_items/professions.
+  status: z.enum(["draft", "published"]).default("draft"),
+  sortOrder: z.number().int().default(0),
+});
+
+const patchSchema = z.object({
+  title: z.string().min(1).optional(),
+  authors: z.string().min(1).optional(),
+  venue: z.string().min(1).optional(),
+  year: z.number().int().optional(),
+  url: z.string().url().nullable().optional(),
+  citationCount: z.number().int().optional(),
+  status: z.enum(["draft", "published"]).optional(),
+  sortOrder: z.number().int().optional(),
+});
+
+export const adminPublicationsRoutes = new Hono()
+  .use("*", requireAdminAuth)
+  .get("/", listAllPublications)
+  .post("/", zValidator("json", createSchema), postPublication)
+  .patch("/:id", zValidator("json", patchSchema), patchPublication)
+  .delete("/:id", removePublication);

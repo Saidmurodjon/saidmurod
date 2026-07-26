@@ -2,51 +2,84 @@ import { useState } from "react";
 import { PageShell } from "../components/PageShell";
 import { useLocale } from "../i18n/LocaleContext";
 import { usePublications } from "../hooks/usePublications";
+import { useResearchProfile } from "../hooks/useResearchProfile";
+import { useProfileLinks } from "../hooks/useProfileLinks";
+import { useEducationStages } from "../hooks/useEducationStages";
 import { useReveal } from "../hooks/useReveal";
 
-interface ProfileLink {
-  label: string;
-  mono: string;
-  href: string;
-  tone: "accent" | "pulse";
-  sub?: string;
-}
-
-const PROFILE_LINKS: ProfileLink[] = [
-  { label: "Google Scholar", mono: "GS", href: "https://scholar.google.com/citations?user=BaANHkUAAAAJ&hl=en", tone: "accent" },
-  { label: "ORCID", mono: "OR", href: "https://orcid.org/0009-0001-5136-5830", tone: "pulse", sub: "0009-0001-5136-5830" },
-  { label: "Scopus", mono: "SC", href: "https://www.scopus.com/authid/detail.uri?authorId=59227849800", tone: "accent", sub: "59227849800" },
-  { label: "Web of Science", mono: "WS", href: "https://www.webofscience.com/wos/author/record/QQC-3251-2026", tone: "pulse", sub: "QQC-3251-2026" },
+// Static fallbacks below mirror today's seeded content (see
+// apps/api/src/db/seed.ts) and are only shown while the DB-backed hooks
+// haven't resolved yet — same resilience pattern as Professions.tsx.
+const FALLBACK_LINKS = [
+  { key: "GS", label: "Google Scholar", mono: "GS", href: "https://scholar.google.com/citations?user=BaANHkUAAAAJ&hl=en", tone: "accent" as const },
+  { key: "OR", label: "ORCID", mono: "OR", href: "https://orcid.org/0009-0001-5136-5830", tone: "pulse" as const, sub: "0009-0001-5136-5830" },
+  {
+    key: "SC",
+    label: "Scopus",
+    mono: "SC",
+    href: "https://www.scopus.com/authid/detail.uri?authorId=59227849800",
+    tone: "accent" as const,
+    sub: "59227849800",
+  },
+  {
+    key: "WS",
+    label: "Web of Science",
+    mono: "WS",
+    href: "https://www.webofscience.com/wos/author/record/QQC-3251-2026",
+    tone: "pulse" as const,
+    sub: "QQC-3251-2026",
+  },
 ];
 
-type EducationStage = "bachelor" | "master" | "phd";
-const EDUCATION_STAGES: EducationStage[] = ["bachelor", "master", "phd"];
-const EDUCATION_YEAR: Record<EducationStage, string> = { bachelor: "2023", master: "2025", phd: "—" };
-
 export function ResearchPage() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const { items } = usePublications();
-  const interests = t("research.interests").split("|");
-  const [openStage, setOpenStage] = useState<EducationStage | null>("phd");
+  const { profile } = useResearchProfile(locale);
+  const { links } = useProfileLinks();
+  const { stages } = useEducationStages(locale);
+
+  const interests = profile ? profile.interests : t("research.interests").split("|");
+  const affiliation = profile ? profile.affiliation : t("research.affiliation");
+  const intro = profile ? profile.intro : t("research.intro");
+  const citations = profile ? profile.citations : 6;
+  const hIndex = profile ? profile.hIndex : 2;
+
+  const displayLinks =
+    links && links.length > 0
+      ? links.map((l) => ({ key: String(l.id), label: l.label, mono: l.mono, href: l.href, tone: l.tone, sub: l.sub ?? undefined }))
+      : FALLBACK_LINKS;
+
+  const displayStages =
+    stages && stages.length > 0
+      ? stages.map((s) => ({ key: s.slug, label: s.label, year: s.year ?? "—", ongoing: s.ongoing, description: s.description }))
+      : (["bachelor", "master", "phd"] as const).map((slug) => ({
+          key: slug,
+          label: t(`research.education.${slug}Label`),
+          year: slug === "bachelor" ? "2023" : slug === "master" ? "2025" : "—",
+          ongoing: slug === "phd",
+          description: t(`about.education.${slug}`),
+        }));
+
+  const [openStage, setOpenStage] = useState<string | null>(() => displayStages.find((s) => s.ongoing)?.key ?? null);
   const { ref: eduRef, visible: eduVisible } = useReveal<HTMLDivElement>();
 
   return (
     <PageShell>
       <div className="mx-auto max-w-[860px] px-5 py-16 sm:px-8 sm:py-20">
         <h1 className="text-4xl font-medium tracking-tight text-ink sm:text-5xl">{t("research.title")}</h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{t("research.intro")}</p>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>
 
         <div className="mt-9 grid grid-cols-1 gap-6 sm:grid-cols-2">
           <div>
             <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">{t("research.affiliationLabel")}</h2>
-            <p className="text-sm leading-relaxed text-ink">{t("research.affiliation")}</p>
+            <p className="text-sm leading-relaxed text-ink">{affiliation}</p>
           </div>
           <div>
             <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">{t("research.statsLabel")}</h2>
             <p className="text-sm text-ink">
-              <b className="font-mono tabular-nums text-accent">6</b> {t("research.citations")}
+              <b className="font-mono tabular-nums text-accent">{citations}</b> {t("research.citations")}
               {" · "}
-              <b className="font-mono tabular-nums text-accent">2</b> {t("research.hIndex")}
+              <b className="font-mono tabular-nums text-accent">{hIndex}</b> {t("research.hIndex")}
             </p>
           </div>
         </div>
@@ -68,31 +101,30 @@ export function ResearchPage() {
         >
           <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">{t("research.educationLabel")}</h2>
           <ol className="flex flex-col border-l border-line-soft pl-5">
-            {EDUCATION_STAGES.map((stage) => {
-              const isOpen = openStage === stage;
-              const isOngoing = stage === "phd";
+            {displayStages.map((stage) => {
+              const isOpen = openStage === stage.key;
               return (
-                <li key={stage} className="relative">
+                <li key={stage.key} className="relative">
                   <span
-                    className={`absolute -left-[1.42rem] top-4 h-2 w-2 rounded-full ${isOngoing ? "bg-[var(--pulse)] animate-pulse" : "bg-accent"}`}
+                    className={`absolute -left-[1.42rem] top-4 h-2 w-2 rounded-full ${stage.ongoing ? "bg-[var(--pulse)] animate-pulse" : "bg-accent"}`}
                   />
                   <button
                     type="button"
                     aria-expanded={isOpen}
-                    onClick={() => setOpenStage(isOpen ? null : stage)}
+                    onClick={() => setOpenStage(isOpen ? null : stage.key)}
                     className="flex w-full items-center justify-between gap-3 py-3 text-left"
                   >
                     <span className="text-sm font-medium text-ink">
-                      {t(`research.education.${stage}Label`)}
-                      <span className="ml-2 font-mono text-xs tabular-nums text-muted">{EDUCATION_YEAR[stage]}</span>
+                      {stage.label}
+                      <span className="ml-2 font-mono text-xs tabular-nums text-muted">{stage.year}</span>
                     </span>
                     <span className="flex items-center gap-2">
                       <span
                         className={`shrink-0 rounded-full px-2.5 py-0.5 text-[0.7rem] font-medium ${
-                          isOngoing ? "bg-bg-raised text-[var(--pulse)]" : "bg-[var(--pill-secondary-bg)] text-accent"
+                          stage.ongoing ? "bg-bg-raised text-[var(--pulse)]" : "bg-[var(--pill-secondary-bg)] text-accent"
                         }`}
                       >
-                        {isOngoing ? t("research.education.ongoing") : t("research.education.completed")}
+                        {stage.ongoing ? t("research.education.ongoing") : t("research.education.completed")}
                       </span>
                       <svg
                         viewBox="0 0 24 24"
@@ -106,7 +138,7 @@ export function ResearchPage() {
                       </svg>
                     </span>
                   </button>
-                  {isOpen && <p className="mb-4 max-w-xl text-sm leading-relaxed text-muted">{t(`about.education.${stage}`)}</p>}
+                  {isOpen && <p className="mb-4 max-w-xl text-sm leading-relaxed text-muted">{stage.description}</p>}
                 </li>
               );
             })}
@@ -116,9 +148,9 @@ export function ResearchPage() {
         <div className="mt-8">
           <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">{t("research.profilesLabel")}</h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {PROFILE_LINKS.map((p) => (
+            {displayLinks.map((p) => (
               <a
-                key={p.label}
+                key={p.key}
                 href={p.href}
                 target="_blank"
                 rel="noreferrer"

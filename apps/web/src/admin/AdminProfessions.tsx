@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { ProfessionRecord } from "@saidmurod/shared";
 import { API_BASE_URL } from "../config";
 import { PROFESSION_ICON_KEYS } from "../data/professionIcons";
+import { ChipListEditor } from "./ChipListEditor";
 
 type FormLocale = "Uz" | "En" | "Ru";
 const FORM_LOCALES: FormLocale[] = ["Uz", "En", "Ru"];
@@ -124,62 +125,6 @@ function toPayload(form: ProfessionForm) {
 const fieldClass =
   "w-full rounded-xl border border-line-soft bg-bg px-3.5 py-2.5 text-sm text-ink outline-none placeholder:text-muted focus:border-accent";
 
-// Add/remove chip editor for one locale's skill list — types a skill,
-// Enter (or "Add") appends it as a chip; each chip has its own × to remove.
-function SkillEditor({ skills, onChange }: { skills: string[]; onChange: (skills: string[]) => void }) {
-  const [draft, setDraft] = useState("");
-
-  function addSkill() {
-    const value = draft.trim();
-    if (value && !skills.includes(value)) {
-      onChange([...skills, value]);
-    }
-    setDraft("");
-  }
-
-  return (
-    <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap gap-1.5">
-        {skills.map((skill) => (
-          <span key={skill} className="flex items-center gap-1.5 rounded-full bg-bg px-3 py-1 text-xs text-ink">
-            {skill}
-            <button
-              type="button"
-              onClick={() => onChange(skills.filter((s) => s !== skill))}
-              aria-label={`Remove ${skill}`}
-              className="text-muted hover:text-[var(--pulse)]"
-            >
-              ×
-            </button>
-          </span>
-        ))}
-        {skills.length === 0 && <span className="text-xs text-muted">No skills yet</span>}
-      </div>
-      <div className="flex gap-2">
-        <input
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              e.preventDefault();
-              addSkill();
-            }
-          }}
-          placeholder="Type a skill, press Enter"
-          className={fieldClass}
-        />
-        <button
-          type="button"
-          onClick={addSkill}
-          className="shrink-0 rounded-xl border border-line-soft px-3 text-sm text-ink hover:border-accent hover:text-accent"
-        >
-          Add
-        </button>
-      </div>
-    </div>
-  );
-}
-
 function ProfessionFields({
   form,
   setForm,
@@ -288,7 +233,7 @@ function ProfessionFields({
             })}
           </div>
         </div>
-        <SkillEditor skills={skills} onChange={setSkills} />
+        <ChipListEditor values={skills} onChange={setSkills} placeholder="Type a skill, press Enter" />
       </div>
       <textarea
         value={get("note")}
