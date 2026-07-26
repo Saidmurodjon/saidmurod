@@ -5,9 +5,9 @@ import { useLocale } from "../i18n/LocaleContext";
 import { replaceLocaleInPath } from "../i18n/paths";
 
 const OPTIONS: { value: Locale; label: string }[] = [
-  { value: "uz", label: "UZ — O'zbek" },
-  { value: "en", label: "EN — English" },
-  { value: "ru", label: "RU — Русский" },
+  { value: "uz", label: "O'zbek" },
+  { value: "en", label: "English" },
+  { value: "ru", label: "Русский" },
 ];
 
 export function LocaleDropdown() {
