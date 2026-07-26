@@ -6,7 +6,7 @@ import { contactIcon } from "../data/contactIcons";
 // changes, not worth a network round-trip on every page load).
 const QUICK_CHANNELS = [
   { key: "email", iconKey: "email", href: "mailto:info@saidmurod.com", value: "info@saidmurod.com" },
-  { key: "telegram", iconKey: "telegram", href: "https://t.me/saidmurod_hamdam", value: "@saidmurod_hamdam" },
+  { key: "telegram", iconKey: "telegram", href: "https://t.me/saidmurod_hamdam", value: "Telegram" },
   { key: "github", iconKey: "github", href: "https://github.com/Saidmurodjon", value: "GitHub" },
 ];
 

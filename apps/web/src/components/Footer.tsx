@@ -10,7 +10,7 @@ const DIRECT_LINKS = [
   { key: "phone", href: "tel:+998911312071", value: "+998 91 131 20 71" },
 ];
 const SOCIAL_LINKS = [
-  { key: "telegram", href: "https://t.me/saidmurod_hamdam", value: "@saidmurod_hamdam" },
+  { key: "telegram", href: "https://t.me/saidmurod_hamdam", value: "Telegram" },
   { key: "github", href: "https://github.com/Saidmurodjon", value: "GitHub" },
   { key: "linkedin", href: "https://www.linkedin.com/in/saidmurodjon/", value: "LinkedIn" },
 ];

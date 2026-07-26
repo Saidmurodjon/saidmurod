@@ -212,10 +212,13 @@ Migratsiyalar: `apps/api/drizzle/0000_...sql` (boshlang'ich sxema), `0001_...sql
 
 `.env` — root'da va `apps/api/`da nusxa (Bun ikkalasidan birini avtomatik topa olmagani uchun); ikkalasi ham `.gitignore`da.
 
-## 12. Deploy (hali qilinmagan — keyingi qadam)
+## 12. Deploy (kod tomoni tayyor — hisob ulanishi kutilmoqda)
 
-- `apps/web` → Cloudflare Pages (build: Vite).
-- `apps/api` → Cloudflare Workers (`wrangler deploy`).
-- Maxfiy qiymatlar `wrangler secret put` orqali (`DATABASE_URL`, `JWT_SECRET`, `RESEND_API_KEY`).
-- `rateLimit.ts` hozircha in-memory — Workers'ga o'tganda har bir isolate alohida xotira ishlatgani uchun KV yoki Durable Object'ga almashtirilishi kerak.
-- `WEB_BASE_URL` va CORS'dagi ruxsat etilgan origin'lar haqiqiy domenlarga yangilanishi kerak.
+- `apps/web` → Cloudflare Pages (build: `bun run build`, chiqish papkasi: `dist`). `public/_redirects` (`/* /index.html 200`) qo'shildi — bu bo'lmasa, react-router'ning `/en/contact` kabi ichki sahifalarini to'g'ridan-to'g'ri ochish/refresh qilishda 404 chiqadi.
+- `apps/api` → Cloudflare Workers (`bun run deploy` / `wrangler deploy`, dry-run uchun `bun run deploy:dry-run`). `wrangler` devDependency va bu ikki script `apps/api/package.json`ga qo'shildi.
+- **Muhim tuzatish**: parol hash'lash avval `Bun.password.hash/.verify` (argon2id) edi — bu Workers runtime'ida (`workerd`) mavjud emas (`Bun` global yo'q), production'da har bir login xatolik bergan bo'lardi. `apps/api/src/utils/password.ts` Web Crypto (`crypto.subtle`, PBKDF2-SHA256, 210 000 iteratsiya) ga o'tkazildi — bu ham Bun'da, ham Workers'da ishlaydi. Format: `pbkdf2$<iteratsiya>$<saltHex>$<hashHex>`. **Eslatma**: eski (agar mavjud bo'lsa) argon2id hash'lar endi mos kelmaydi — production'ga chiqishdan oldin `bun run db:seed` ichidagi/`seedAdmin.ts` orqali admin parolini qayta o'rnatish kerak.
+- `wrangler.toml`ga `compatibility_flags = ["nodejs_compat"]` qo'shildi — bu bo'lmasa `process.env` Workers'da `undefined` bo'lib, birinchi so'rovdayoq server yiqiladi. Shu faylga `[vars]` ostida `CONTACT_NOTIFY_EMAIL` va `WEB_BASE_URL` (maxfiy emas, shuning uchun commit qilinadi) ham qo'shildi — deploy'dan oldin `WEB_BASE_URL`ni haqiqiy domenga tekshirib qo'ying.
+- Maxfiy qiymatlar hali ham `wrangler secret put` orqali qo'lda o'rnatilishi kerak (kod bu ishni avtomatik qila olmaydi — Cloudflare hisobi kerak): `DATABASE_URL`, `JWT_SECRET`, `RESEND_API_KEY`.
+- CORS (`middlewares/cors.ts`) allaqachon faqat `saidmurod.com`/`blog.saidmurod.com`/`localhost:5173`ga ruxsat beradi — o'zgartirish shart emas.
+- **Hal qilinmagan, bilib turish kerak bo'lgan cheklov**: `rateLimit.ts` hozircha in-memory (`Map`) — Cloudflare Workers'da har bir isolate alohida xotira ishlatgani uchun global rate-limit sifatida ishlamaydi (faqat bitta isolate ichida cheklaydi). Shaxsiy sayt trafigi uchun best-effort sifatida qoldirilgan; qattiqroq himoya kerak bo'lsa, Cloudflare KV yoki Durable Object'ga o'tkazish kerak (buning uchun Cloudflare hisobida KV namespace yaratish kerak).
+- `bun test` (6/6 o'tdi) va `apps/web`da `bun run build` hamda `apps/api`da `wrangler deploy --dry-run` shu holatda muvaffaqiyatli tekshirildi.

@@ -12,7 +12,7 @@ type Status = "idle" | "sending" | "success" | "error";
 const CHANNELS = [
   { key: "email", group: "direct" as const, iconKey: "email", value: "info@saidmurod.com", href: "mailto:info@saidmurod.com" },
   { key: "phone", group: "direct" as const, iconKey: "phone", value: "+998 91 131 20 71", href: "tel:+998911312071" },
-  { key: "telegram", group: "social" as const, iconKey: "telegram", value: "@saidmurod_hamdam", href: "https://t.me/saidmurod_hamdam" },
+  { key: "telegram", group: "social" as const, iconKey: "telegram", value: "Telegram", href: "https://t.me/saidmurod_hamdam" },
   { key: "github", group: "social" as const, iconKey: "github", value: "GitHub", href: "https://github.com/Saidmurodjon" },
   { key: "linkedin", group: "social" as const, iconKey: "linkedin", value: "LinkedIn", href: "https://www.linkedin.com/in/saidmurodjon/" },
 ];

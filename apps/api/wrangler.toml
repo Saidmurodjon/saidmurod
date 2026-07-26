@@ -1,6 +1,16 @@
 name = "saidmurod-api"
 main = "src/index.ts"
 compatibility_date = "2025-01-01"
+# Required: without this, `process.env` is undefined on Workers (it's a
+# Node.js-only global) and every request crashes before reaching the router.
+compatibility_flags = ["nodejs_compat"]
 
-# Set with: wrangler secret put DATABASE_URL
-# Set with: wrangler secret put JWT_SECRET
+# Non-secret config — safe to commit, override per environment if needed.
+[vars]
+CONTACT_NOTIFY_EMAIL = "info@saidmurod.com"
+WEB_BASE_URL = "https://saidmurod.com"
+
+# Secrets — never put these here, set them with:
+#   wrangler secret put DATABASE_URL
+#   wrangler secret put JWT_SECRET
+#   wrangler secret put RESEND_API_KEY
