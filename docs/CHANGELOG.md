@@ -1,0 +1,43 @@
+# O'zgarishlar tarixi
+
+> Bu loyihaning ishlab chiqilishi davomida bir vaqtning o'zida ikkita Claude Code seansi (parallel ishlagan) tomonidan qilingan asosiy o'zgarishlarning inson o'qiy oladigan xulosasi. Aniq diff uchun har doim `git log`/`git show <hash>` asosiy manba hisoblanadi — bu fayl faqat umumiy tasvir beradi.
+
+## 2026-07-26 — Loyiha asosi
+
+- **Boshlang'ich commit** (`bf6817d`) — React+Vite+Tailwind frontend, Bun+Hono API, Neon+Drizzle DB, uz/en/ru i18n, admin panel va erkin suzuvchi rang-barang zarrachali hero fon bilan butun loyiha birinchi marta git'ga qo'shildi. Hujjatlar (`aim.md`, `stack.md`, `STRUKTURA.md` va h.k.) `docs/` papkasiga yig'ildi, `CLAUDE.md` ildizda qoldi.
+- Ikkita parallel Claude Code seansi bitta ish papkasida ishlashi mumkinligi sababli, `CLAUDE.md`ga **"Parallel seanslar"** bo'limi qo'shildi (`2bd8959`) — doira ajratish, tez-tez commit qilish, destruktiv git buyruqlaridan oldin `git status` tekshirish qoidalari bilan.
+
+## Hero va Research sahifasi (1-seans)
+
+- Home sahifadagi soxta "voltage sparkline/uptime" statusbar olib tashlandi — real ma'lumot bermay, faqat vizual shovqin qo'shayotgan edi (`efe9da1`).
+- Hero fonidagi zarracha animatsiyasi to'liq qayta yozildi: qat'iy 5 qatorli to'lqin o'rniga erkin suzuvchi, rang-barang (ko'k/binafsha/amber/atirgul) zarrachalar, chuqurlik (parallaks) hissi, sichqoncha bilan itarish+burama effekti.
+- **Research (Ilmiy faoliyat) sahifasi interaktiv qilindi** (`fa15a8e`): Bakalavr/Magistr/PhD bosqichlari uchun ochiladigan (accordion) timeline, "Yakunlangan"/"Davom etmoqda" holat belgilari; Google Scholar/ORCID/Scopus/Web of Science havolalari monogram-belgili, ID ko'rsatuvchi interaktiv kartalarga aylantirildi.
+- `professions.controller.ts`/`professions.service.ts`da tur (type) xatolari tuzatildi — `slug` parametri `undefined` bo'lishi mumkinligi va `createProfession`ning `?? null` tekshiruvini unutgani (`c28a9b4`).
+
+## Professions (Yo'nalishlar) — to'liq DB-asosli qilindi (2-seans)
+
+- Yo'nalishlar (Full-stack dasturchi, Energo auditor va h.k.) avval kodga qattiq yozilgan edi — endi `professions` jadvali + public/admin API orqali boshqariladi, `/admin/professions`da to'liq CRUD (`2e46a95`).
+- Har bir yo'nalish matni **uch tilda alohida** saqlanadi (titleUz/titleEn/titleRu va h.k.), admin formasida Uz/En/Ru tab-almashtirgich bilan (`caaa80b`).
+- Yo'nalish "unpublish" qilinsa, uning portfolio loyihalari ham avtomatik yashiriladi (cascade); `/portfolio`ga har bir yo'nalish uchun "Ko'nikmalar" (skills) ko'rsatuvchi bo'lim qo'shildi (`c3ccbec`), keyin filtr pill'lari bilan birlashtirildi (`16cfc8f`).
+- Ko'nikma chip'lariga ikonka va hover effekti qo'shildi (`bec1d95`); admin panelda vergul bilan ajratilgan matn o'rniga qo'shish/o'chirish chip-muharriri (`cb7fd6f`), va bitta tildan boshqasiga ko'nikmalarni nusxalash tugmasi (`7188fa5`) qo'shildi.
+- Bosh sahifada qaysi loyihalar ko'rsatilishini admin endi aniq belgilaydi — `isFeatured` maydoni va "Feature on home" tugmasi orqali, avvalgi "birinchi 3 tasi" mantig'i o'rniga (`a2d0411`).
+
+## Admin panel — Dashboard va sidebar (1-seans)
+
+- YRES loyihasining admin dashboard'i namuna olinib, `/admin/dashboard` qo'shildi: portfolio/professions/xabarlar bo'yicha metrik kartalar, kategoriya bo'yicha bar-chart, so'nggi xabarlar ro'yxati — yangi backend endpoint yoki kutubxona (recharts) qo'shmasdan, mavjud admin API'lar va sof Tailwind bilan (`dd07c25`).
+- `AdminLayout`dagi tekis yuqori navigatsiya o'rniga **kichraytiriladigan chap sidebar** (holat `localStorage`da saqlanadi, uzun sahifalarda ham ko'rinishi uchun `sticky`), mobil uchun ikon qatori, kichraytirish tugmasi navbarga ko'chirildi.
+
+## Research sahifasi — to'liq admin-boshqariladigan qilindi (2-seans)
+
+- `/research` deyarli butunlay kodga yozilgan edi (intro, iqtibos/h-index sonlari, Scholar/ORCID/Scopus/WoS ro'yxati, ta'lim bosqichlari). Endi `research_profile`, `research_profile_links`, `education_stages` jadvallari qo'shildi — `education_stages` ham `/research`, ham `/about` sahifasi tomonidan ishlatiladi, ikkalasi bir-biridan uzilib qolmasligi uchun (`1c14afa`).
+- `publications` jadvaliga `status` ustuni va to'liq admin CRUD qo'shildi; shu jarayonda `onConflictDoNothing()`da unique target yo'qligi sababli seed skripti qayta ishga tushirilganda yozuvlar uch marta ko'payib ketayotgan eski xato ham tuzatildi.
+- Yangi `/admin/research` sahifasi to'rtta bo'lim bilan: profil formasi, havolalar ro'yxati, ta'lim bosqichlari, nashrlar.
+
+## So'nggi tozalash
+
+- Yo'nalishlar soni endi dinamik bo'lgani uchun "To'rt yo'nalish" sarlavhasidagi qattiq "to'rt" soni olib tashlandi; til tanlash ro'yxatidan ortiqcha "UZ —" prefiksi olib tashlandi (`9446942`).
+- Hero'dagi "100+ audit qilingan obyekt" ko'rsatkichi haqiqiy songa mos ravishda "70+"ga tuzatildi (`fad39c1`).
+
+## Push holati
+
+Barcha yuqoridagi commitlar `main` branch orqali `github.com/Saidmurodjon/saidmurod`ga push qilingan (birinchi push shu sessiyada amalga oshirildi — repo shu vaqtgacha bo'sh edi).

@@ -108,7 +108,7 @@ saidmurod/
 ├── .env / .env.example
 ├── package.json (Bun workspaces), tsconfig.json
 ├── CLAUDE.md
-├── docs/  (aim.md, stack.md, WEBURLS.md, SAHIFALAR.md, DIZAYN.md, STRUKTURA.md — shu fayl, answers.md)
+├── docs/  (aim.md, stack.md, WEBURLS.md, SAHIFALAR.md, DIZAYN.md, STRUKTURA.md — shu fayl, answers.md, CHANGELOG.md)
 └── assets/  (diplom/sertifikat PDF'lari — saytga yuklanmaydi, faqat matn sifatida ishlatildi)
 ```
 
