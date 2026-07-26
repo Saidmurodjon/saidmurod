@@ -1,7 +1,9 @@
 import { useLocale } from "../i18n/LocaleContext";
 import { useContactChannels } from "../hooks/useContactChannels";
+import { useProfileLinks } from "../hooks/useProfileLinks";
 
-// Shown only while /api/contact-channels hasn't resolved yet.
+// Shown only while /api/contact-channels or /api/research-links hasn't
+// resolved yet.
 const FALLBACK_DIRECT = [
   { key: "email", href: "mailto:info@saidmurod.com", value: "info@saidmurod.com" },
   { key: "phone", href: "tel:+998911312071", value: "+998 91 131 20 71" },
@@ -12,10 +14,26 @@ const FALLBACK_SOCIAL = [
   { key: "linkedin", href: "https://www.linkedin.com/in/saidmurodjon/", value: "LinkedIn" },
   { key: "instagram", href: "https://www.instagram.com/saidmurodjon.khamdamov/", value: "Instagram" },
 ];
+const FALLBACK_RESEARCH = [
+  { key: "scholar", href: "https://scholar.google.com/citations?user=BaANHkUAAAAJ&hl=en", value: "Google Scholar" },
+  { key: "orcid", href: "https://orcid.org/0009-0001-5136-5830", value: "ORCID" },
+  { key: "scopus", href: "https://www.scopus.com/authid/detail.uri?authorId=59227849800", value: "Scopus" },
+];
 
 export function Footer() {
   const { t } = useLocale();
   const { channels, loading: channelsLoading } = useContactChannels();
+  const { links, loading: linksLoading } = useProfileLinks();
+
+  // Same loading-gated fallback as directLinks/socialLinks below — never
+  // fall back while the fetch is still in flight, or an unpublished
+  // profile link would flash back in on every page load.
+  const researchLinks =
+    links && links.length > 0
+      ? links.map((l) => ({ key: String(l.id), href: l.href, value: l.label }))
+      : linksLoading
+        ? []
+        : FALLBACK_RESEARCH;
 
   // Only fall back once the fetch has actually finished and come back
   // empty — never while still loading, or an unpublished channel would
@@ -58,21 +76,11 @@ export function Footer() {
             </div>
             <div>
               <h4 className="mb-3 text-xs font-semibold text-muted">{t("footer.research")}</h4>
-              <a
-                href="https://scholar.google.com/citations?user=BaANHkUAAAAJ&hl=en"
-                className="mb-2 block text-sm text-ink no-underline hover:text-accent"
-              >
-                Google Scholar
-              </a>
-              <a href="https://orcid.org/0009-0001-5136-5830" className="mb-2 block text-sm text-ink no-underline hover:text-accent">
-                ORCID
-              </a>
-              <a
-                href="https://www.scopus.com/authid/detail.uri?authorId=59227849800"
-                className="mb-2 block text-sm text-ink no-underline hover:text-accent"
-              >
-                Scopus
-              </a>
+              {researchLinks.map((l) => (
+                <a key={l.key} href={l.href} className="mb-2 block text-sm text-ink no-underline hover:text-accent">
+                  {l.value}
+                </a>
+              ))}
             </div>
           </div>
         </div>
