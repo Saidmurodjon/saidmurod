@@ -1,5 +1,12 @@
 import { Link } from "react-router-dom";
 import { useLocale } from "../i18n/LocaleContext";
+import { contactIcon } from "../data/contactIcons";
+
+const QUICK_CHANNELS = [
+  { key: "email", href: "mailto:info@saidmurod.com", label: "info@saidmurod.com" },
+  { key: "telegram", href: "https://t.me/saidmurod_hamdam", label: "Telegram" },
+  { key: "github", href: "https://github.com/Saidmurodjon", label: "GitHub" },
+];
 
 export function ContactSection() {
   const { t, locale } = useLocale();
@@ -11,12 +18,31 @@ export function ContactSection() {
           <h2 className="text-2xl font-medium sm:text-[2.2rem]">{t("contact.title")}</h2>
         </div>
         <p className="max-w-xl text-[1.05rem] leading-relaxed text-muted">{t("contact.lede")}</p>
-        <Link
-          to={`/${locale}/contact`}
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-[var(--pill-primary-ink)] transition-all duration-[250ms] hover:-translate-y-0.5 hover:scale-[1.02] hover:opacity-90"
-        >
-          {t("hero.ctaContact")}
-        </Link>
+        <div className="mt-6 flex flex-wrap items-center gap-4">
+          <Link
+            to={`/${locale}/contact`}
+            className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-[var(--pill-primary-ink)] transition-all duration-[250ms] hover:-translate-y-0.5 hover:scale-[1.02] hover:opacity-90"
+          >
+            {t("hero.ctaContact")}
+          </Link>
+          <div className="flex gap-2">
+            {QUICK_CHANNELS.map((c) => (
+              <a
+                key={c.key}
+                href={c.href}
+                target={c.key === "email" ? undefined : "_blank"}
+                rel={c.key === "email" ? undefined : "noreferrer"}
+                aria-label={c.label}
+                title={c.label}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-line-soft text-ink transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+              >
+                <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] stroke-current fill-none" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+                  {contactIcon(c.key)}
+                </svg>
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
