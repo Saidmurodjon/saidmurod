@@ -10,6 +10,7 @@ import { ResearchPage } from "./routes/ResearchPage";
 import { ContactPage } from "./routes/ContactPage";
 import { AdminLogin } from "./admin/AdminLogin";
 import { AdminLayout } from "./admin/AdminLayout";
+import { AdminDashboard } from "./admin/AdminDashboard";
 import { AdminPortfolio } from "./admin/AdminPortfolio";
 import { AdminProfessions } from "./admin/AdminProfessions";
 import { AdminMessages } from "./admin/AdminMessages";
@@ -37,6 +38,15 @@ export default function App() {
             </Route>
 
             <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
+            <Route
+              path="/admin/dashboard"
+              element={
+                <AdminLayout>
+                  <AdminDashboard />
+                </AdminLayout>
+              }
+            />
             <Route
               path="/admin/portfolio"
               element={
