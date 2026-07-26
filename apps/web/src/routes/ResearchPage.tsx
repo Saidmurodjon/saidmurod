@@ -5,6 +5,7 @@ import { useResearchProfile } from "../hooks/useResearchProfile";
 import { useProfileLinks } from "../hooks/useProfileLinks";
 import { useEducationStages } from "../hooks/useEducationStages";
 import { useReveal } from "../hooks/useReveal";
+import { profileLinkIcon } from "../data/profileLinkIcons";
 
 // Static fallbacks below mirror today's seeded content (see
 // apps/api/src/db/seed.ts) and are only shown while the DB-backed hooks
@@ -102,7 +103,9 @@ export function ResearchPage() {
         <div className="mt-8">
           <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">{t("research.profilesLabel")}</h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {displayLinks.map((p) => (
+            {displayLinks.map((p) => {
+              const icon = profileLinkIcon(p.label);
+              return (
               <a
                 key={p.key}
                 href={p.href}
@@ -111,11 +114,17 @@ export function ResearchPage() {
                 className="group flex items-center gap-3 rounded-2xl border border-line-soft bg-bg-raised p-3.5 no-underline transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--shadow)]"
               >
                 <span
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-[var(--pill-primary-ink)] ${
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-[var(--pill-primary-ink)] transition-transform duration-300 group-hover:scale-110 ${
                     p.tone === "accent" ? "bg-accent" : "bg-[var(--pulse)]"
                   }`}
                 >
-                  {p.mono}
+                  {icon ? (
+                    <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] stroke-current fill-none" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+                      {icon}
+                    </svg>
+                  ) : (
+                    p.mono
+                  )}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-medium text-ink">{p.label}</span>
@@ -125,7 +134,8 @@ export function ResearchPage() {
                   ↗
                 </span>
               </a>
-            ))}
+              );
+            })}
           </div>
         </div>
 
