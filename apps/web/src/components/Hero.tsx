@@ -43,7 +43,7 @@ export function Hero() {
             <div className="mt-8 flex flex-wrap gap-3.5 sm:mt-12">
               <StatTile target={5} suffix="+" label={t("stats.dev")} delay={0} />
               <StatTile target={2} suffix="+" label={t("stats.audit")} delay={0.08} />
-              <StatTile target={100} suffix="+" label={t("stats.objects")} delay={0.16} />
+              <StatTile target={70} suffix="+" label={t("stats.objects")} delay={0.16} />
               <StatTile target={3} label={t("stats.publications")} delay={0.24} />
             </div>
           </div>
