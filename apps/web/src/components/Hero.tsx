@@ -1,11 +1,12 @@
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import { useLocale } from "../i18n/LocaleContext";
 import { useParticleField } from "../hooks/useParticleField";
 import { CodeTypewriter } from "./CodeTypewriter";
 import { StatTile } from "./StatTile";
 
 export function Hero() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const heroRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   useParticleField(canvasRef, heroRef);
@@ -32,12 +33,12 @@ export function Hero() {
                 >
                   {t("hero.ctaPortfolio")}
                 </a>
-                <a
-                  href="#contact"
+                <Link
+                  to={`/${locale}/contact`}
                   className="inline-flex items-center gap-2 rounded-full border border-[var(--pill-secondary-border)] bg-[var(--pill-secondary-bg)] px-6 py-3 font-medium text-ink transition-all duration-[250ms] hover:-translate-y-0.5 hover:scale-[1.02] hover:border-accent"
                 >
                   {t("hero.ctaContact")}
-                </a>
+                </Link>
               </div>
             </div>
             <div className="mt-8 flex flex-wrap gap-3.5 sm:mt-12">
