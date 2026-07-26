@@ -72,8 +72,10 @@ Bu loyihada ishlashda amal qilinadigan qoidalar. `saidmurod.com` — vizitka + p
 
 ## Deploy (Cloudflare)
 
-- `apps/web` — Cloudflare Pages'ga, `apps/api` — Cloudflare Workers'ga (`wrangler deploy`) alohida deploy qilinadi.
-- Deploy oldidan `bun test` va build (`vite build` / `wrangler deploy --dry-run`) muvaffaqiyatli o'tishi shart.
+- `apps/web` — Cloudflare Pages'ga, `apps/api` — Cloudflare Workers'ga alohida deploy qilinadi.
+- Deploy **Cloudflare'ning o'z GitHub integratsiyasi** orqali amalga oshiriladi (GitHub Actions emas): Cloudflare dashboard'da repo ulanadi (Pages uchun "Connect to Git", Workers uchun "Workers Builds"), `main`ga push bo'lganda Cloudflare o'zi build+deploy qiladi. Bu GitHub Secrets yoki `.github/workflows` talab qilmaydi — hammasi Cloudflare tomonida sozlanadi.
+- Backend sirlari (`DATABASE_URL`, `JWT_SECRET`, `RESEND_API_KEY`) GitHub'ga hech qachon qo'yilmaydi — `wrangler secret put <NAME>` orqali yoki Cloudflare dashboard'ning Worker → Settings → Variables sahifasidan to'g'ridan-to'g'ri Cloudflare'ga kiritiladi.
+- Deploy oldidan `bun test` va build (`vite build` / `wrangler deploy --dry-run`) lokalda muvaffaqiyatli o'tishi shart.
 
 ## Git va commit
 
