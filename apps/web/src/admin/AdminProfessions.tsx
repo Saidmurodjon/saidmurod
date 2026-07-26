@@ -267,7 +267,27 @@ function ProfessionFields({
         className={fieldClass}
       />
       <div>
-        <p className="mb-1.5 text-xs text-muted">Skills ({tab})</p>
+        <div className="mb-1.5 flex items-center justify-between">
+          <p className="text-xs text-muted">Skills ({tab})</p>
+          {/* Tech-stack style skills (e.g. "React", "PostgreSQL") are usually
+              identical across languages — copy instead of retyping per tab. */}
+          <div className="flex gap-2">
+            {FORM_LOCALES.filter((l) => l !== tab).map((other) => {
+              const otherSkills = form[`skills${other}` as "skillsUz" | "skillsEn" | "skillsRu"];
+              if (otherSkills.length === 0) return null;
+              return (
+                <button
+                  key={other}
+                  type="button"
+                  onClick={() => setSkills(otherSkills)}
+                  className="text-xs font-medium text-accent hover:underline"
+                >
+                  Copy from {other.toUpperCase()}
+                </button>
+              );
+            })}
+          </div>
+        </div>
         <SkillEditor skills={skills} onChange={setSkills} />
       </div>
       <textarea
