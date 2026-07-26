@@ -14,7 +14,6 @@ import { AdminDashboard } from "./admin/AdminDashboard";
 import { AdminPortfolio } from "./admin/AdminPortfolio";
 import { AdminProfessions } from "./admin/AdminProfessions";
 import { AdminResearch } from "./admin/AdminResearch";
-import { AdminContactChannels } from "./admin/AdminContactChannels";
 import { AdminMessages } from "./admin/AdminMessages";
 
 function ProfessionPageRoute() {
@@ -70,14 +69,6 @@ export default function App() {
               element={
                 <AdminLayout>
                   <AdminResearch />
-                </AdminLayout>
-              }
-            />
-            <Route
-              path="/admin/contact-info"
-              element={
-                <AdminLayout>
-                  <AdminContactChannels />
                 </AdminLayout>
               }
             />

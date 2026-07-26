@@ -2,20 +2,19 @@ import { useState, type FormEvent } from "react";
 import { PageShell } from "../components/PageShell";
 import { useLocale } from "../i18n/LocaleContext";
 import { API_BASE_URL } from "../config";
-import { useContactChannels } from "../hooks/useContactChannels";
 import { contactIcon } from "../data/contactIcons";
 
 type Status = "idle" | "sending" | "success" | "error";
 
-// Shown only while /api/contact-channels hasn't resolved yet (loading, or
-// the API isn't seeded) — same fallback pattern as Professions.tsx.
-const FALLBACK_CHANNELS = [
+// Static on purpose — see Footer.tsx for why (site-wide-ish chrome, rarely
+// changes, not worth a network round-trip + loading flicker). Mirrors the
+// DB's current published state; update here if it ever changes.
+const CHANNELS = [
   { key: "email", group: "direct" as const, iconKey: "email", value: "info@saidmurod.com", href: "mailto:info@saidmurod.com" },
   { key: "phone", group: "direct" as const, iconKey: "phone", value: "+998 91 131 20 71", href: "tel:+998911312071" },
-  { key: "telegram", group: "direct" as const, iconKey: "telegram", value: "@saidmurod_hamdam", href: "https://t.me/saidmurod_hamdam" },
+  { key: "telegram", group: "social" as const, iconKey: "telegram", value: "@saidmurod_hamdam", href: "https://t.me/saidmurod_hamdam" },
   { key: "github", group: "social" as const, iconKey: "github", value: "GitHub", href: "https://github.com/Saidmurodjon" },
   { key: "linkedin", group: "social" as const, iconKey: "linkedin", value: "LinkedIn", href: "https://www.linkedin.com/in/saidmurodjon/" },
-  { key: "instagram", group: "social" as const, iconKey: "instagram", value: "Instagram", href: "https://www.instagram.com/saidmurodjon.khamdamov/" },
 ];
 
 // Channels the card copies to the clipboard on click instead of navigating
@@ -112,7 +111,6 @@ export function ContactPage() {
   const { t } = useLocale();
   const [status, setStatus] = useState<Status>("idle");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const { channels, loading: channelsLoading } = useContactChannels();
 
   const sublabelKey: Record<string, string> = {
     email: t("contact.channels.emailLabel"),
@@ -120,19 +118,8 @@ export function ContactPage() {
     telegram: t("contact.channels.telegramLabel"),
   };
 
-  // Only fall back to the hardcoded list once the fetch has actually
-  // finished and come back empty — never while it's still in flight, or a
-  // channel the admin just unpublished would flash back in on every load
-  // (the fallback doesn't know about draft/published state).
-  const displayChannels =
-    channels && channels.length > 0
-      ? channels.map((c) => ({ key: String(c.id), group: c.group, iconKey: c.iconKey, value: c.value, href: c.href }))
-      : channelsLoading
-        ? []
-        : FALLBACK_CHANNELS;
-
-  const directChannels = displayChannels.filter((c) => c.group === "direct");
-  const socialChannels = displayChannels.filter((c) => c.group === "social");
+  const directChannels = CHANNELS.filter((c) => c.group === "direct");
+  const socialChannels = CHANNELS.filter((c) => c.group === "social");
 
   function copyValue(key: string, value: string) {
     navigator.clipboard.writeText(value).then(() => {
@@ -203,47 +190,43 @@ export function ContactPage() {
           </form>
 
           <div className="flex flex-col gap-5">
-            {directChannels.length > 0 && (
-              <div>
-                <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">{t("footer.contact")}</h2>
-                <div className="flex flex-col gap-1.5">
-                  {directChannels.map((c) => (
-                    <ChannelRow
-                      key={c.key}
-                      iconKey={c.iconKey}
-                      sublabel={sublabelKey[c.iconKey] ?? null}
-                      value={c.value}
-                      href={c.href}
-                      copyable={COPYABLE_ICON_KEYS.has(c.iconKey)}
-                      copied={copiedKey === c.key}
-                      copiedLabel={t("contact.channels.copied")}
-                      onCopy={() => copyValue(c.key, c.value)}
-                    />
-                  ))}
-                </div>
+            <div>
+              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">{t("footer.contact")}</h2>
+              <div className="flex flex-col gap-1.5">
+                {directChannels.map((c) => (
+                  <ChannelRow
+                    key={c.key}
+                    iconKey={c.iconKey}
+                    sublabel={sublabelKey[c.iconKey] ?? null}
+                    value={c.value}
+                    href={c.href}
+                    copyable={COPYABLE_ICON_KEYS.has(c.iconKey)}
+                    copied={copiedKey === c.key}
+                    copiedLabel={t("contact.channels.copied")}
+                    onCopy={() => copyValue(c.key, c.value)}
+                  />
+                ))}
               </div>
-            )}
+            </div>
 
-            {socialChannels.length > 0 && (
-              <div>
-                <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">{t("footer.social")}</h2>
-                <div className="flex flex-col gap-1.5">
-                  {socialChannels.map((c) => (
-                    <ChannelRow
-                      key={c.key}
-                      iconKey={c.iconKey}
-                      sublabel={null}
-                      value={c.value}
-                      href={c.href}
-                      copyable={false}
-                      copied={false}
-                      copiedLabel=""
-                      onCopy={() => {}}
-                    />
-                  ))}
-                </div>
+            <div>
+              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">{t("footer.social")}</h2>
+              <div className="flex flex-col gap-1.5">
+                {socialChannels.map((c) => (
+                  <ChannelRow
+                    key={c.key}
+                    iconKey={c.iconKey}
+                    sublabel={null}
+                    value={c.value}
+                    href={c.href}
+                    copyable={false}
+                    copied={false}
+                    copiedLabel=""
+                    onCopy={() => {}}
+                  />
+                ))}
               </div>
-            )}
+            </div>
           </div>
         </div>
       </div>

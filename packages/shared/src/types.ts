@@ -132,19 +132,6 @@ export interface EducationStageRecord {
   sortOrder: number;
 }
 
-// Email/phone/Telegram/GitHub/LinkedIn/Instagram — shown on /contact, the
-// home contact teaser and the footer. Not localized (proper nouns/values).
-// `iconKey` must match a key in apps/web/src/data/contactIcons.tsx.
-export interface ContactChannel {
-  id: number;
-  iconKey: string;
-  group: "direct" | "social";
-  value: string;
-  href: string;
-  status: PortfolioStatus;
-  sortOrder: number;
-}
-
 export interface ContactMessage {
   name: string;
   email: string;

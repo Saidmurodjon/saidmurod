@@ -1,28 +1,17 @@
 import { Link } from "react-router-dom";
 import { useLocale } from "../i18n/LocaleContext";
-import { useContactChannels } from "../hooks/useContactChannels";
 import { contactIcon } from "../data/contactIcons";
 
-// Shown only while /api/contact-channels hasn't resolved yet.
-const FALLBACK_QUICK_CHANNELS = [
+// Static on purpose — see Footer.tsx for why (site-wide chrome, rarely
+// changes, not worth a network round-trip on every page load).
+const QUICK_CHANNELS = [
   { key: "email", iconKey: "email", href: "mailto:info@saidmurod.com", value: "info@saidmurod.com" },
-  { key: "telegram", iconKey: "telegram", href: "https://t.me/saidmurod_hamdam", value: "Telegram" },
+  { key: "telegram", iconKey: "telegram", href: "https://t.me/saidmurod_hamdam", value: "@saidmurod_hamdam" },
   { key: "github", iconKey: "github", href: "https://github.com/Saidmurodjon", value: "GitHub" },
 ];
 
 export function ContactSection() {
   const { t, locale } = useLocale();
-  const { channels, loading: channelsLoading } = useContactChannels();
-
-  // Only fall back once the fetch has actually finished and come back
-  // empty — never while still loading, or an unpublished channel would
-  // flash back in on every page load (see ContactPage.tsx for the same fix).
-  const quickChannels =
-    channels && channels.length > 0
-      ? channels.slice(0, 3).map((c) => ({ key: String(c.id), iconKey: c.iconKey, href: c.href, value: c.value }))
-      : channelsLoading
-        ? []
-        : FALLBACK_QUICK_CHANNELS;
 
   return (
     <section id="contact" className="py-14 sm:py-20 md:py-24">
@@ -39,7 +28,7 @@ export function ContactSection() {
             {t("hero.ctaContact")}
           </Link>
           <div className="flex gap-2">
-            {quickChannels.map((c) => (
+            {QUICK_CHANNELS.map((c) => (
               <a
                 key={c.key}
                 href={c.href}

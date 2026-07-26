@@ -36,21 +36,21 @@ saidmurod/
 │   │   │   │   ├── ProfessionPage.tsx          # Umumiy komponent, `slug` prop → /api/professions/:slug (DB bo'lmasa 4 ta asl professiya uchun statik fallback)
 │   │   │   │   ├── PortfolioPage.tsx           # Kategoriya filtri bilan to'liq portfolio
 │   │   │   │   ├── ResearchPage.tsx            # /api/research-profile, /api/research-links, /api/education-stages, /api/publications (barchasi DB'dan, statik fallback bilan)
-│   │   │   │   └── ContactPage.tsx             # Ishlaydigan forma → /api/contact
+│   │   │   │   └── ContactPage.tsx             # Ishlaydigan forma (→ /api/contact) + statik email/telefon/ijtimoiy kartalar (qasddan DB'dan emas — pastga qarang)
 │   │   │   ├── admin/                        # Himoyalangan, i18n'siz, public nav'da yo'q
 │   │   │   │   ├── AdminLogin.tsx              # /admin/login
 │   │   │   │   ├── AdminLayout.tsx             # useAdminAuth orqali himoya + Portfolio/Messages nav
 │   │   │   │   ├── AdminPortfolio.tsx          # /admin/portfolio — to'liq tahrirlash + publish/draft
 │   │   │   │   ├── AdminProfessions.tsx        # /admin/professions — to'liq CRUD (ro'yxat kartasi + batafsil sahifa matni)
-│   │   │   │   ├── AdminResearch.tsx           # /admin/research — profil (intro/tashkilot/qiziqish/statistika), profil havolalari, ta'lim bosqichlari, nashrlar — 4 bo'lim, bittasi CRUD ro'yxat emas (profil — yagona yozuv)
+│   │   │   │   ├── AdminResearch.tsx           # /admin/research — profil (faqat intro, 3 tilda), profil havolalari, ta'lim bosqichlari, nashrlar — 4 bo'lim, bittasi CRUD ro'yxat emas (profil — yagona yozuv). Affiliation/statistika/qiziqishlar keyinchalik olib tashlandi (foydalanuvchi so'rovi)
 │   │   │   │   ├── ChipListEditor.tsx          # Umumiy "yoz + Enter → chip, ×  bilan o'chir" komponenti (skills, research interests)
 │   │   │   │   ├── AdminMessages.tsx           # /admin/messages — xabarlarni ko'rish va javob yozish
 │   │   │   │   └── useAdminAuth.ts             # /api/admin/auth/me orqali sessiya tekshiruvi
 │   │   │   ├── components/
-│   │   │   │   ├── Header.tsx, Footer.tsx, PageShell.tsx
+│   │   │   │   ├── Header.tsx, Footer.tsx, PageShell.tsx  # Footer'ning Contact/Social ustunlari statik (qasddan — pastga qarang), Research ustuni hamon /api/research-links'dan
 │   │   │   │   ├── LocaleDropdown.tsx, ThemeToggle.tsx
 │   │   │   │   ├── Hero.tsx, CodeTypewriter.tsx, StatTile.tsx
-│   │   │   │   ├── Professions.tsx, Portfolio.tsx, ContactSection.tsx
+│   │   │   │   ├── Professions.tsx, Portfolio.tsx, ContactSection.tsx  # ContactSection'dagi tezkor havolalar ham statik
 │   │   │   ├── hooks/
 │   │   │   │   ├── useParticleField.ts         # Hero'dagi signal-to'lqin canvas animatsiyasi
 │   │   │   │   ├── useReveal.ts, useCountUp.ts
@@ -160,15 +160,17 @@ Qoida: **route → controller → service → db** (backend), **sahifa → hook 
 | `portfolio_items` | `id`, `slug`, `title`, `description`, `categories[]` (erkin matn massivi — bitta loyiha bir nechta professiyaga tegishli bo'lishi mumkin, masalan YRES `["developer","energy-audit"]`; har biri `professions.slug`ga mos bo'lishi kutiladi, lekin FK yo'q), `tech_stack[]`, `demo_url`, `github_url`, `image_url`, `status` (`draft`/`published`), `is_featured` (bosh sahifada ko'rsatish uchun admin belgisi), `sort_order`, `created_at`, `updated_at` | Kaskad qoida: element faqat **barcha** `categories`si tegishli professiyalarda `draft` bo'lsa yashiriladi — kamida bittasi published (yoki professionga mos kelmasa) bo'lsa ko'rinadi (`portfolio.service.ts`, JS qatlamida, DB join emas) |
 | `professions` | `id`, `slug`, `title`, `short_description`, `icon`, `detail_intro`, `skills_label` (ixtiyoriy), `skills[]`, `note` (ixtiyoriy), `cta_label`/`cta_path` (ixtiyoriy), `status` (`draft`/`published`), `sort_order`, `created_at`, `updated_at` | Bosh sahifadagi kartalar, `/portfolio` filtri va `/professions/:slug` batafsil sahifasini boshqaradi — to'liq `/admin/professions` orqali CRUD. Seed: asl 4 professiya (`developer`, `energy-audit`, `researcher`, `data-science`), barchasi `published` |
 | `publications` | `id`, `title` (**unique** — seed/admin `onConflictDoNothing` shu ustunga tayanadi), `authors`, `venue`, `year`, `url`, `citation_count`, `status` (`draft`/`published`, **default `published`** — boshqa jadvallardan farqli, aks holda migratsiya mavjud 3 ta nashrni yashirib qo'yardi; yangi admin yozuvlari `draft`dan boshlanadi), `sort_order` | Seed: 3 ta real nashr (ORCID/Scholar'dan), Google Scholar API integratsiyasi yo'q — qo'lda admin CRUD orqali boshqariladi |
-| `research_profile` | `id`, `intro_{uz,en,ru}`, `affiliation_{uz,en,ru}`, `interests_{uz,en,ru}[]`, `citations`, `h_index`, `updated_at` | Yagona qator (`/research` sahifasining "kimman" xulosasi) — publish/draft yo'q, doim ko'rinadi, `/admin/research`dan tahrirlanadi |
-| `research_profile_links` | `id`, `label`, `href`, `mono`, `tone` (`accent`/`pulse`), `sub` (ixtiyoriy), `status`, `sort_order` | Google Scholar/ORCID/Scopus/WoS kartalari — tarjima qilinmaydi (atoqli nom/ID). Seed: 4 ta mavjud havola, `published` |
+| `research_profile` | `id`, `intro_{uz,en,ru}`, `updated_at` | Yagona qator (`/research`dagi intro paragraf) — publish/draft yo'q, doim ko'rinadi, `/admin/research`dan tahrirlanadi. Affiliation/qiziqishlar/statistika keyinchalik olib tashlandi (foydalanuvchi so'rovi) |
+| `research_profile_links` | `id`, `label` (**unique**), `href`, `mono`, `tone` (`accent`/`pulse`), `sub` (ixtiyoriy), `status`, `sort_order` | Google Scholar/ORCID/Scopus/WoS kartalari — tarjima qilinmaydi (atoqli nom/ID). `/research`, `/admin/research` va Footer'ning "Research" ustuni shu yerdan o'qiydi. Seed: 4 ta mavjud havola, `published` |
 | `education_stages` | `id`, `slug`, `label_{uz,en,ru}`, `description_{uz,en,ru}`, `year`, `ongoing`, `status`, `sort_order` | `/about` va `/research`ning ta'lim ro'yxati shu yerdan (ikkalasi ham bir manbadan o'qiydi, ajralib ketmasligi uchun). Seed: `bachelor`/`master`/`phd` (`published`); "umumiy o'rta ta'lim" va "o'rta maxsus/litsey" bosqichlari **qasddan seed qilinmagan** (haqiqiy ma'lumot yo'q) — admin `/admin/research`dan qo'shishi kerak |
 | `contact_messages` | `id`, `name`, `email`, `subject`, `message`, `is_read`, **`reply_text`**, **`replied_at`**, `created_at` | `reply_text`/`replied_at` — admin javobi yuborilgach to'ldiriladi |
 | `admin_users` | `id`, `email`, `password_hash`, `created_at` | 1 ta yozuv: `info@saidmurod.com` |
 
-Migratsiyalar: `apps/api/drizzle/0000_...sql` (boshlang'ich sxema), `0001_...sql` (`reply_text`/`replied_at`), `0002_...sql` (`professions`), `0003_...sql` (`portfolio_items.is_featured`), `0004_...sql` (`research_profile`, `research_profile_links`, `education_stages`, `publications.status`), `0005_...sql` (`publications.title` unique), `0006_...sql` (`portfolio_items.category` → `categories[]`, mavjud ma'lumot saqlab qolingan holda: ustun qo'shish → backfill → eskisini o'chirish). `bun run db:generate` / `db:migrate` / `db:seed`.
+Migratsiyalar: `apps/api/drizzle/0000_...sql` (boshlang'ich sxema), `0001_...sql` (`reply_text`/`replied_at`), `0002_...sql` (`professions`), `0003_...sql` (`portfolio_items.is_featured`), `0004_...sql` (`research_profile`, `research_profile_links`, `education_stages`, `publications.status`), `0005_...sql` (`publications.title` unique), `0006_...sql` (`portfolio_items.category` → `categories[]`), `0007_...sql`/`0008_...sql` (`research_profile`dan `affiliation`/`citations`/`h_index`/`interests` olib tashlandi), `0009_...sql`–`0010_...sql` (`contact_channels` yaratildi, keyin unique cheklov), `0011_...sql` (`research_profile_links.label` unique), `0012_...sql` (`contact_channels` **butunlay o'chirildi** — pastga qarang). `bun run db:generate` / `db:migrate` / `db:seed`.
 
 **Muhim arxitektura qarori**: `db/client.ts`dagi `getDb()` **lazy** — `DATABASE_URL` bo'lmasa ham server (va `/api/health`) ishga tushadi, DB faqat haqiqatan kerak bo'lgan so'rovda ulanadi. Bu birinchi versiyada butun serverni yiqitib qo'ygan xato edi, tuzatildi.
+
+**Contact ma'lumotlari qasddan statik**: email/telefon/Telegram/GitHub/LinkedIn ilgari `contact_channels` jadvali orqali admin-boshqariladigan qilingan edi (`/admin/contact-info`), lekin bu ma'lumot deyarli hech qachon o'zgarmaydi va Footer **har bir sahifada** ko'rinadi — DB'dan olish har safar tarmoq so'rovi va yuklanish lahzasida noto'g'ri (masalan endi unpublish qilingan) ma'lumot birlashib ko'rinish xavfini keltirib chiqargani sababli butun feature (jadval, `/admin/contact-info`, `useContactChannels`) olib tashlandi — `ContactPage.tsx`/`ContactSection.tsx`/`Footer.tsx`da qo'lda yozilgan holda qoladi (DB'dagi so'nggi published holatga mos). Footer'ning "Research" ustuni bundan mustasno — u hamon `research_profile_links`dan dinamik o'qiydi.
 
 ## 8. Admin autentifikatsiya oqimi (amalga oshirilgan)
 
