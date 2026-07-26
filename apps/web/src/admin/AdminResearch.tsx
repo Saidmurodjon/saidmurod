@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import type { EducationStageRecord, ProfileLink, Publication, ResearchProfileRecord } from "@saidmurod/shared";
 import { API_BASE_URL } from "../config";
-import { ChipListEditor } from "./ChipListEditor";
 
 type FormLocale = "Uz" | "En" | "Ru";
 const FORM_LOCALES: FormLocale[] = ["Uz", "En", "Ru"];
@@ -41,9 +40,6 @@ interface ProfileForm {
   introUz: string;
   introEn: string;
   introRu: string;
-  interestsUz: string[];
-  interestsEn: string[];
-  interestsRu: string[];
 }
 
 function toProfileForm(r: ResearchProfileRecord): ProfileForm {
@@ -51,9 +47,6 @@ function toProfileForm(r: ResearchProfileRecord): ProfileForm {
     introUz: r.introUz,
     introEn: r.introEn,
     introRu: r.introRu,
-    interestsUz: r.interestsUz,
-    interestsEn: r.interestsEn,
-    interestsRu: r.interestsRu,
   };
 }
 
@@ -100,7 +93,6 @@ function ProfileSection() {
 
   const get = (base: "intro"): string => form[`${base}${tab}` as keyof ProfileForm] as string;
   const set = (base: "intro") => (value: string) => setForm({ ...form, [`${base}${tab}`]: value });
-  const interestsKey = `interests${tab}` as "interestsUz" | "interestsEn" | "interestsRu";
 
   return (
     <div className="rounded-2xl bg-bg-raised p-4">
@@ -113,14 +105,6 @@ function ProfileSection() {
           rows={3}
           className={fieldClass}
         />
-        <div>
-          <p className="mb-1.5 text-xs text-muted">Research interests ({tab})</p>
-          <ChipListEditor
-            values={form[interestsKey]}
-            onChange={(next) => setForm({ ...form, [interestsKey]: next })}
-            placeholder="Type an interest, press Enter"
-          />
-        </div>
         <div className="flex items-center gap-3">
           <button
             type="button"

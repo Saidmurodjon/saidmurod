@@ -95,9 +95,6 @@ export const researchProfile = pgTable("research_profile", {
   introUz: text("intro_uz").notNull(),
   introEn: text("intro_en").notNull(),
   introRu: text("intro_ru").notNull(),
-  interestsUz: text("interests_uz").array().notNull().default([]),
-  interestsEn: text("interests_en").array().notNull().default([]),
-  interestsRu: text("interests_ru").array().notNull().default([]),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });
 

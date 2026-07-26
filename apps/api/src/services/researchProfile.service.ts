@@ -4,18 +4,18 @@ import { getDb } from "../db/client";
 import { researchProfile } from "../db/schema";
 
 // Singleton row (there is only ever one) — projects the locale-specific
-// columns onto the public shape, same idea as professions.service.ts's
+// intro column onto the public shape, same idea as professions.service.ts's
 // localeColumns, just without slug/icon/status/sortOrder since this isn't a list.
 function localeColumns(locale: Locale) {
   const shared = { id: researchProfile.id };
   switch (locale) {
     case "uz":
-      return { ...shared, intro: researchProfile.introUz, interests: researchProfile.interestsUz };
+      return { ...shared, intro: researchProfile.introUz };
     case "ru":
-      return { ...shared, intro: researchProfile.introRu, interests: researchProfile.interestsRu };
+      return { ...shared, intro: researchProfile.introRu };
     case "en":
     default:
-      return { ...shared, intro: researchProfile.introEn, interests: researchProfile.interestsEn };
+      return { ...shared, intro: researchProfile.introEn };
   }
 }
 
@@ -33,9 +33,6 @@ export interface ResearchProfilePatch {
   introUz?: string;
   introEn?: string;
   introRu?: string;
-  interestsUz?: string[];
-  interestsEn?: string[];
-  interestsRu?: string[];
 }
 
 export async function updateResearchProfile(patch: ResearchProfilePatch) {

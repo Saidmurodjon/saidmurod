@@ -201,9 +201,6 @@ async function seed() {
         introUz: "Ilmiy faoliyatim elektr energetikasi va amaliy sun'iy intellekt kesishmasida, tarmoqlar barqarorligiga qaratilgan.",
         introEn: "My research sits at the intersection of electrical power engineering and applied AI, focused on the reliability of distribution networks.",
         introRu: "Мои исследования — на стыке электроэнергетики и прикладного ИИ, сфокусированы на надёжности распределительных сетей.",
-        interestsUz: ["Elektr energetikasi", "Qayta tiklanuvchi energiya", "Energo audit", "Data Science", "Sun'iy intellekt"],
-        interestsEn: ["Power Engineering", "Renewable Energy", "Energy Audit", "Data Science", "Artificial Intelligence"],
-        interestsRu: ["Электроэнергетика", "Возобновляемая энергия", "Энергоаудит", "Data Science", "Искусственный интеллект"],
       },
     ])
     .onConflictDoNothing();

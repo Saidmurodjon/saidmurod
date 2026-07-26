@@ -37,7 +37,6 @@ export function ResearchPage() {
   const { links } = useProfileLinks();
   const { stages } = useEducationStages(locale);
 
-  const interests = profile ? profile.interests : t("research.interests").split("|");
   const intro = profile ? profile.intro : t("research.intro");
 
   const displayLinks =
@@ -64,20 +63,9 @@ export function ResearchPage() {
         <h1 className="text-4xl font-medium tracking-tight text-ink sm:text-5xl">{t("research.title")}</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>
 
-        <div className="mt-9">
-          <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">{t("research.interestsLabel")}</h2>
-          <div className="flex flex-wrap gap-2">
-            {interests.map((tag) => (
-              <span key={tag} className="rounded-full bg-bg-raised px-3.5 py-1.5 text-sm text-muted">
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-
         <div
           ref={eduRef}
-          className={`mt-8 transition-all duration-700 ${eduVisible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
+          className={`mt-9 transition-all duration-700 ${eduVisible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
         >
           <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">{t("research.educationLabel")}</h2>
           <ol className="flex flex-col border-l border-line-soft pl-5">
