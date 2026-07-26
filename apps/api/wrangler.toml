@@ -3,7 +3,12 @@ main = "src/index.ts"
 compatibility_date = "2025-01-01"
 # Required: without this, `process.env` is undefined on Workers (it's a
 # Node.js-only global) and every request crashes before reaching the router.
-compatibility_flags = ["nodejs_compat"]
+# nodejs_compat_populate_process_env is also required — nodejs_compat alone
+# gives you a `process.env` object, but leaves it empty; this second flag is
+# what actually copies bindings/secrets (DATABASE_URL etc.) into it. Without
+# it, every DB-backed route 500s with "DATABASE_URL is not set" even though
+# `wrangler secret put` succeeded and `wrangler secret list` shows it bound.
+compatibility_flags = ["nodejs_compat", "nodejs_compat_populate_process_env"]
 
 # Non-secret config — safe to commit, override per environment if needed.
 [vars]
