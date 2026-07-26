@@ -4,10 +4,11 @@ import { z } from "zod";
 import { listAllPortfolioItems, postPortfolioItem, patchPortfolioItem, removePortfolioItem } from "../../controllers/admin/portfolio.controller";
 import { requireAdminAuth } from "../../middlewares/requireAdminAuth";
 
-const category = z
+const categorySlug = z
   .string()
   .min(1)
-  .regex(/^[a-z0-9-]+$/, "category: only lowercase letters, numbers and hyphens");
+  .regex(/^[a-z0-9-]+$/, "categories: only lowercase letters, numbers and hyphens");
+const categories = z.array(categorySlug).min(1, "categories: at least one is required");
 
 const createSchema = z.object({
   slug: z
@@ -16,7 +17,7 @@ const createSchema = z.object({
     .regex(/^[a-z0-9-]+$/, "slug: only lowercase letters, numbers and hyphens"),
   title: z.string().min(1),
   description: z.string().min(1),
-  category,
+  categories,
   techStack: z.array(z.string()).default([]),
   demoUrl: z.string().url().nullable().optional(),
   githubUrl: z.string().url().nullable().optional(),
@@ -29,7 +30,7 @@ const createSchema = z.object({
 const patchSchema = z.object({
   title: z.string().min(1).optional(),
   description: z.string().min(1).optional(),
-  category: category.optional(),
+  categories: categories.optional(),
   status: z.enum(["draft", "published"]).optional(),
   isFeatured: z.boolean().optional(),
   techStack: z.array(z.string()).optional(),

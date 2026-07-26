@@ -6,7 +6,7 @@ interface ProjectForm {
   slug: string;
   title: string;
   description: string;
-  category: string;
+  categories: string[];
   techStack: string;
   demoUrl: string;
   githubUrl: string;
@@ -17,7 +17,7 @@ const EMPTY_FORM: ProjectForm = {
   slug: "",
   title: "",
   description: "",
-  category: "developer",
+  categories: [],
   techStack: "",
   demoUrl: "",
   githubUrl: "",
@@ -29,7 +29,7 @@ function toForm(item: PortfolioItem): ProjectForm {
     slug: item.slug,
     title: item.title,
     description: item.description,
-    category: item.category,
+    categories: item.categories,
     techStack: item.techStack.join(", "),
     demoUrl: item.demoUrl ?? "",
     githubUrl: item.githubUrl ?? "",
@@ -41,7 +41,7 @@ function toPayload(form: ProjectForm) {
   return {
     title: form.title,
     description: form.description,
-    category: form.category,
+    categories: form.categories,
     techStack: form.techStack
       .split(",")
       .map((t) => t.trim())
@@ -84,22 +84,32 @@ function ProjectFields({
         rows={3}
         className={fieldClass}
       />
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className={fieldClass}>
-          {professions.map((p) => (
-            <option key={p.slug} value={p.slug}>
-              {p.titleEn}
-            </option>
+      <div>
+        <p className="mb-1.5 text-xs text-muted">Categories — a project can belong to more than one</p>
+        <div className="flex flex-wrap gap-3 rounded-xl border border-line-soft bg-bg px-3.5 py-2.5">
+          {[...professions.map((p) => ({ slug: p.slug, label: p.titleEn })), { slug: "other", label: "other" }].map((c) => (
+            <label key={c.slug} className="flex items-center gap-1.5 text-sm text-ink">
+              <input
+                type="checkbox"
+                checked={form.categories.includes(c.slug)}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    categories: e.target.checked ? [...form.categories, c.slug] : form.categories.filter((slug) => slug !== c.slug),
+                  })
+                }
+              />
+              {c.label}
+            </label>
           ))}
-          <option value="other">other</option>
-        </select>
-        <input
-          value={form.techStack}
-          onChange={(e) => setForm({ ...form, techStack: e.target.value })}
-          placeholder="Tech stack (comma separated)"
-          className={fieldClass}
-        />
+        </div>
       </div>
+      <input
+        value={form.techStack}
+        onChange={(e) => setForm({ ...form, techStack: e.target.value })}
+        placeholder="Tech stack (comma separated)"
+        className={fieldClass}
+      />
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <input value={form.githubUrl} onChange={(e) => setForm({ ...form, githubUrl: e.target.value })} placeholder="GitHub URL" className={fieldClass} />
         <input value={form.demoUrl} onChange={(e) => setForm({ ...form, demoUrl: e.target.value })} placeholder="Demo URL" className={fieldClass} />
@@ -123,6 +133,8 @@ export function AdminPortfolio() {
 
   const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+
+  const [categoryFilter, setCategoryFilter] = useState<string>("all");
 
   useEffect(() => {
     fetch(`${API_BASE_URL}/api/admin/portfolio`, { credentials: "include" })
@@ -272,8 +284,34 @@ export function AdminPortfolio() {
         </div>
       )}
 
+      <div className="mb-4 flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => setCategoryFilter("all")}
+          className={`rounded-full px-3.5 py-1.5 text-sm font-medium ${
+            categoryFilter === "all" ? "bg-accent text-[var(--pill-primary-ink)]" : "bg-bg-raised text-muted hover:text-ink"
+          }`}
+        >
+          All
+        </button>
+        {professions.map((p) => (
+          <button
+            key={p.slug}
+            type="button"
+            onClick={() => setCategoryFilter(p.slug)}
+            className={`rounded-full px-3.5 py-1.5 text-sm font-medium ${
+              categoryFilter === p.slug ? "bg-accent text-[var(--pill-primary-ink)]" : "bg-bg-raised text-muted hover:text-ink"
+            }`}
+          >
+            {p.titleEn}
+          </button>
+        ))}
+      </div>
+
       <div className="flex flex-col gap-3">
-        {(items ?? []).map((item) => {
+        {(items ?? [])
+          .filter((item) => categoryFilter === "all" || item.categories.includes(categoryFilter))
+          .map((item) => {
           const isEditing = editingId === item.id;
           return (
             <div key={item.id} className="rounded-2xl bg-bg-raised p-4">
@@ -281,7 +319,7 @@ export function AdminPortfolio() {
                 <div className="min-w-0">
                   <p className="truncate font-medium text-ink">{item.title}</p>
                   <p className="truncate text-sm text-muted">
-                    {item.category} · {item.techStack.join(", ")}
+                    {item.categories.join(", ")} · {item.techStack.join(", ")}
                   </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-3">

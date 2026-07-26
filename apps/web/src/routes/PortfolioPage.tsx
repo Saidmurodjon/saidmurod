@@ -25,7 +25,7 @@ export function PortfolioPage() {
       ? professions.map((p) => ({ value: p.slug, label: p.title }))
       : FALLBACK_FILTERS.map((f) => ({ value: f.value, label: t(f.labelKey) }));
 
-  const filtered = (items ?? []).filter((item) => filter === "all" || item.category === filter);
+  const filtered = (items ?? []).filter((item) => filter === "all" || item.categories.includes(filter));
   const activeProfession = professions?.find((p) => p.slug === filter) ?? null;
 
   return (

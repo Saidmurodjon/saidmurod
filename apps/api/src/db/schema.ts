@@ -5,7 +5,10 @@ export const portfolioItems = pgTable("portfolio_items", {
   slug: text("slug").notNull().unique(),
   title: text("title").notNull(),
   description: text("description").notNull(),
-  category: text("category").notNull(),
+  // A project can belong to more than one discipline (e.g. YRES is both
+  // "developer" and "energy-audit") — free-text slugs, expected to match
+  // professions.slug by convention, but no FK (see professions comment above).
+  categories: text("categories").array().notNull().default([]),
   techStack: text("tech_stack").array().notNull().default([]),
   demoUrl: text("demo_url"),
   githubUrl: text("github_url"),

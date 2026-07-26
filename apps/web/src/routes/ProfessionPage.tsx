@@ -27,7 +27,7 @@ function StaticFallback({ professionKey }: { professionKey: ProfessionKey }) {
     researcher: "researcher",
     dataScience: "data-science",
   };
-  const filtered = items?.filter((item) => item.category === category[professionKey]) ?? [];
+  const filtered = items?.filter((item) => item.categories.includes(category[professionKey])) ?? [];
   const icon: Record<ProfessionKey, string> = { developer: "code", energyAudit: "bolt", researcher: "book", dataScience: "chart" };
 
   const skillsKey = professionKey === "energyAudit" ? "services" : "skills";
@@ -115,7 +115,7 @@ export function ProfessionPage({ slug }: { slug: string }) {
     return <PageShell>{null}</PageShell>;
   }
 
-  const filtered = items?.filter((item) => item.category === profession.slug) ?? [];
+  const filtered = items?.filter((item) => item.categories.includes(profession.slug)) ?? [];
 
   return (
     <PageShell>

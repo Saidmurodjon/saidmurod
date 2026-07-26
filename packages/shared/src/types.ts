@@ -5,7 +5,7 @@ export interface PortfolioItem {
   slug: string;
   title: string;
   description: string;
-  category: string;
+  categories: string[];
   techStack: string[];
   demoUrl?: string;
   githubUrl?: string;

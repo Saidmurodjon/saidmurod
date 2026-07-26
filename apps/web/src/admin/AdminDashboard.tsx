@@ -36,7 +36,9 @@ export function AdminDashboard() {
 
   const categoryCounts =
     portfolio?.reduce<Record<string, number>>((acc, item) => {
-      acc[item.category] = (acc[item.category] ?? 0) + 1;
+      for (const category of item.categories) {
+        acc[category] = (acc[category] ?? 0) + 1;
+      }
       return acc;
     }, {}) ?? {};
   const maxCategoryCount = Math.max(1, ...Object.values(categoryCounts));

@@ -1,19 +1,23 @@
-import { eq, asc, and, or, isNull } from "drizzle-orm";
+import { eq, asc } from "drizzle-orm";
 import { getDb } from "../db/client";
 import { portfolioItems, professions } from "../db/schema";
 
-// A published item stays hidden if the profession it belongs to (matched by
-// category === professions.slug) is unpublished — e.g. unpublishing "Data
-// science" also hides "Restaurant business analysis". Items whose category
-// doesn't match any profession (e.g. "other") are unaffected.
+// A published item stays hidden only if every one of its categories maps to
+// an unpublished profession — e.g. an item tagged only ["data-science"]
+// disappears when "Data science" is unpublished, but an item tagged
+// ["developer", "energy-audit"] (like YRES) stays visible as long as at
+// least one of those professions is still published. Categories that don't
+// match any profession (e.g. "other") never count against visibility.
+// Done in application code rather than a SQL join because portfolio_items
+// now has multiple categories per row (array), and this table is small
+// enough (a personal portfolio) that a join+unnest isn't worth the complexity.
 export async function getPublishedPortfolioItems() {
-  const rows = await getDb()
-    .select({ item: portfolioItems })
-    .from(portfolioItems)
-    .leftJoin(professions, eq(portfolioItems.category, professions.slug))
-    .where(and(eq(portfolioItems.status, "published"), or(isNull(professions.slug), eq(professions.status, "published"))))
-    .orderBy(asc(portfolioItems.sortOrder));
-  return rows.map((row) => row.item);
+  const [items, profs] = await Promise.all([
+    getDb().select().from(portfolioItems).where(eq(portfolioItems.status, "published")).orderBy(asc(portfolioItems.sortOrder)),
+    getDb().select({ slug: professions.slug, status: professions.status }).from(professions),
+  ]);
+  const statusBySlug = new Map(profs.map((p) => [p.slug, p.status]));
+  return items.filter((item) => item.categories.some((category) => statusBySlug.get(category) !== "draft"));
 }
 
 export async function getAllPortfolioItems() {
@@ -23,7 +27,7 @@ export async function getAllPortfolioItems() {
 export interface PortfolioItemPatch {
   title?: string;
   description?: string;
-  category?: string;
+  categories?: string[];
   status?: "draft" | "published";
   isFeatured?: boolean;
   techStack?: string[];
@@ -46,7 +50,7 @@ export interface NewPortfolioItem {
   slug: string;
   title: string;
   description: string;
-  category: string;
+  categories: string[];
   techStack: string[];
   demoUrl?: string | null;
   githubUrl?: string | null;

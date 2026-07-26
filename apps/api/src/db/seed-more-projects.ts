@@ -1,4 +1,4 @@
-// Adds the projects the user selected from their GitHub account (see
+﻿// Adds the projects the user selected from their GitHub account (see
 // SAHIFALAR.md "Amalga oshirish tarixi") after cloning each repo and
 // reading real source/README content (not just the shallow repo-list
 // description). All inserted as status: "draft" — the user decides what
@@ -27,7 +27,7 @@ async function seedMore() {
         title: "YRES — Yagona Raqamli Energiya Samaradorligi Tizimi",
         description:
           "A SaaS platform that turns building energy audits — until now done in a large manual Excel workbook — into a modern web application: an EN ISO 13790-based calculation engine, building/audit management, systems modelling (lighting, HVAC, PV, EMS), energy-saving measures with full CRUD, and PDF financial-analysis reports.",
-        category: "energy-audit",
+        categories: ["energy-audit"],
         techStack: ["React 19", "TypeScript", "TanStack Router/Query", "Tailwind v4", "Hono", "Neon", "Drizzle", "Cloudflare Workers", "Better Auth", "Turborepo"],
         githubUrl: "https://github.com/Saidmurodjon/yres",
         status: "draft",
@@ -38,7 +38,7 @@ async function seedMore() {
         title: "Smart Monitoring — HPP Equipment Monitoring",
         description:
           "A real-time monitoring system for hydropower plant (HPP) equipment — hydro turbines, generators and transformers — that calculates efficiency indicators and raises safety alerts when readings go abnormal, with live charts and a geographic facility map.",
-        category: "energy-audit",
+        categories: ["energy-audit"],
         techStack: ["React", "Redux Toolkit", "Tailwind", "DaisyUI", "Chart.js", "Socket.io", "Express", "Prisma", "PostgreSQL", "Passport"],
         githubUrl: "https://github.com/Saidmurodjon/smart-monitoring",
         status: "draft",
@@ -49,7 +49,7 @@ async function seedMore() {
         title: "HisobKit",
         description:
           "A 100% offline personal finance app: encrypted local database (SQLCipher AES-256), biometric lock, multi-currency accounts, budgets with alerts, debt tracking, PDF/Excel reports, 3 languages and Material You theming. No network access, no analytics, no telemetry.",
-        category: "developer",
+        categories: ["developer"],
         techStack: ["Flutter", "Dart", "Drift", "Riverpod", "GoRouter", "SQLCipher"],
         githubUrl: "https://github.com/Saidmurodjon/HisobKit",
         status: "draft",
@@ -60,7 +60,7 @@ async function seedMore() {
         title: "Local Agent V11",
         description:
           "A local, fully offline AI coding agent running on a consumer laptop via Ollama: generates and auto-fixes code with retries, scaffolds Flask/HTML projects, installs missing Python packages automatically, and can push finished work straight to GitHub — all from a real-time local web UI.",
-        category: "developer",
+        categories: ["developer"],
         techStack: ["Python", "Flask", "Ollama", "qwen2.5-coder"],
         githubUrl: "https://github.com/Saidmurodjon/local-agent",
         status: "draft",
@@ -71,7 +71,7 @@ async function seedMore() {
         title: "CallRecorder",
         description:
           "An Android app that automatically records incoming and outgoing calls to local WAV files — recordings list with duration/size, in-app playback, and auto-restart on device reboot. Built MVVM + Repository, with a foreground service driving call-state detection and audio capture.",
-        category: "developer",
+        categories: ["developer"],
         techStack: ["Kotlin", "Jetpack Compose", "Material 3", "Room", "DataStore", "Coroutines/Flow"],
         githubUrl: "https://github.com/Saidmurodjon/CallRecorder",
         status: "draft",
@@ -82,7 +82,7 @@ async function seedMore() {
         title: "blog.saidmurod.com",
         description:
           "The full-stack platform behind blog.saidmurod.com: a Hono API on Cloudflare Workers backed by Neon Postgres with rate-limiting, and a React/Vite frontend with Radix-based UI components, Redux Toolkit, Firebase, and code syntax highlighting for posts.",
-        category: "developer",
+        categories: ["developer"],
         techStack: ["Hono", "Cloudflare Workers", "Neon", "React", "Vite", "Radix UI", "Firebase", "Redux Toolkit"],
         githubUrl: "https://github.com/Saidmurodjon/blog",
         status: "draft",
@@ -93,7 +93,7 @@ async function seedMore() {
         title: "Energetika muammolari instituti — rasmiy veb-sayt",
         description:
           "The official website of the Institute of Energy Problems of the Academy of Sciences of the Republic of Uzbekistan — the author's own research institution. Trilingual (uz/en/ru) public site with an admin backend for content management.",
-        category: "developer",
+        categories: ["developer"],
         techStack: ["React 18", "Vite", "Tailwind", "TypeScript", "Bun", "Hono", "Neon", "Prisma", "Cloudflare"],
         githubUrl: "https://github.com/Saidmurodjon/energetika-institute-uz",
         status: "draft",
@@ -104,7 +104,7 @@ async function seedMore() {
         title: "Hokimiyat texnik xizmat boshqaruv tizimi",
         description:
           "A touchscreen kiosk system for a local government (hokimiyat) office to log and track equipment service requests across departments and organisations: client intake, executor/technician assignment, device/equipment registry, official completion acts (dalolatnoma) with QR codes, and Telegram-bot notifications.",
-        category: "developer",
+        categories: ["developer"],
         techStack: ["React", "Bootstrap", "Node.js", "Express", "MongoDB", "JWT", "Telegraf", "QR Code"],
         githubUrl: "https://github.com/Saidmurodjon/touchId-ui",
         status: "draft",
@@ -115,7 +115,7 @@ async function seedMore() {
         title: "Edu — ta'lim boshqaruv platformasi",
         description:
           "An education-management admin platform for tracking courses, students (pupils), teachers, and fee/billing — built on a customised admin-dashboard template with its own Express/MongoDB API.",
-        category: "developer",
+        categories: ["developer"],
         techStack: ["React", "Redux Toolkit", "Tailwind", "DaisyUI", "Chart.js", "Express", "MongoDB", "JWT"],
         githubUrl: "https://github.com/Saidmurodjon/edu",
         status: "draft",
@@ -126,7 +126,7 @@ async function seedMore() {
         title: "Domen ro'yxatga olish va hosting xizmati",
         description:
           "A domain-registration and hosting service website: order management, WHOIS lookup, hosting plans, and mail (pochta) services, with an interactive map and JWT-authenticated client accounts.",
-        category: "developer",
+        categories: ["developer"],
         techStack: ["React", "Bootstrap", "google-map-react", "JWT", "Node.js", "Express"],
         githubUrl: "https://github.com/Saidmurodjon/domain-registration-frontend",
         status: "draft",
@@ -137,7 +137,7 @@ async function seedMore() {
         title: "Tibbiyot sohasini tizimlashtirish (hackathon, 1-o'rin)",
         description:
           "A patient-management system built in a health-tech hackathon — separate doctor and admin views, new-patient registration and records — placed 1st.",
-        category: "developer",
+        categories: ["developer"],
         techStack: ["React", "Tailwind CSS", "React Router", "Axios"],
         githubUrl: "https://github.com/Saidmurodjon/hackathon-front",
         status: "draft",
