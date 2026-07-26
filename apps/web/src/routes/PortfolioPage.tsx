@@ -26,6 +26,7 @@ export function PortfolioPage() {
       : FALLBACK_FILTERS.map((f) => ({ value: f.value, label: t(f.labelKey) }));
 
   const filtered = (items ?? []).filter((item) => filter === "all" || item.category === filter);
+  const activeProfession = professions?.find((p) => p.slug === filter) ?? null;
 
   return (
     <PageShell>
@@ -86,7 +87,7 @@ export function PortfolioPage() {
 
         {!loading && filtered.length === 0 && <p className="mt-10 text-muted">{t("portfolio.empty")}</p>}
 
-        <ProfessionSkills />
+        <ProfessionSkills profession={activeProfession} />
       </div>
     </PageShell>
   );
