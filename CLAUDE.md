@@ -81,6 +81,17 @@ Bu loyihada ishlashda amal qilinadigan qoidalar. `saidmurod.com` — vizitka + p
 - Commit xabari **nima uchun** o'zgartirilganini tushuntiradi, shunchaki "fix" yoki "update" kabi umumiy xabar yozilmaydi.
 - `main` branch'ga to'g'ridan-to'g'ri kod yozilmaydi (agar loyiha kattalashsa, feature-branch ishlatiladi).
 
+## Parallel seanslar (bir nechta Claude Code / VS Code)
+
+Bu papkada bir vaqtning o'zida bir nechta Claude Code seansi (masalan VS Code'da alohida oynada) ishlashi mumkin. Ikkalasi ham **bitta ish papkasida** ishlaydi, shuning uchun to'qnashuv xavfi bor — bitta seans o'qigan fayl holatini ikkinchi seans orada o'zgartirib qo'yishi mumkin, natijada birinchisi eski holatga qayta yozib yuborishi mumkin.
+
+- Ish boshlashdan oldin har doim `git status` bilan tekshirilsin — boshqa seans allaqachon qandaydir o'zgarish kiritgan yoki commit qilmagan bo'lishi mumkin.
+- Ikkala seansga imkon qadar **aniq ajratilgan doira** berilsin (masalan: biri frontend/`apps/web`, biri backend/`apps/api`; yoki biri bitta komponent/fayl ustida, biri boshqasi ustida) — bir xil faylni ikkalasi bir vaqtda tahrirlamasligi kerak.
+- Bir-biriga bog'liq bo'lmagan katta ishlar uchun alohida **git branch yoki worktree** ishlatish tavsiya etiladi.
+- Har bir mantiqiy o'zgarishdan so'ng imkon qadar tezroq commit qilinsin — uzoq muddat commit qilinmagan katta o'zgarishlar boshqa seans bilan to'qnashish ehtimolini oshiradi.
+- `git reset --hard`, `git checkout -- .`, `git clean -f`, `git push --force` kabi destruktiv buyruqlar ishlatilishidan oldin **har doim** `git status`/`git diff` tekshirilsin — boshqa seansning hali commit qilinmagan ishi yo'qolib ketmasligi uchun; bunday buyruqlar faqat foydalanuvchi aniq so'raganda ishlatiladi.
+- Konflikt chiqsa, birining o'zgarishini ko'r-ko'rona bekor qilib tashlamasdan, ikkalasi ham o'qib chiqilib, mos ravishda birlashtiriladi.
+
 ## Fayllar orasidagi bog'liqlik
 
 - Loyiha maqsadi: [aim.md](./docs/aim.md)
