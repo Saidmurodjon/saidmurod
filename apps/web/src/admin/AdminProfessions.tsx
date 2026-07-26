@@ -1,67 +1,130 @@
 import { useEffect, useState } from "react";
-import type { Profession } from "@saidmurod/shared";
+import type { ProfessionRecord } from "@saidmurod/shared";
 import { API_BASE_URL } from "../config";
 import { PROFESSION_ICON_KEYS } from "../data/professionIcons";
 
+type FormLocale = "Uz" | "En" | "Ru";
+const FORM_LOCALES: FormLocale[] = ["Uz", "En", "Ru"];
+
 interface ProfessionForm {
   slug: string;
-  title: string;
-  shortDescription: string;
   icon: string;
-  detailIntro: string;
-  skillsLabel: string;
-  skills: string;
-  note: string;
-  ctaLabel: string;
   ctaPath: string;
   sortOrder: string;
+  titleUz: string;
+  titleEn: string;
+  titleRu: string;
+  shortDescriptionUz: string;
+  shortDescriptionEn: string;
+  shortDescriptionRu: string;
+  detailIntroUz: string;
+  detailIntroEn: string;
+  detailIntroRu: string;
+  skillsLabelUz: string;
+  skillsLabelEn: string;
+  skillsLabelRu: string;
+  skillsUz: string;
+  skillsEn: string;
+  skillsRu: string;
+  noteUz: string;
+  noteEn: string;
+  noteRu: string;
+  ctaLabelUz: string;
+  ctaLabelEn: string;
+  ctaLabelRu: string;
 }
 
 const EMPTY_FORM: ProfessionForm = {
   slug: "",
-  title: "",
-  shortDescription: "",
   icon: PROFESSION_ICON_KEYS[0] ?? "code",
-  detailIntro: "",
-  skillsLabel: "",
-  skills: "",
-  note: "",
-  ctaLabel: "",
   ctaPath: "",
   sortOrder: "0",
+  titleUz: "",
+  titleEn: "",
+  titleRu: "",
+  shortDescriptionUz: "",
+  shortDescriptionEn: "",
+  shortDescriptionRu: "",
+  detailIntroUz: "",
+  detailIntroEn: "",
+  detailIntroRu: "",
+  skillsLabelUz: "",
+  skillsLabelEn: "",
+  skillsLabelRu: "",
+  skillsUz: "",
+  skillsEn: "",
+  skillsRu: "",
+  noteUz: "",
+  noteEn: "",
+  noteRu: "",
+  ctaLabelUz: "",
+  ctaLabelEn: "",
+  ctaLabelRu: "",
 };
 
-function toForm(item: Profession): ProfessionForm {
+function toForm(item: ProfessionRecord): ProfessionForm {
   return {
     slug: item.slug,
-    title: item.title,
-    shortDescription: item.shortDescription,
     icon: item.icon,
-    detailIntro: item.detailIntro,
-    skillsLabel: item.skillsLabel ?? "",
-    skills: item.skills.join(", "),
-    note: item.note ?? "",
-    ctaLabel: item.ctaLabel ?? "",
     ctaPath: item.ctaPath ?? "",
     sortOrder: String(item.sortOrder),
+    titleUz: item.titleUz,
+    titleEn: item.titleEn,
+    titleRu: item.titleRu,
+    shortDescriptionUz: item.shortDescriptionUz,
+    shortDescriptionEn: item.shortDescriptionEn,
+    shortDescriptionRu: item.shortDescriptionRu,
+    detailIntroUz: item.detailIntroUz,
+    detailIntroEn: item.detailIntroEn,
+    detailIntroRu: item.detailIntroRu,
+    skillsLabelUz: item.skillsLabelUz ?? "",
+    skillsLabelEn: item.skillsLabelEn ?? "",
+    skillsLabelRu: item.skillsLabelRu ?? "",
+    skillsUz: item.skillsUz.join(", "),
+    skillsEn: item.skillsEn.join(", "),
+    skillsRu: item.skillsRu.join(", "),
+    noteUz: item.noteUz ?? "",
+    noteEn: item.noteEn ?? "",
+    noteRu: item.noteRu ?? "",
+    ctaLabelUz: item.ctaLabelUz ?? "",
+    ctaLabelEn: item.ctaLabelEn ?? "",
+    ctaLabelRu: item.ctaLabelRu ?? "",
   };
+}
+
+function splitSkills(value: string): string[] {
+  return value
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
 }
 
 function toPayload(form: ProfessionForm) {
   return {
-    title: form.title,
-    shortDescription: form.shortDescription,
     icon: form.icon,
-    detailIntro: form.detailIntro,
-    skillsLabel: form.skillsLabel.trim() || null,
-    skills: form.skills
-      .split(",")
-      .map((s) => s.trim())
-      .filter(Boolean),
-    note: form.note.trim() || null,
-    ctaLabel: form.ctaLabel.trim() || null,
     ctaPath: form.ctaPath.trim() || null,
     sortOrder: Number(form.sortOrder) || 0,
+    titleUz: form.titleUz,
+    titleEn: form.titleEn,
+    titleRu: form.titleRu,
+    shortDescriptionUz: form.shortDescriptionUz,
+    shortDescriptionEn: form.shortDescriptionEn,
+    shortDescriptionRu: form.shortDescriptionRu,
+    detailIntroUz: form.detailIntroUz,
+    detailIntroEn: form.detailIntroEn,
+    detailIntroRu: form.detailIntroRu,
+    skillsLabelUz: form.skillsLabelUz.trim() || null,
+    skillsLabelEn: form.skillsLabelEn.trim() || null,
+    skillsLabelRu: form.skillsLabelRu.trim() || null,
+    skillsUz: splitSkills(form.skillsUz),
+    skillsEn: splitSkills(form.skillsEn),
+    skillsRu: splitSkills(form.skillsRu),
+    noteUz: form.noteUz.trim() || null,
+    noteEn: form.noteEn.trim() || null,
+    noteRu: form.noteRu.trim() || null,
+    ctaLabelUz: form.ctaLabelUz.trim() || null,
+    ctaLabelEn: form.ctaLabelEn.trim() || null,
+    ctaLabelRu: form.ctaLabelRu.trim() || null,
   };
 }
 
@@ -77,6 +140,11 @@ function ProfessionFields({
   setForm: (form: ProfessionForm) => void;
   includeSlug?: boolean;
 }) {
+  const [tab, setTab] = useState<FormLocale>("Uz");
+  type LocalizedBase = "title" | "shortDescription" | "detailIntro" | "skillsLabel" | "skills" | "note" | "ctaLabel";
+  const get = (base: LocalizedBase): string => form[`${base}${tab}` as keyof ProfessionForm];
+  const set = (base: LocalizedBase) => (value: string) => setForm({ ...form, [`${base}${tab}`]: value });
+
   return (
     <div className="flex flex-col gap-3">
       {includeSlug && (
@@ -87,55 +155,15 @@ function ProfessionFields({
           className={fieldClass}
         />
       )}
-      <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Title" className={fieldClass} />
-      <input
-        value={form.shortDescription}
-        onChange={(e) => setForm({ ...form, shortDescription: e.target.value })}
-        placeholder="Short description (home card / pill)"
-        className={fieldClass}
-      />
-      <select value={form.icon} onChange={(e) => setForm({ ...form, icon: e.target.value })} className={fieldClass}>
-        {PROFESSION_ICON_KEYS.map((icon) => (
-          <option key={icon} value={icon}>
-            {icon}
-          </option>
-        ))}
-      </select>
-      <textarea
-        value={form.detailIntro}
-        onChange={(e) => setForm({ ...form, detailIntro: e.target.value })}
-        placeholder="Detail page intro paragraph"
-        rows={3}
-        className={fieldClass}
-      />
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <input
-          value={form.skillsLabel}
-          onChange={(e) => setForm({ ...form, skillsLabel: e.target.value })}
-          placeholder="Skills section label (e.g. Skills, Services) — optional"
-          className={fieldClass}
-        />
-        <input
-          value={form.skills}
-          onChange={(e) => setForm({ ...form, skills: e.target.value })}
-          placeholder="Skills (comma separated)"
-          className={fieldClass}
-        />
-      </div>
-      <textarea
-        value={form.note}
-        onChange={(e) => setForm({ ...form, note: e.target.value })}
-        placeholder="Optional note block"
-        rows={2}
-        className={fieldClass}
-      />
+
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <input
-          value={form.ctaLabel}
-          onChange={(e) => setForm({ ...form, ctaLabel: e.target.value })}
-          placeholder="CTA label — optional"
-          className={fieldClass}
-        />
+        <select value={form.icon} onChange={(e) => setForm({ ...form, icon: e.target.value })} className={fieldClass}>
+          {PROFESSION_ICON_KEYS.map((icon) => (
+            <option key={icon} value={icon}>
+              {icon}
+            </option>
+          ))}
+        </select>
         <input
           value={form.ctaPath}
           onChange={(e) => setForm({ ...form, ctaPath: e.target.value })}
@@ -150,12 +178,69 @@ function ProfessionFields({
           className={fieldClass}
         />
       </div>
+
+      <div className="flex gap-1.5 border-b border-line-soft pb-2">
+        {FORM_LOCALES.map((locale) => (
+          <button
+            key={locale}
+            type="button"
+            onClick={() => setTab(locale)}
+            className={`rounded-full px-3 py-1 text-xs font-medium ${
+              tab === locale ? "bg-accent text-[var(--pill-primary-ink)]" : "bg-bg-raised text-muted hover:text-ink"
+            }`}
+          >
+            {locale.toUpperCase()}
+          </button>
+        ))}
+      </div>
+
+      <input value={get("title")} onChange={(e) => set("title")(e.target.value)} placeholder={`Title (${tab})`} className={fieldClass} />
+      <input
+        value={get("shortDescription")}
+        onChange={(e) => set("shortDescription")(e.target.value)}
+        placeholder={`Short description (${tab}) — home card / pill`}
+        className={fieldClass}
+      />
+      <textarea
+        value={get("detailIntro")}
+        onChange={(e) => set("detailIntro")(e.target.value)}
+        placeholder={`Detail page intro paragraph (${tab})`}
+        rows={3}
+        className={fieldClass}
+      />
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <input
+          value={get("skillsLabel")}
+          onChange={(e) => set("skillsLabel")(e.target.value)}
+          placeholder={`Skills section label (${tab}) — optional`}
+          className={fieldClass}
+        />
+        <input
+          value={get("skills")}
+          onChange={(e) => set("skills")(e.target.value)}
+          placeholder={`Skills (${tab}, comma separated)`}
+          className={fieldClass}
+        />
+      </div>
+      <textarea
+        value={get("note")}
+        onChange={(e) => set("note")(e.target.value)}
+        placeholder={`Optional note block (${tab})`}
+        rows={2}
+        className={fieldClass}
+      />
+      <input
+        value={get("ctaLabel")}
+        onChange={(e) => set("ctaLabel")(e.target.value)}
+        placeholder={`CTA label (${tab}) — optional`}
+        className={fieldClass}
+      />
     </div>
   );
 }
 
 export function AdminProfessions() {
-  const [items, setItems] = useState<Profession[] | null>(null);
+  const [items, setItems] = useState<ProfessionRecord[] | null>(null);
   const [pendingId, setPendingId] = useState<number | "new" | null>(null);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [form, setForm] = useState<ProfessionForm | null>(null);
@@ -171,7 +256,7 @@ export function AdminProfessions() {
   useEffect(() => {
     fetch(`${API_BASE_URL}/api/admin/professions`, { credentials: "include" })
       .then((res) => res.json())
-      .then((body: { data: Profession[] }) => setItems(body.data));
+      .then((body: { data: ProfessionRecord[] }) => setItems(body.data));
   }, []);
 
   async function patchItem(id: number, patch: Record<string, unknown>) {
@@ -185,12 +270,12 @@ export function AdminProfessions() {
       const body = await res.json().catch(() => null);
       throw new Error(body?.error?.message ?? "Update failed");
     }
-    const body: { data: Profession } = await res.json();
+    const body: { data: ProfessionRecord } = await res.json();
     setItems((prev) => prev?.map((it) => (it.id === id ? body.data : it)) ?? prev);
     return body.data;
   }
 
-  async function toggleStatus(item: Profession) {
+  async function toggleStatus(item: ProfessionRecord) {
     setPendingId(item.id);
     try {
       await patchItem(item.id, { status: item.status === "published" ? "draft" : "published" });
@@ -199,7 +284,7 @@ export function AdminProfessions() {
     }
   }
 
-  function startEdit(item: Profession) {
+  function startEdit(item: ProfessionRecord) {
     setEditingId(item.id);
     setForm(toForm(item));
     setSaveError(null);
@@ -216,7 +301,7 @@ export function AdminProfessions() {
     setPendingId(id);
     setSaveError(null);
     try {
-      await patchItem(id, toPayload(form));
+      await patchItem(id, { slug: form.slug, ...toPayload(form) });
       cancelEdit();
     } catch (err) {
       setSaveError(err instanceof Error ? err.message : "Update failed");
@@ -260,7 +345,7 @@ export function AdminProfessions() {
         const body = await res.json().catch(() => null);
         throw new Error(body?.error?.message ?? "Create failed");
       }
-      const body: { data: Profession } = await res.json();
+      const body: { data: ProfessionRecord } = await res.json();
       setItems((prev) => [...(prev ?? []), body.data]);
       setCreating(false);
       setNewForm(EMPTY_FORM);
@@ -311,7 +396,7 @@ export function AdminProfessions() {
             <div key={item.id} className="rounded-2xl bg-bg-raised p-4">
               <div className="flex items-center justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="truncate font-medium text-ink">{item.title}</p>
+                  <p className="truncate font-medium text-ink">{item.titleEn}</p>
                   <p className="truncate text-sm text-muted">
                     {item.slug} · {item.icon}
                   </p>

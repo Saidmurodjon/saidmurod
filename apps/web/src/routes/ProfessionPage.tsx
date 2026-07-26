@@ -100,7 +100,7 @@ function StaticFallback({ professionKey }: { professionKey: ProfessionKey }) {
 
 export function ProfessionPage({ slug }: { slug: string }) {
   const { t, locale } = useLocale();
-  const { profession, loading } = useProfession(slug);
+  const { profession, loading } = useProfession(slug, locale);
   const { items } = usePortfolio();
 
   if (!profession) {

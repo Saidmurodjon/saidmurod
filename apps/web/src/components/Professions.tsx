@@ -61,7 +61,7 @@ const FALLBACK_SLUG: Record<(typeof FALLBACK_KEYS)[number], string> = {
 
 export function Professions() {
   const { t, locale } = useLocale();
-  const { professions } = useProfessions();
+  const { professions } = useProfessions(locale);
   const base = `/${locale}/professions`;
 
   const items =

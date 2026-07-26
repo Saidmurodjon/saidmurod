@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Profession } from "@saidmurod/shared";
+import type { Locale, Profession } from "@saidmurod/shared";
 import { API_BASE_URL } from "../config";
 
 interface UseProfessionsResult {
@@ -9,13 +9,15 @@ interface UseProfessionsResult {
 
 // Mirrors usePortfolio.ts: calls the real API and lets the caller decide
 // what to render while it's null (loading, or the API isn't seeded yet).
-export function useProfessions(): UseProfessionsResult {
+// `locale` picks which language the API resolves title/description/etc to.
+export function useProfessions(locale: Locale): UseProfessionsResult {
   const [professions, setProfessions] = useState<Profession[] | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
-    fetch(`${API_BASE_URL}/api/professions`)
+    setLoading(true);
+    fetch(`${API_BASE_URL}/api/professions?locale=${locale}`)
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error("request failed"))))
       .then((body: { data: Profession[] }) => {
         if (!cancelled) setProfessions(body.data);
@@ -29,7 +31,7 @@ export function useProfessions(): UseProfessionsResult {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [locale]);
 
   return { professions, loading };
 }

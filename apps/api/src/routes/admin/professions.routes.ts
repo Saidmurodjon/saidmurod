@@ -9,36 +9,67 @@ import {
 } from "../../controllers/admin/professions.controller";
 import { requireAdminAuth } from "../../middlewares/requireAdminAuth";
 
+const slugField = z
+  .string()
+  .min(1)
+  .regex(/^[a-z0-9-]+$/, "slug: only lowercase letters, numbers and hyphens");
+
 const createSchema = z.object({
-  slug: z
-    .string()
-    .min(1)
-    .regex(/^[a-z0-9-]+$/, "slug: only lowercase letters, numbers and hyphens"),
-  title: z.string().min(1),
-  shortDescription: z.string().min(1),
+  slug: slugField,
   icon: z.string().min(1).default("code"),
-  detailIntro: z.string().min(1),
-  skillsLabel: z.string().nullable().optional(),
-  skills: z.array(z.string()).default([]),
-  note: z.string().nullable().optional(),
-  ctaLabel: z.string().nullable().optional(),
   ctaPath: z.string().nullable().optional(),
   status: z.enum(["draft", "published"]).default("draft"),
   sortOrder: z.number().int().default(0),
+  titleUz: z.string().min(1),
+  titleEn: z.string().min(1),
+  titleRu: z.string().min(1),
+  shortDescriptionUz: z.string().min(1),
+  shortDescriptionEn: z.string().min(1),
+  shortDescriptionRu: z.string().min(1),
+  detailIntroUz: z.string().min(1),
+  detailIntroEn: z.string().min(1),
+  detailIntroRu: z.string().min(1),
+  skillsLabelUz: z.string().nullable().optional(),
+  skillsLabelEn: z.string().nullable().optional(),
+  skillsLabelRu: z.string().nullable().optional(),
+  skillsUz: z.array(z.string()).optional(),
+  skillsEn: z.array(z.string()).optional(),
+  skillsRu: z.array(z.string()).optional(),
+  noteUz: z.string().nullable().optional(),
+  noteEn: z.string().nullable().optional(),
+  noteRu: z.string().nullable().optional(),
+  ctaLabelUz: z.string().nullable().optional(),
+  ctaLabelEn: z.string().nullable().optional(),
+  ctaLabelRu: z.string().nullable().optional(),
 });
 
 const patchSchema = z.object({
-  title: z.string().min(1).optional(),
-  shortDescription: z.string().min(1).optional(),
+  slug: slugField.optional(),
   icon: z.string().min(1).optional(),
-  detailIntro: z.string().min(1).optional(),
-  skillsLabel: z.string().nullable().optional(),
-  skills: z.array(z.string()).optional(),
-  note: z.string().nullable().optional(),
-  ctaLabel: z.string().nullable().optional(),
   ctaPath: z.string().nullable().optional(),
   status: z.enum(["draft", "published"]).optional(),
   sortOrder: z.number().int().optional(),
+  titleUz: z.string().min(1).optional(),
+  titleEn: z.string().min(1).optional(),
+  titleRu: z.string().min(1).optional(),
+  shortDescriptionUz: z.string().min(1).optional(),
+  shortDescriptionEn: z.string().min(1).optional(),
+  shortDescriptionRu: z.string().min(1).optional(),
+  detailIntroUz: z.string().min(1).optional(),
+  detailIntroEn: z.string().min(1).optional(),
+  detailIntroRu: z.string().min(1).optional(),
+  skillsLabelUz: z.string().nullable().optional(),
+  skillsLabelEn: z.string().nullable().optional(),
+  skillsLabelRu: z.string().nullable().optional(),
+  skillsUz: z.array(z.string()).optional(),
+  skillsEn: z.array(z.string()).optional(),
+  skillsRu: z.array(z.string()).optional(),
+  noteUz: z.string().nullable().optional(),
+  noteEn: z.string().nullable().optional(),
+  noteRu: z.string().nullable().optional(),
+  ctaLabelUz: z.string().nullable().optional(),
+  ctaLabelEn: z.string().nullable().optional(),
+  ctaLabelRu: z.string().nullable().optional(),
 });
 
 export const adminProfessionsRoutes = new Hono()

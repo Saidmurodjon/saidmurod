@@ -47,10 +47,16 @@ describe("professions.service", () => {
     store = [];
     const created = await createProfession({
       slug: "developer",
-      title: "Full-stack developer",
-      shortDescription: "Builds web apps.",
       icon: "code",
-      detailIntro: "Intro text.",
+      titleUz: "Full-stack dasturchi",
+      titleEn: "Full-stack developer",
+      titleRu: "Full-stack разработчик",
+      shortDescriptionUz: "Veb-ilovalar yarataman.",
+      shortDescriptionEn: "Builds web apps.",
+      shortDescriptionRu: "Создаю веб-приложения.",
+      detailIntroUz: "Kirish matni.",
+      detailIntroEn: "Intro text.",
+      detailIntroRu: "Вводный текст.",
     });
     expect(created.slug).toBe("developer");
 
@@ -60,7 +66,7 @@ describe("professions.service", () => {
 
   test("updateProfession returns null when the id doesn't exist", async () => {
     store = [];
-    const result = await updateProfession(999, { title: "New title" });
+    const result = await updateProfession(999, { titleEn: "New title" });
     expect(result).toBeNull();
   });
 });

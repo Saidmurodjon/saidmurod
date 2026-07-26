@@ -14,6 +14,7 @@ export interface PortfolioItem {
   sortOrder: number;
 }
 
+// Public shape: already resolved to one locale by the API (?locale=uz|en|ru).
 export interface Profession {
   id: number;
   slug: string;
@@ -28,6 +29,38 @@ export interface Profession {
   ctaPath?: string | null;
   status: PortfolioStatus;
   sortOrder: number;
+}
+
+// Admin shape: the full DB record with every translatable field in all
+// three locales, used by the /admin/professions edit form.
+export interface ProfessionRecord {
+  id: number;
+  slug: string;
+  icon: string;
+  ctaPath?: string | null;
+  status: PortfolioStatus;
+  sortOrder: number;
+  titleUz: string;
+  titleEn: string;
+  titleRu: string;
+  shortDescriptionUz: string;
+  shortDescriptionEn: string;
+  shortDescriptionRu: string;
+  detailIntroUz: string;
+  detailIntroEn: string;
+  detailIntroRu: string;
+  skillsLabelUz?: string | null;
+  skillsLabelEn?: string | null;
+  skillsLabelRu?: string | null;
+  skillsUz: string[];
+  skillsEn: string[];
+  skillsRu: string[];
+  noteUz?: string | null;
+  noteEn?: string | null;
+  noteRu?: string | null;
+  ctaLabelUz?: string | null;
+  ctaLabelEn?: string | null;
+  ctaLabelRu?: string | null;
 }
 
 export interface Publication {

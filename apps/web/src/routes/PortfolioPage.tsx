@@ -14,9 +14,9 @@ const FALLBACK_FILTERS: { value: string; labelKey: string }[] = [
 ];
 
 export function PortfolioPage() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const { items, loading } = usePortfolio();
-  const { professions } = useProfessions();
+  const { professions } = useProfessions(locale);
   const [filter, setFilter] = useState<string>("all");
 
   const filters =

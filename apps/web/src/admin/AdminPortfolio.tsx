@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { PortfolioItem, Profession } from "@saidmurod/shared";
+import type { PortfolioItem, ProfessionRecord } from "@saidmurod/shared";
 import { API_BASE_URL } from "../config";
 
 interface ProjectForm {
@@ -64,7 +64,7 @@ function ProjectFields({
   form: ProjectForm;
   setForm: (form: ProjectForm) => void;
   includeSlug?: boolean;
-  professions: Profession[];
+  professions: ProfessionRecord[];
 }) {
   return (
     <div className="flex flex-col gap-3">
@@ -88,7 +88,7 @@ function ProjectFields({
         <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className={fieldClass}>
           {professions.map((p) => (
             <option key={p.slug} value={p.slug}>
-              {p.title}
+              {p.titleEn}
             </option>
           ))}
           <option value="other">other</option>
@@ -111,7 +111,7 @@ function ProjectFields({
 
 export function AdminPortfolio() {
   const [items, setItems] = useState<PortfolioItem[] | null>(null);
-  const [professions, setProfessions] = useState<Profession[]>([]);
+  const [professions, setProfessions] = useState<ProfessionRecord[]>([]);
   const [pendingId, setPendingId] = useState<number | "new" | null>(null);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [form, setForm] = useState<ProjectForm | null>(null);
@@ -130,7 +130,7 @@ export function AdminPortfolio() {
       .then((body: { data: PortfolioItem[] }) => setItems(body.data));
     fetch(`${API_BASE_URL}/api/admin/professions`, { credentials: "include" })
       .then((res) => res.json())
-      .then((body: { data: Profession[] }) => setProfessions(body.data));
+      .then((body: { data: ProfessionRecord[] }) => setProfessions(body.data));
   }, []);
 
   async function patchItem(id: number, patch: Record<string, unknown>) {
