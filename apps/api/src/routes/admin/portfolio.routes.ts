@@ -22,6 +22,7 @@ const createSchema = z.object({
   githubUrl: z.string().url().nullable().optional(),
   imageUrl: z.string().url().nullable().optional(),
   status: z.enum(["draft", "published"]).default("draft"),
+  isFeatured: z.boolean().default(false),
   sortOrder: z.number().int().default(0),
 });
 
@@ -30,6 +31,7 @@ const patchSchema = z.object({
   description: z.string().min(1).optional(),
   category: category.optional(),
   status: z.enum(["draft", "published"]).optional(),
+  isFeatured: z.boolean().optional(),
   techStack: z.array(z.string()).optional(),
   demoUrl: z.string().url().nullable().optional(),
   githubUrl: z.string().url().nullable().optional(),

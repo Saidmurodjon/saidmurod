@@ -25,6 +25,7 @@ export interface PortfolioItemPatch {
   description?: string;
   category?: string;
   status?: "draft" | "published";
+  isFeatured?: boolean;
   techStack?: string[];
   demoUrl?: string | null;
   githubUrl?: string | null;
@@ -51,6 +52,7 @@ export interface NewPortfolioItem {
   githubUrl?: string | null;
   imageUrl?: string | null;
   status?: "draft" | "published";
+  isFeatured?: boolean;
   sortOrder?: number;
 }
 

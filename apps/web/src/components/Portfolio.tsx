@@ -66,7 +66,8 @@ const FALLBACK_ITEMS = [
 
 export function Portfolio() {
   const { t, locale } = useLocale();
-  const { items } = usePortfolio();
+  const { items: allItems } = usePortfolio();
+  const items = allItems ? allItems.filter((item) => item.isFeatured) : null;
 
   return (
     <section id="portfolio" className="py-14 sm:py-20 md:py-24">

@@ -158,6 +158,15 @@ export function AdminPortfolio() {
     }
   }
 
+  async function toggleFeatured(item: PortfolioItem) {
+    setPendingId(item.id);
+    try {
+      await patchItem(item.id, { isFeatured: !item.isFeatured });
+    } finally {
+      setPendingId(null);
+    }
+  }
+
   function startEdit(item: PortfolioItem) {
     setEditingId(item.id);
     setForm(toForm(item));
@@ -276,6 +285,9 @@ export function AdminPortfolio() {
                   </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-3">
+                  {item.isFeatured && (
+                    <span className="rounded-full bg-[var(--pill-secondary-bg)] px-3 py-1 text-xs font-medium text-accent">★ Home</span>
+                  )}
                   <span
                     className={`rounded-full px-3 py-1 text-xs font-medium ${
                       item.status === "published" ? "bg-[var(--pill-secondary-bg)] text-accent" : "bg-bg text-muted"
@@ -283,6 +295,14 @@ export function AdminPortfolio() {
                   >
                     {item.status}
                   </span>
+                  <button
+                    type="button"
+                    disabled={pendingId === item.id}
+                    onClick={() => toggleFeatured(item)}
+                    className="rounded-full border border-line-soft px-3 py-1.5 text-sm text-ink hover:border-accent hover:text-accent disabled:opacity-50"
+                  >
+                    {item.isFeatured ? "Unfeature" : "Feature on home"}
+                  </button>
                   <button
                     type="button"
                     disabled={pendingId === item.id}

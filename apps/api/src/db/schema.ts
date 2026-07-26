@@ -11,6 +11,9 @@ export const portfolioItems = pgTable("portfolio_items", {
   githubUrl: text("github_url"),
   imageUrl: text("image_url"),
   status: text("status").notNull().default("draft"),
+  // Curates the "Selected projects" grid on the home page — admin-picked,
+  // not automatic, so home doesn't just show whichever 3 items sort first.
+  isFeatured: boolean("is_featured").notNull().default(false),
   sortOrder: integer("sort_order").notNull().default(0),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),

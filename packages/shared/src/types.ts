@@ -11,6 +11,7 @@ export interface PortfolioItem {
   githubUrl?: string;
   imageUrl?: string;
   status: PortfolioStatus;
+  isFeatured: boolean;
   sortOrder: number;
 }
 
