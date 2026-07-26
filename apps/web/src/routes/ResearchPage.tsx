@@ -1,18 +1,34 @@
+import { useState } from "react";
 import { PageShell } from "../components/PageShell";
 import { useLocale } from "../i18n/LocaleContext";
 import { usePublications } from "../hooks/usePublications";
+import { useReveal } from "../hooks/useReveal";
 
-const PROFILE_LINKS = [
-  { label: "Google Scholar", href: "https://scholar.google.com/citations?user=BaANHkUAAAAJ&hl=en" },
-  { label: "ORCID", href: "https://orcid.org/0009-0001-5136-5830" },
-  { label: "Scopus", href: "https://www.scopus.com/authid/detail.uri?authorId=59227849800" },
-  { label: "Web of Science", href: "https://www.webofscience.com/wos/author/record/QQC-3251-2026" },
+interface ProfileLink {
+  label: string;
+  mono: string;
+  href: string;
+  tone: "accent" | "pulse";
+  sub?: string;
+}
+
+const PROFILE_LINKS: ProfileLink[] = [
+  { label: "Google Scholar", mono: "GS", href: "https://scholar.google.com/citations?user=BaANHkUAAAAJ&hl=en", tone: "accent" },
+  { label: "ORCID", mono: "OR", href: "https://orcid.org/0009-0001-5136-5830", tone: "pulse", sub: "0009-0001-5136-5830" },
+  { label: "Scopus", mono: "SC", href: "https://www.scopus.com/authid/detail.uri?authorId=59227849800", tone: "accent", sub: "59227849800" },
+  { label: "Web of Science", mono: "WS", href: "https://www.webofscience.com/wos/author/record/QQC-3251-2026", tone: "pulse", sub: "QQC-3251-2026" },
 ];
+
+type EducationStage = "bachelor" | "master" | "phd";
+const EDUCATION_STAGES: EducationStage[] = ["bachelor", "master", "phd"];
+const EDUCATION_YEAR: Record<EducationStage, string> = { bachelor: "2023", master: "2025", phd: "—" };
 
 export function ResearchPage() {
   const { t } = useLocale();
   const { items } = usePublications();
   const interests = t("research.interests").split("|");
+  const [openStage, setOpenStage] = useState<EducationStage | null>("phd");
+  const { ref: eduRef, visible: eduVisible } = useReveal<HTMLDivElement>();
 
   return (
     <PageShell>
@@ -46,18 +62,82 @@ export function ResearchPage() {
           </div>
         </div>
 
+        <div
+          ref={eduRef}
+          className={`mt-8 transition-all duration-700 ${eduVisible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
+        >
+          <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">{t("research.educationLabel")}</h2>
+          <ol className="flex flex-col border-l border-line-soft pl-5">
+            {EDUCATION_STAGES.map((stage) => {
+              const isOpen = openStage === stage;
+              const isOngoing = stage === "phd";
+              return (
+                <li key={stage} className="relative">
+                  <span
+                    className={`absolute -left-[1.42rem] top-4 h-2 w-2 rounded-full ${isOngoing ? "bg-[var(--pulse)] animate-pulse" : "bg-accent"}`}
+                  />
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenStage(isOpen ? null : stage)}
+                    className="flex w-full items-center justify-between gap-3 py-3 text-left"
+                  >
+                    <span className="text-sm font-medium text-ink">
+                      {t(`research.education.${stage}Label`)}
+                      <span className="ml-2 font-mono text-xs tabular-nums text-muted">{EDUCATION_YEAR[stage]}</span>
+                    </span>
+                    <span className="flex items-center gap-2">
+                      <span
+                        className={`shrink-0 rounded-full px-2.5 py-0.5 text-[0.7rem] font-medium ${
+                          isOngoing ? "bg-bg-raised text-[var(--pulse)]" : "bg-[var(--pill-secondary-bg)] text-accent"
+                        }`}
+                      >
+                        {isOngoing ? t("research.education.ongoing") : t("research.education.completed")}
+                      </span>
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        strokeWidth={2}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className={`h-3 w-3 shrink-0 stroke-muted transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+                      >
+                        <path d="M6 9l6 6 6-6" />
+                      </svg>
+                    </span>
+                  </button>
+                  {isOpen && <p className="mb-4 max-w-xl text-sm leading-relaxed text-muted">{t(`about.education.${stage}`)}</p>}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+
         <div className="mt-8">
           <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">{t("research.profilesLabel")}</h2>
-          <div className="flex flex-wrap gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {PROFILE_LINKS.map((p) => (
               <a
                 key={p.label}
                 href={p.href}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border border-line-soft px-4 py-2 text-sm font-medium text-ink no-underline hover:border-accent hover:text-accent"
+                className="group flex items-center gap-3 rounded-2xl border border-line-soft bg-bg-raised p-3.5 no-underline transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--shadow)]"
               >
-                {p.label}
+                <span
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-[var(--pill-primary-ink)] ${
+                    p.tone === "accent" ? "bg-accent" : "bg-[var(--pulse)]"
+                  }`}
+                >
+                  {p.mono}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-medium text-ink">{p.label}</span>
+                  {p.sub && <span className="block truncate font-mono text-xs text-muted">{p.sub}</span>}
+                </span>
+                <span className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent">
+                  ↗
+                </span>
               </a>
             ))}
           </div>

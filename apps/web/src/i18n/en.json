@@ -122,7 +122,15 @@
     "publicationsLabel": "Publications",
     "statsLabel": "Metrics",
     "citations": "citations (Google Scholar)",
-    "hIndex": "h-index (Google Scholar)"
+    "hIndex": "h-index (Google Scholar)",
+    "educationLabel": "Education stages",
+    "education": {
+      "bachelorLabel": "Bachelor's",
+      "masterLabel": "Master's",
+      "phdLabel": "PhD candidate",
+      "completed": "Completed",
+      "ongoing": "In progress"
+    }
   },
   "contact": {
     "title": "Get in touch",

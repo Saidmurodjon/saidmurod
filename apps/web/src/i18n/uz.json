@@ -122,7 +122,15 @@
     "publicationsLabel": "Nashrlar",
     "statsLabel": "Statistika",
     "citations": "iqtibos (Google Scholar)",
-    "hIndex": "h-index (Google Scholar)"
+    "hIndex": "h-index (Google Scholar)",
+    "educationLabel": "Ta'lim bosqichlari",
+    "education": {
+      "bachelorLabel": "Bakalavr",
+      "masterLabel": "Magistr",
+      "phdLabel": "PhD izlanuvchisi",
+      "completed": "Yakunlangan",
+      "ongoing": "Davom etmoqda"
+    }
   },
   "contact": {
     "title": "Bog'lanish",

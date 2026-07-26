@@ -122,7 +122,15 @@
     "publicationsLabel": "Публикации",
     "statsLabel": "Метрики",
     "citations": "цитирований (Google Scholar)",
-    "hIndex": "h-индекс (Google Scholar)"
+    "hIndex": "h-индекс (Google Scholar)",
+    "educationLabel": "Этапы образования",
+    "education": {
+      "bachelorLabel": "Бакалавриат",
+      "masterLabel": "Магистратура",
+      "phdLabel": "Соискатель PhD",
+      "completed": "Завершено",
+      "ongoing": "В процессе"
+    }
   },
   "contact": {
     "title": "Связаться",
