@@ -9,7 +9,7 @@
   },
   "hero": {
     "eyebrow": "Power Engineering · Software · Research · Data Science",
-    "lede": "<strong>Full-stack developer</strong> and <strong>energy auditor</strong> — I research voltage stability in power grids and connect code with energy in a single system.",
+    "lede": "<strong>Full-stack developer</strong> and <strong>energy auditor</strong> — I research power-grid stability and bring code and energy together in a single system.",
     "ctaPortfolio": "View portfolio",
     "ctaContact": "Get in touch"
   },
@@ -93,15 +93,15 @@
     },
     "timeline": {
       "title": "Path",
-      "item1": "2023 — Bachelor's degree in Power Engineering, Fergana Polytechnic Institute",
+      "item1": "2023 — Bachelor's degree in Power Engineering, Fergana Polytechnic Institute (now FDTU)",
       "item2": "2023–2026 — Full-stack development across 70+ personal and client projects",
       "item3": "2025 — Master's degree in Power Supply, TIIAME National Research University; energy-audit certification",
       "item4": "2024–2025 — First peer-reviewed publications on distribution-network asymmetry and transformer thermal modelling"
     },
     "education": {
       "title": "Education",
-      "bachelor": "Bachelor's — Fergana Polytechnic Institute, \"Power Engineering (hydro power engineering)\", Energy Engineer, 1 July 2023, Fergana",
-      "master": "Master's — \"TIIAME\" National Research University, \"Power supply (by networks)\", Power Engineer, 20 June 2025, Tashkent",
+      "bachelor": "Bachelor's — Fergana Polytechnic Institute (now FDTU), “Power Engineering (hydro power engineering)”, Energy Engineer, 1 July 2023, Fergana",
+      "master": "Master's — “TIIAME” National Research University, “Power supply (by networks)”, Power Engineer, 20 June 2025, Tashkent",
       "phd": "PhD candidate — specialty 05.05.01 (in progress)"
     },
     "certificates": {
@@ -148,7 +148,7 @@
     }
   },
   "footer": {
-    "bio": "Saidmurod Hamdam — full-stack developer, energy auditor and power-engineering researcher. Graduate of Fergana Polytechnic Institute and TIIAME NRU.",
+    "bio": "Saidmurod Hamdam — developer, energy auditor, power engineer, researcher and data science engineer. Graduate of Fergana Polytechnic Institute (now FDTU) and TIIAME NRU.",
     "contact": "Contact",
     "social": "Social",
     "research": "Research profiles",

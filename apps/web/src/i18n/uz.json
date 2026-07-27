@@ -9,7 +9,7 @@
   },
   "hero": {
     "eyebrow": "Energetika · Dasturlash · Tadqiqot · Data Science",
-    "lede": "<strong>Full-stack dasturchi</strong> va <strong>energiya auditori</strong> — elektr tarmoqlari bo'yicha ilmiy tadqiqot olib boraman va ma'lumotlarni tahlil qilib, kod bilan energiyani bir tizimga ulayman.",
+    "lede": "<strong>Full-stack dasturchi</strong> va <strong>energiya auditori</strong> — elektr tarmoqlari barqarorligi bo'yicha tadqiqot olib boraman va ma'lumotlar tahlili yordamida dasturlashni energetika bilan bir tizimda birlashtiraman.",
     "ctaPortfolio": "Portfolioni ko'rish",
     "ctaContact": "Bog'lanish"
   },
@@ -28,7 +28,7 @@
       "desc": "Node.js, React, TypeScript va Python asosida veb-ilovalar, Telegram botlar va mobil yechimlar."
     },
     "energyAudit": {
-      "title": "Energo auditor",
+      "title": "Energiya auditori",
       "desc": "Bino va sanoat korxonalarida energetik tekshiruv, termografiya va energiya balansi hisob-kitobi."
     },
     "researcher": {
@@ -42,13 +42,13 @@
   },
   "professionPages": {
     "developer": {
-      "intro": "Veb-ilovalar, Telegram botlar va mobil yechimlar yarataman — video yuklovchi botdan tortib davlat xizmati backend'lari va hackathon loyihalarigacha.",
+      "intro": "Veb-ilovalar, Telegram botlar va mobil yechimlar yarataman — video yuklovchi botdan tortib davlat xizmati backendlari va hackathon loyihalarigacha.",
       "skills": "JavaScript/TypeScript|Node.js|Express|React|Tailwind CSS|Bootstrap|MongoDB|MySQL|REST API|Python|Dart/Flutter|Telegraf"
     },
     "energyAudit": {
       "intro": "Bino va sanoat korxonalari uchun to'liq tsiklli energo audit: tekshiruv hisobotlari, termografiya va sertifikatlangan metodologiyaga asoslangan energiya tejash tavsiyalari.",
       "services": "Energetik tekshiruv va audit hisoboti|Energiya tejash bo'yicha tavsiyalar|Termografiya|Energiya balansi hisob-kitobi",
-      "note": "Audit qilingan obyektlarning aksariyati strategik obyektlar bo'lgani uchun nom va manzillar maxfiy saqlanadi; case study'lar anonimlashtirilgan shaklda ko'rsatiladi."
+      "note": "Audit qilingan obyektlarning aksariyati strategik ahamiyatga ega bo'lgani sababli ularning nomi va manzili maxfiy saqlanadi; namunaviy holatlar (case study) anonimlashtirilgan shaklda taqdim etiladi."
     },
     "researcher": {
       "intro": "Ilmiy faoliyatim elektr energetikasi va amaliy sun'iy intellekt kesishmasida: elektr tarmoqlarida kuchlanish nomutanosibligini modellashtirish va transformatorlarning issiqlik holatini bashorat qilish.",
@@ -82,8 +82,8 @@
   },
   "about": {
     "title": "Men haqimda",
-    "role": "Full-stack dasturchi · Energo auditor · Elektr energetikasi tadqiqotchisi",
-    "bio": "Saidmurod Hamdam kamdan-kam uchraydigan ikki sohani birlashtiradi: dasturiy injiniring va elektr energetikasi. 5+ yildan beri veb-ilovalar, Telegram botlar va mobil yechimlar yaratadi, so'nggi 2+ yilda esa O'zbekiston bo'ylab 100 dan ortiq bino va sanoat obyektida energo audit o'tkazgan. Ilmiy faoliyati elektr tarmoqlaridagi kuchlanish barqarorligi va transformatorlarning issiqlik holatiga qaratilgan.",
+    "role": "Full-stack dasturchi · Energiya auditori · Elektr energetikasi tadqiqotchisi",
+    "bio": "Saidmurod Hamdam kamdan-kam uchraydigan ikki sohani birlashtiradi: dasturiy injiniring va elektr energetikasi. 5+ yildan beri veb-ilovalar, Telegram botlar va mobil yechimlar yaratib kelgan, so'nggi 2+ yilda esa O'zbekiston bo'ylab 100 dan ortiq bino va sanoat obyektida energo audit o'tkazgan. Ilmiy faoliyati elektr tarmoqlaridagi kuchlanish barqarorligi va transformatorlarning issiqlik holatiga qaratilgan.",
     "skills": {
       "title": "Ko'nikmalar",
       "dev": "Dasturlash: JavaScript/TypeScript, Node.js, Express, React, Python, SQL, MongoDB, Tailwind CSS, Telegram Bot API",
@@ -93,15 +93,15 @@
     },
     "timeline": {
       "title": "Yo'l",
-      "item1": "2023 — Farg'ona politexnika institutida energetika bo'yicha bakalavr darajasi",
+      "item1": "2023 — Farg'ona politexnika institutida (hozirgi FDTU) energetika bo'yicha bakalavr darajasi",
       "item2": "2023–2026 — 70+ shaxsiy va mijoz loyihalarida full-stack dasturlash",
       "item3": "2025 — TIIAME Milliy tadqiqot universitetida magistratura (Elektr ta'minoti); energo audit sertifikatlari",
       "item4": "2024–2025 — Elektr tarmoqlaridagi assimetriya va transformator issiqlik modellashtirilishi bo'yicha ilk ilmiy nashrlar"
     },
     "education": {
       "title": "Ta'lim",
-      "bachelor": "Bakalavr — Farg'ona politexnika instituti, \"Energetika (gidroenergetika)\", Muhandis-energetik, 2023-yil 1-iyul, Farg'ona",
-      "master": "Magistr — \"TIIAME\" Milliy tadqiqot universiteti, \"Elektr ta'minoti (tarmoqlar bo'yicha)\", Muhandis-energetik, 2025-yil 20-iyun, Toshkent",
+      "bachelor": "Bakalavr — Farg'ona politexnika instituti (hozirgi FDTU), «Energetika (gidroenergetika)», Muhandis-energetik, 2023-yil 1-iyul, Farg'ona",
+      "master": "Magistr — «TIIAME» Milliy tadqiqot universiteti, «Elektr ta'minoti (tarmoqlar bo'yicha)», Muhandis-energetik, 2025-yil 20-iyun, Toshkent",
       "phd": "PhD izlanuvchisi — 05.05.01 ixtisosligi bo'yicha (davom etmoqda)"
     },
     "certificates": {
@@ -114,7 +114,7 @@
   },
   "research": {
     "title": "Ilmiy faoliyat",
-    "intro": "Ilmiy faoliyatim elektr energetikasi va amaliy sun'iy intellekt kesishmasida, tarmoqlar barqarorligiga qaratilgan.",
+    "intro": "Ilmiy faoliyatim elektr energetikasi va amaliy sun'iy intellekt kesishmasida bo'lib, tarmoqlar barqarorligiga qaratilgan.",
     "profilesLabel": "Profillar",
     "publicationsLabel": "Nashrlar",
     "educationLabel": "Ta'lim bosqichlari",
@@ -148,7 +148,7 @@
     }
   },
   "footer": {
-    "bio": "Saidmurod Hamdam — full-stack dasturchi, energiya auditori va elektr energetikasi bo'yicha tadqiqotchi. Farg'ona politexnika instituti va TIIAME NRU bitiruvchisi.",
+    "bio": "Saidmurod Hamdam — dasturchi, energiya auditori, energetika muhandisi, ilmiy izlanuvchi va data science muhandisi. Farg'ona politexnika instituti (hozirgi FDTU) va TIIAME NRU bitiruvchisi.",
     "contact": "Aloqa",
     "social": "Ijtimoiy",
     "research": "Ilmiy profil",

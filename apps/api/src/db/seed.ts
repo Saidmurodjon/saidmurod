@@ -34,7 +34,7 @@ async function seed() {
         shortDescriptionEn: "Web apps, Telegram bots and mobile solutions built with Node.js, React, TypeScript and Python.",
         shortDescriptionRu: "Веб-приложения, Telegram-боты и мобильные решения на Node.js, React, TypeScript и Python.",
         detailIntroUz:
-          "Veb-ilovalar, Telegram botlar va mobil yechimlar yarataman — video yuklovchi botdan tortib davlat xizmati backend'lari va hackathon loyihalarigacha.",
+          "Veb-ilovalar, Telegram botlar va mobil yechimlar yarataman — video yuklovchi botdan tortib davlat xizmati backendlari va hackathon loyihalarigacha.",
         detailIntroEn:
           "I build web applications, Telegram bots and mobile solutions — from a video-downloading bot to government-service backends and hackathon projects.",
         detailIntroRu:
@@ -51,7 +51,7 @@ async function seed() {
       {
         slug: "energy-audit",
         icon: "bolt",
-        titleUz: "Energo auditor",
+        titleUz: "Energiya auditori",
         titleEn: "Energy auditor",
         titleRu: "Энергоаудитор",
         shortDescriptionUz: "Bino va sanoat korxonalarida energetik tekshiruv, termografiya va energiya balansi hisob-kitobi.",
@@ -70,11 +70,11 @@ async function seed() {
         skillsEn: ["Energy inspection & audit report", "Energy-saving recommendations", "Thermography", "Energy-balance calculation"],
         skillsRu: ["Энергетическое обследование и отчёт", "Рекомендации по энергосбережению", "Термография", "Расчёт энергобаланса"],
         noteUz:
-          "Audit qilingan obyektlarning aksariyati strategik obyektlar bo'lgani uchun nom va manzillar maxfiy saqlanadi; case study'lar anonimlashtirilgan shaklda ko'rsatiladi.",
+          "Audit qilingan obyektlarning aksariyati strategik ahamiyatga ega bo'lgani sababli ularning nomi va manzili maxfiy saqlanadi; namunaviy holatlar (case study) anonimlashtirilgan shaklda taqdim etiladi.",
         noteEn:
           "Most audited facilities are strategic sites, so names and locations are kept confidential; case studies are shown in anonymised form.",
         noteRu:
-          "Большинство обследованных объектов — стратегические, поэтому названия и адреса не разглашаются; кейсы показаны в обезличенном виде.",
+          "Большинство обследованных объектов имеют стратегическое значение, поэтому их названия и адреса не разглашаются; конкретные примеры представлены в обезличенном виде.",
         status: "published",
         sortOrder: 2,
       },
@@ -198,7 +198,7 @@ async function seed() {
     .insert(researchProfile)
     .values([
       {
-        introUz: "Ilmiy faoliyatim elektr energetikasi va amaliy sun'iy intellekt kesishmasida, tarmoqlar barqarorligiga qaratilgan.",
+        introUz: "Ilmiy faoliyatim elektr energetikasi va amaliy sun'iy intellekt kesishmasida bo'lib, tarmoqlar barqarorligiga qaratilgan.",
         introEn: "My research sits at the intersection of electrical power engineering and applied AI, focused on the reliability of distribution networks.",
         introRu: "Мои исследования — на стыке электроэнергетики и прикладного ИИ, сфокусированы на надёжности распределительных сетей.",
       },
@@ -254,9 +254,9 @@ async function seed() {
         labelUz: "Bakalavr",
         labelEn: "Bachelor's",
         labelRu: "Бакалавриат",
-        descriptionUz: "Bakalavr — Farg'ona politexnika instituti, \"Energetika (gidroenergetika)\", Muhandis-energetik, 2023-yil 1-iyul, Farg'ona",
-        descriptionEn: "Bachelor's — Fergana Polytechnic Institute, \"Power Engineering (hydro power engineering)\", Energy Engineer, 1 July 2023, Fergana",
-        descriptionRu: "Бакалавр — Ферганский политехнический институт, «Энергетика (гидроэнергетика)», инженер-энергетик, 1 июля 2023, Фергана",
+        descriptionUz: "Bakalavr — Farg'ona politexnika instituti (hozirgi FDTU), «Energetika (gidroenergetika)», Muhandis-energetik, 2023-yil 1-iyul, Farg'ona",
+        descriptionEn: "Bachelor's — Fergana Polytechnic Institute (now FDTU), “Power Engineering (hydro power engineering)”, Energy Engineer, 1 July 2023, Fergana",
+        descriptionRu: "Бакалавр — Ферганский политехнический институт (ныне FDTU), «Энергетика (гидроэнергетика)», инженер-энергетик, 1 июля 2023, Фергана",
         year: "2023",
         ongoing: false,
         status: "published",
@@ -268,9 +268,9 @@ async function seed() {
         labelEn: "Master's",
         labelRu: "Магистратура",
         descriptionUz:
-          "Magistr — \"TIIAME\" Milliy tadqiqot universiteti, \"Elektr ta'minoti (tarmoqlar bo'yicha)\", Muhandis-energetik, 2025-yil 20-iyun, Toshkent",
+          "Magistr — «TIIAME» Milliy tadqiqot universiteti, «Elektr ta'minoti (tarmoqlar bo'yicha)», Muhandis-energetik, 2025-yil 20-iyun, Toshkent",
         descriptionEn:
-          "Master's — \"TIIAME\" National Research University, \"Power supply (by networks)\", Power Engineer, 20 June 2025, Tashkent",
+          "Master's — “TIIAME” National Research University, “Power supply (by networks)”, Power Engineer, 20 June 2025, Tashkent",
         descriptionRu:
           "Магистр — Национальный исследовательский университет «TIIAME», «Электроснабжение (по сетям)», инженер-энергетик, 20 июня 2025, Ташкент",
         year: "2025",
