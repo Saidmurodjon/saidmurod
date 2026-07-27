@@ -38,6 +38,29 @@
 - Yo'nalishlar soni endi dinamik bo'lgani uchun "To'rt yo'nalish" sarlavhasidagi qattiq "to'rt" soni olib tashlandi; til tanlash ro'yxatidan ortiqcha "UZ —" prefiksi olib tashlandi (`9446942`).
 - Hero'dagi "100+ audit qilingan obyekt" ko'rsatkichi haqiqiy songa mos ravishda "70+"ga tuzatildi (`fad39c1`).
 
+## Portfolio va Research — keyingi tozalash (2-seans)
+
+- Bitta loyiha endi **bir nechta kategoriyaga** tegishli bo'lishi mumkin (masalan YRES — ham "developer", ham "energy-audit") — `category` ustuni `categories` massiviga o'zgartirildi, admin panelda checkbox-guruh va filtr pill'lari qo'shildi (`656f2d8`).
+- Research profilidan "Affiliation" va statistik sonlar (iqtibos/h-index) olib tashlandi — qo'lda yangilab turish shart bo'lgan, Scholar API'siz qiyin saqlanadigan maydonlar edi; ta'lim bosqichlari endi accordion emas, har doim ochiq, bosqichma-bosqich fade-up bilan ko'rinadigan yo'l-xarita shaklida (`d4b1f65`). Ilmiy qiziqish teglari ham xuddi shu sababdan olib tashlandi (`84d5f90`).
+- Scholar/ORCID/Scopus/WoS kartalari endi harf-monogramma o'rniga soddalashtirilgan chiziqli ikonkalar bilan ko'rsatiladi (`a299c9e`).
+
+## Contact (Aloqa) sahifasi — bir necha bosqichli qayta ishlash (2-seans)
+
+- `/contact` sahifasiga to'g'ridan-to'g'ri aloqa ma'lumotlari (email, telefon) va ijtimoiy tarmoq havolalari qo'shildi — dastlab `SAHIFALAR.md`da rejalashtirilgan, lekin hech qachon amalga oshirilmagan edi (`cfba117`), so'ng fikr-mulohaza asosida qayta dizayn qilindi: sub-yorliqlar, hover holatlari, email/telefonni bosganda clipboard'ga nusxalash, ijtimoiy tarmoqlar uchun to'liq kartalar (`6a6d10e`).
+- Aloqa kanallari admin-boshqariladigan qilindi (`99e0e13`), keyin yuklanish paytida noshr etilgan kanal bir zumga ko'rinib qolish xatosi tuzatildi (`aa512b6`), footer'ning "Research" ustuni ham DB'ga ulandi (`9aa3438`).
+- Yakunda: aloqa ma'lumotlari yiliga bir marta o'zgaradi, lekin footer har sahifada yuklanadi — shuncha tez-tez network so'rovi qilish foydadan ko'ra ko'proq muammo (loading-holat, murakkablik) keltirdi, shu sabab **statik matnga qaytarildi** (`c838a1f`) — bu jarayonda `research_profile_links` jadvalida seed qayta ishga tushirilganda yozuvlar takrorlanib ketayotgan yana bir eski xato ham tuzatildi (unique constraint yo'qligi sababli, xuddi `publications`da avval topilganidek).
+- Hero'dagi "Bog'lanish" tugmasi endi sahifa ichidagi bo'limga emas, to'g'ridan-to'g'ri `/contact` sahifasiga olib boradi (`f483823`).
+- `apps/api/tsconfig.json`da `outDir` `rootDir`siz yozilgani sababli IDE'da ko'rinib turgan (lekin `tsc --noEmit` orqali sezilmagan) TS5011 konfiguratsiya xatosi tuzatildi (`cb10281`).
+
+## Production'ga chiqarish (Cloudflare Pages + Workers)
+
+- Loyiha birinchi marta **production'ga chiqarildi**: `apps/api` — Cloudflare Workers (`saidmurod-api`), `apps/web` — Cloudflare Pages (`saidmurod-web`), ikkalasi ham Cloudflare'ning o'z GitHub integratsiyasi orqali ulandi — `main`ga har push'da o'zi build+deploy qiladi, GitHub Actions yoki GitHub Secrets kerak emas (`f946831`, `e005be8`).
+- Deploy oldidan tayyorgarlik: `Bun.password` (argon2id) Cloudflare Workers'da mavjud bo'lmagani uchun Web Crypto PBKDF2-SHA256'ga almashtirildi; `wrangler.toml`ga `nodejs_compat` bayrog'i qo'shildi.
+- **Ikkita production-only xato topilib tuzatildi:**
+  1. Cloudflare Pages monorepo'dagi `workspace:*` sintaksisini standart `npm install`da tushunmagani uchun build muvaffaqiyatsiz bo'lgan — `BUN_VERSION` muhit o'zgaruvchisi qo'shilib, Build command'ga `bun install` aniq yozildi.
+  2. Sirlar (`DATABASE_URL` va h.k.) `wrangler secret put` orqali to'g'ri kiritilgan bo'lsa ham, ishlab turgan Worker ularni ko'rmayotgan edi — sababi: `nodejs_compat` bayrog'i o'zi `process.env`ni to'ldirmas ekan, buning uchun alohida `nodejs_compat_populate_process_env` bayrog'i kerak ekan (`aee018b`). Bu tuzatilgach va domen (`saidmurod.com`) ulangach, sayt real ma'lumotlar bilan to'liq ishga tushdi.
+- Matn tozalash: Farg'ona politexnika instituti hozirgi nomi (FDTU) bilan birga qo'shildi, "Energo auditor" → "Energiya auditori"ga standartlashtirildi, uch tilda (`858bec0`).
+
 ## Push holati
 
-Barcha yuqoridagi commitlar `main` branch orqali `github.com/Saidmurodjon/saidmurod`ga push qilingan (birinchi push shu sessiyada amalga oshirildi — repo shu vaqtgacha bo'sh edi).
+Barcha yuqoridagi commitlar `main` branch orqali `github.com/Saidmurodjon/saidmurod`ga push qilingan va **production'da jonli**: `https://saidmurod.com` (Cloudflare Pages) + `https://saidmurod-api.saidmurodjon1020.workers.dev` (Cloudflare Workers).
