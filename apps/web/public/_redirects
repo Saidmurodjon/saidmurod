@@ -1,1 +1,14 @@
-/*  /index.html  200
+# SPA fallback, split so real 404s (stale links from the old blog that used
+# to live on this domain, typos, etc.) get an actual 404 HTTP status instead
+# of silently returning 200 — the app still renders the NotFound page either
+# way, since all of these serve index.html; only the status code differs.
+/                /index.html   200
+/uz              /index.html   200
+/uz/*            /index.html   200
+/en              /index.html   200
+/en/*            /index.html   200
+/ru              /index.html   200
+/ru/*            /index.html   200
+/admin           /index.html   200
+/admin/*         /index.html   200
+/*               /index.html   404

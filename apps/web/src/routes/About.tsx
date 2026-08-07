@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { PageShell } from "../components/PageShell";
+import { Seo } from "../components/Seo";
 import { useLocale } from "../i18n/LocaleContext";
 import { useEducationStages } from "../hooks/useEducationStages";
 
@@ -22,6 +23,7 @@ export function About() {
 
   return (
     <PageShell>
+      <Seo title={t("seo.about.title")} description={t("seo.about.description")} path="/about" />
       <div className="mx-auto max-w-[860px] px-5 py-16 sm:px-8 sm:py-20">
         <p className="text-[0.85rem] font-medium text-muted">{t("about.role")}</p>
         <h1 className="mt-3 text-4xl font-medium tracking-tight text-ink sm:text-5xl">{t("about.title")}</h1>

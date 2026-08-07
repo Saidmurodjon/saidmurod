@@ -1,4 +1,5 @@
 import { PageShell } from "../components/PageShell";
+import { Seo } from "../components/Seo";
 import { useLocale } from "../i18n/LocaleContext";
 import { usePublications } from "../hooks/usePublications";
 import { useResearchProfile } from "../hooks/useResearchProfile";
@@ -60,6 +61,7 @@ export function ResearchPage() {
 
   return (
     <PageShell>
+      <Seo title={t("seo.research.title")} description={t("seo.research.description")} path="/research" />
       <div className="mx-auto max-w-[860px] px-5 py-16 sm:px-8 sm:py-20">
         <h1 className="text-4xl font-medium tracking-tight text-ink sm:text-5xl">{t("research.title")}</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>

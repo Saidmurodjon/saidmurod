@@ -153,5 +153,36 @@
     "social": "Social",
     "research": "Research profiles",
     "copyright": "© 2026 Saidmurod Hamdam. All rights reserved."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you're looking for doesn't exist or has moved.",
+    "cta": "Back to homepage"
+  },
+  "seo": {
+    "home": {
+      "title": "Saidmurod Hamdam — Full-stack developer & energy auditor",
+      "description": "Portfolio of Saidmurod Hamdam: full-stack developer, certified energy auditor and power-engineering researcher based in Uzbekistan."
+    },
+    "about": {
+      "title": "About",
+      "description": "Background, skills, education and certificates of Saidmurod Hamdam — full-stack developer and energy auditor."
+    },
+    "portfolio": {
+      "title": "Portfolio",
+      "description": "Selected software, energy-audit and data-science projects by Saidmurod Hamdam."
+    },
+    "research": {
+      "title": "Research",
+      "description": "Research profile and publications on voltage stability and transformer thermal behaviour in electrical distribution networks.",
+      "descriptionSuffix": "— research profile, publications and education of Saidmurod Hamdam."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Get in touch with Saidmurod Hamdam for development projects, collaboration or energy-audit questions."
+    },
+    "professions": {
+      "descriptionSuffix": "— projects, skills and experience of Saidmurod Hamdam."
+    }
   }
 }

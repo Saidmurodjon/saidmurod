@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../components/PageShell";
+import { Seo } from "../components/Seo";
 import { ProfessionSkills } from "../components/ProfessionSkills";
 import { useLocale } from "../i18n/LocaleContext";
 import { usePortfolio } from "../hooks/usePortfolio";
@@ -30,6 +31,7 @@ export function PortfolioPage() {
 
   return (
     <PageShell>
+      <Seo title={t("seo.portfolio.title")} description={t("seo.portfolio.description")} path="/portfolio" />
       <div className="mx-auto max-w-[1160px] px-5 py-16 sm:px-8 sm:py-20">
         <h1 className="text-4xl font-medium tracking-tight text-ink sm:text-5xl">{t("portfolio.pageTitle")}</h1>
 

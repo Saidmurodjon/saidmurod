@@ -8,6 +8,7 @@ import { ProfessionPage } from "./routes/ProfessionPage";
 import { PortfolioPage } from "./routes/PortfolioPage";
 import { ResearchPage } from "./routes/ResearchPage";
 import { ContactPage } from "./routes/ContactPage";
+import { NotFound } from "./routes/NotFound";
 import { AdminLogin } from "./admin/AdminLogin";
 import { AdminLayout } from "./admin/AdminLayout";
 import { AdminDashboard } from "./admin/AdminDashboard";
@@ -36,7 +37,13 @@ export default function App() {
               <Route path="portfolio" element={<PortfolioPage />} />
               <Route path="research" element={<ResearchPage />} />
               <Route path="contact" element={<ContactPage />} />
+              <Route path="*" element={<NotFound />} />
             </Route>
+
+            {/* Catches paths that never match "/:locale" at all (e.g. stale
+                links from the old blog that used to live on this domain,
+                like "/2024/05/post-slug") — without this they render blank. */}
+            <Route path="*" element={<NotFound />} />
 
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />

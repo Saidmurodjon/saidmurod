@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
 import { PageShell } from "../components/PageShell";
+import { Seo } from "../components/Seo";
 import { useLocale } from "../i18n/LocaleContext";
 import { usePortfolio } from "../hooks/usePortfolio";
 import { useProfession } from "../hooks/useProfession";
 import { professionIconPath } from "../data/professionIcons";
+import { NotFound } from "./NotFound";
 
 type ProfessionKey = "developer" | "energyAudit" | "researcher" | "dataScience";
 
@@ -18,7 +20,7 @@ const STATIC_FALLBACK_KEY: Record<string, ProfessionKey> = {
   "data-science": "dataScience",
 };
 
-function StaticFallback({ professionKey }: { professionKey: ProfessionKey }) {
+function StaticFallback({ professionKey, slug }: { professionKey: ProfessionKey; slug: string }) {
   const { t, locale } = useLocale();
   const { items } = usePortfolio();
   const category: Record<ProfessionKey, string> = {
@@ -35,14 +37,17 @@ function StaticFallback({ professionKey }: { professionKey: ProfessionKey }) {
     .split("|")
     .filter(Boolean);
 
+  const title = t(`professions.${professionKey}.title`);
+
   return (
     <div className="mx-auto max-w-[860px] px-5 py-16 sm:px-8 sm:py-20">
+      <Seo title={title} description={`${title} ${t("seo.professions.descriptionSuffix")}`} path={`/professions/${slug}`} />
       <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-bg-raised shadow-[var(--shadow)]">
         <svg viewBox="0 0 24 24" className="h-6 w-6 stroke-accent fill-none" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
           {professionIconPath(icon[professionKey])}
         </svg>
       </div>
-      <h1 className="text-4xl font-medium tracking-tight text-ink sm:text-5xl">{t(`professions.${professionKey}.title`)}</h1>
+      <h1 className="text-4xl font-medium tracking-tight text-ink sm:text-5xl">{title}</h1>
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{t(`professionPages.${professionKey}.intro`)}</p>
 
       {professionKey !== "researcher" && skills.length > 0 && (
@@ -108,9 +113,12 @@ export function ProfessionPage({ slug }: { slug: string }) {
     if (!loading && fallbackKey) {
       return (
         <PageShell>
-          <StaticFallback professionKey={fallbackKey} />
+          <StaticFallback professionKey={fallbackKey} slug={slug} />
         </PageShell>
       );
+    }
+    if (!loading) {
+      return <NotFound />;
     }
     return <PageShell>{null}</PageShell>;
   }
@@ -120,6 +128,11 @@ export function ProfessionPage({ slug }: { slug: string }) {
   return (
     <PageShell>
       <div className="mx-auto max-w-[860px] px-5 py-16 sm:px-8 sm:py-20">
+        <Seo
+          title={profession.title}
+          description={`${profession.title} ${t("seo.professions.descriptionSuffix")}`}
+          path={`/professions/${profession.slug}`}
+        />
         <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-bg-raised shadow-[var(--shadow)]">
           <svg viewBox="0 0 24 24" className="h-6 w-6 stroke-accent fill-none" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
             {professionIconPath(profession.icon)}

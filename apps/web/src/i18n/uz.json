@@ -153,5 +153,36 @@
     "social": "Ijtimoiy",
     "research": "Ilmiy profil",
     "copyright": "© 2026 Saidmurod Hamdam. Barcha huquqlar himoyalangan."
+  },
+  "notFound": {
+    "title": "Sahifa topilmadi",
+    "description": "Siz qidirayotgan sahifa mavjud emas yoki boshqa manzilga ko'chirilgan.",
+    "cta": "Bosh sahifaga qaytish"
+  },
+  "seo": {
+    "home": {
+      "title": "Saidmurod Hamdam — Full-stack dasturchi va energiya auditori",
+      "description": "Saidmurod Hamdamning portfoliosi: full-stack dasturchi, sertifikatlangan energiya auditori va elektr energetikasi tadqiqotchisi."
+    },
+    "about": {
+      "title": "Men haqimda",
+      "description": "Saidmurod Hamdamning tajribasi, ko'nikmalari, ta'limi va sertifikatlari — full-stack dasturchi va energiya auditori."
+    },
+    "portfolio": {
+      "title": "Portfolio",
+      "description": "Saidmurod Hamdamning tanlangan dasturiy, energo audit va data science loyihalari."
+    },
+    "research": {
+      "title": "Ilmiy faoliyat",
+      "description": "Elektr tarmoqlaridagi kuchlanish barqarorligi va transformatorlarning issiqlik holati bo'yicha ilmiy profil va nashrlar.",
+      "descriptionSuffix": "— Saidmurod Hamdamning ilmiy profili, nashrlari va ta'limi."
+    },
+    "contact": {
+      "title": "Bog'lanish",
+      "description": "Loyiha, hamkorlik yoki energo audit bo'yicha Saidmurod Hamdam bilan bog'laning."
+    },
+    "professions": {
+      "descriptionSuffix": "— Saidmurod Hamdamning loyihalari, ko'nikmalari va tajribasi."
+    }
   }
 }
