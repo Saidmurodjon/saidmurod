@@ -117,6 +117,8 @@
     "intro": "Ilmiy faoliyatim elektr energetikasi va amaliy sun'iy intellekt kesishmasida bo'lib, tarmoqlar barqarorligiga qaratilgan.",
     "profilesLabel": "Profillar",
     "publicationsLabel": "Nashrlar",
+    "blogLabel": "Blogdan",
+    "blogAll": "Barcha yozuvlar",
     "educationLabel": "Ta'lim bosqichlari",
     "education": {
       "bachelorLabel": "Bakalavr",

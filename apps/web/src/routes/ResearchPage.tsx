@@ -2,6 +2,7 @@ import { PageShell } from "../components/PageShell";
 import { Seo } from "../components/Seo";
 import { useLocale } from "../i18n/LocaleContext";
 import { usePublications } from "../hooks/usePublications";
+import { useBlogPosts } from "../hooks/useBlogPosts";
 import { useResearchProfile } from "../hooks/useResearchProfile";
 import { useProfileLinks } from "../hooks/useProfileLinks";
 import { useEducationStages } from "../hooks/useEducationStages";
@@ -32,9 +33,18 @@ const FALLBACK_LINKS = [
   },
 ];
 
+// Blog sanasini foydalanuvchi tilida ko'rsatish uchun BCP-47 teglari.
+// `locale` bizda "uz"/"en"/"ru" - Intl esa to'liq teg kutadi, aks holda
+// o'zbek uchun oyni ingliz tilida yozib qo'yadi.
+const DATE_LOCALES: Record<string, string> = { uz: "uz-UZ", en: "en-GB", ru: "ru-RU" };
+
+const BLOG_URL = "https://blog.saidmurod.com";
+const BLOG_POST_COUNT = 4;
+
 export function ResearchPage() {
   const { t, locale } = useLocale();
   const { items } = usePublications();
+  const { posts } = useBlogPosts(BLOG_POST_COUNT);
   const { profile } = useResearchProfile(locale);
   const { links } = useProfileLinks();
   const { stages } = useEducationStages(locale);
@@ -156,6 +166,60 @@ export function ResearchPage() {
             ))}
           </ol>
         </div>
+
+        {/* Blog alohida sayt (blog.saidmurod.com) - bu yerda faqat so'nggi
+            yozuvlar ko'rsatiladi, matnning o'zi blogda ochiladi. Blog
+            ishlamay qolsa hook bo'sh ro'yxat qaytaradi va bo'lim butunlay
+            chizilmaydi (bo'sh sarlavha osilib qolmasligi uchun). */}
+        {posts && posts.length > 0 && (
+          <div className="mt-12 border-t border-line-soft pt-9">
+            <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
+              <h2 className="text-xl font-medium">{t("research.blogLabel")}</h2>
+              <a
+                href={BLOG_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="text-sm font-medium text-accent no-underline transition-opacity hover:opacity-75"
+              >
+                {t("research.blogAll")} ↗
+              </a>
+            </div>
+            <ul className="flex flex-col gap-3">
+              {posts.map((post) => (
+                <li key={post.id}>
+                  <a
+                    href={post.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex flex-col rounded-2xl border border-line-soft bg-bg-raised p-5 no-underline transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--shadow)]"
+                  >
+                    <span className="flex items-start justify-between gap-3">
+                      <span className="font-medium text-ink">{post.title}</span>
+                      <span className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent">
+                        ↗
+                      </span>
+                    </span>
+                    <span className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">{post.excerpt}</span>
+                    <span className="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-muted">
+                      {post.category && (
+                        <span className="rounded-full bg-[var(--pill-secondary-bg)] px-2.5 py-0.5 font-medium text-accent">
+                          {post.category}
+                        </span>
+                      )}
+                      <time dateTime={post.publishedAt} className="font-mono tabular-nums">
+                        {new Date(post.publishedAt).toLocaleDateString(DATE_LOCALES[locale] ?? "en-GB", {
+                          day: "2-digit",
+                          month: "short",
+                          year: "numeric",
+                        })}
+                      </time>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </PageShell>
   );
