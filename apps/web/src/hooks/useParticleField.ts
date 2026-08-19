@@ -10,18 +10,23 @@ interface Particle {
   orbitSpeed: number;
   z: number; // pseudo-depth 0..1 - near (1) is bigger/brighter/faster
   r: number;
-  hue: number; // index into the confetti palette
+  hue: number; // index into the two-tone palette (0 = accent, 1 = pulse)
   offsetX: number;
   offsetY: number;
   activation: number;
 }
 
-// Free-floating "confetti dust" background: particles drift slowly across
-// the whole hero canvas on independent looping paths (a slow home-position
-// current plus a small per-particle orbit), rather than marching in fixed
-// rows. Depth (z) drives size/brightness/speed for a light parallax feel.
+// Free-floating dust background: particles drift slowly across the whole
+// hero canvas on independent looping paths (a slow home-position current
+// plus a small per-particle orbit), rather than marching in fixed rows.
+// Depth (z) drives size/brightness/speed for a light parallax feel.
 // The pointer repels nearby particles with a soft radial+swirl push and
 // lights up the faint constellation lines between them (see DIZAYN.md 4d/4e).
+//
+// The palette is deliberately only the two brand tokens (--particle-1 =
+// accent, --particle-2 = pulse) and heavily weighted toward accent: an
+// earlier four-colour version read as festive confetti and competed with
+// the hero copy for attention.
 export function useParticleField(canvasRef: RefObject<HTMLCanvasElement | null>, heroRef: RefObject<HTMLElement | null>) {
   useEffect(() => {
     if (!canvasRef.current || !heroRef.current) return;
@@ -65,7 +70,9 @@ export function useParticleField(canvasRef: RefObject<HTMLCanvasElement | null>,
           orbitSpeed: lerp(0.35, 0.8, z) * (Math.random() < 0.5 ? -1 : 1),
           z,
           r: lerp(1, 3, z) * dpr,
-          hue: Math.floor(Math.random() * 4),
+          // ~1 in 5 particles picks up the warm pulse tone; the rest stay on
+          // accent, so the amber reads as an occasional spark, not a mix.
+          hue: Math.random() < 0.2 ? 1 : 0,
           offsetX: 0,
           offsetY: 0,
           activation: 0,
@@ -134,8 +141,8 @@ export function useParticleField(canvasRef: RefObject<HTMLCanvasElement | null>,
       const dtSec = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0;
       lastTs = ts;
       ctx!.clearRect(0, 0, w, h);
-      const linkColor = styleValue("--confetti-link") || "rgba(120,120,120,0.14)";
-      const hues = [styleValue("--confetti-1"), styleValue("--confetti-2"), styleValue("--confetti-3"), styleValue("--confetti-4")];
+      const linkColor = styleValue("--particle-link") || "rgba(120,120,120,0.12)";
+      const hues = [styleValue("--particle-1"), styleValue("--particle-2")];
       const linkDist = 105 * dpr;
 
       const pos = particles.map((p) => ({
