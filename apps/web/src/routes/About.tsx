@@ -27,6 +27,7 @@ export function About() {
       <div className="mx-auto max-w-[860px] px-5 py-16 sm:px-8 sm:py-20">
         <p className="text-[0.85rem] font-medium text-muted">{t("about.role")}</p>
         <h1 className="mt-3 text-4xl font-medium tracking-tight text-ink sm:text-5xl">{t("about.title")}</h1>
+        <p className="mt-3 text-sm text-muted/80">{t("about.fullName")}</p>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{t("about.bio")}</p>
 
         <Section title={t("about.skills.title")}>

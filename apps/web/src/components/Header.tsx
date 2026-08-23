@@ -129,7 +129,7 @@ export function Header() {
           rel="noreferrer"
           className="rounded-lg px-2 py-2.5 text-sm font-medium text-muted hover:bg-bg-raised hover:text-ink"
         >
-          {t("nav.blog")} ↗
+          {t("nav.blog")}
         </a>
       </nav>
     </>
