@@ -26,5 +26,5 @@ WEB_BASE_URL = "https://saidmurod.com"
 [[d1_databases]]
 binding = "DB"
 database_name = "saidmurod"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "4610a695-75c6-46f2-95f1-00b861241c00"
 migrations_dir = "drizzle"
