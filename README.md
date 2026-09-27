@@ -54,7 +54,7 @@ Sayt kontentining deyarli hammasi (yo'nalishlar, portfolio, ilmiy profil, nashrl
 
 **Admin panel** (`/admin`)
 
-- 🔐 JWT autentifikatsiyasi — token faqat `httpOnly` cookie'da, parollar argon2id bilan hashlangan
+- 🔐 JWT autentifikatsiyasi — token faqat `httpOnly` cookie'da, parollar PBKDF2-SHA256 bilan hashlangan (Web Crypto — Workers'da ham ishlaydi)
 - 📊 Dashboard — portfolio, yo'nalishlar va xabarlar bo'yicha ko'rsatkichlar
 - ✏️ Portfolio, yo'nalishlar va ilmiy profilni to'liq tahrirlash (CRUD, `draft`/`published` holati, uch tilda)
 - 💬 Kelgan xabarlarni ko'rish va ularga saytdan turib email orqali javob yozish
