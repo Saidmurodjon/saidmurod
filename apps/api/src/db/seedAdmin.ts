@@ -1,7 +1,7 @@
 // Creates/updates the single admin account. Never hardcode credentials here —
 // pass them via env vars at run time:
 //   ADMIN_EMAIL=... ADMIN_PASSWORD=... bun run src/db/seedAdmin.ts
-import { getDb } from "./client";
+import { getScriptDb } from "./scriptClient";
 import { adminUsers } from "./schema";
 import { hashPassword } from "../utils/password";
 import { eq } from "drizzle-orm";
@@ -13,16 +13,20 @@ async function run() {
     throw new Error("Set ADMIN_EMAIL and ADMIN_PASSWORD env vars before running this script.");
   }
 
-  const db = getDb();
-  const passwordHash = await hashPassword(password);
-  const existing = await db.select().from(adminUsers).where(eq(adminUsers.email, email));
+  const { db, dispose } = await getScriptDb();
+  try {
+    const passwordHash = await hashPassword(password);
+    const existing = await db.select().from(adminUsers).where(eq(adminUsers.email, email));
 
-  if (existing.length > 0) {
-    await db.update(adminUsers).set({ passwordHash }).where(eq(adminUsers.email, email));
-    console.log(`Updated password for existing admin: ${email}`);
-  } else {
-    await db.insert(adminUsers).values({ email, passwordHash });
-    console.log(`Created admin: ${email}`);
+    if (existing.length > 0) {
+      await db.update(adminUsers).set({ passwordHash }).where(eq(adminUsers.email, email));
+      console.log(`Updated password for existing admin: ${email}`);
+    } else {
+      await db.insert(adminUsers).values({ email, passwordHash });
+      console.log(`Created admin: ${email}`);
+    }
+  } finally {
+    await dispose();
   }
 }
 

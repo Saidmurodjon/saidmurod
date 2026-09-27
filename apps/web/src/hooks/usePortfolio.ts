@@ -7,8 +7,8 @@ interface UsePortfolioResult {
   loading: boolean;
 }
 
-// Calls the real API; the API itself falls back to an error until Neon is
-// provisioned and seeded (see STRUKTURA.md 7 / SAHIFALAR.md). Home.tsx uses
+// Calls the real API; the API itself falls back to an error until the D1 database is
+// migrated and seeded (see STRUKTURA.md 7 / SAHIFALAR.md). Home.tsx uses
 // a small static fallback list while this resolves, so the page never
 // waits on the database to render its first paint.
 export function usePortfolio(): UsePortfolioResult {

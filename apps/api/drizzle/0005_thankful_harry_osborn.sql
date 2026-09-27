@@ -1,1 +1,0 @@
-ALTER TABLE "publications" ADD CONSTRAINT "publications_title_unique" UNIQUE("title");

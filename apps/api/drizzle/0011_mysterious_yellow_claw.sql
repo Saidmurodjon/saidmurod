@@ -1,1 +1,0 @@
-ALTER TABLE "research_profile_links" ADD CONSTRAINT "research_profile_links_label_unique" UNIQUE("label");

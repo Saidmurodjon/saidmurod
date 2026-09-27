@@ -5,9 +5,9 @@ compatibility_date = "2025-01-01"
 # Node.js-only global) and every request crashes before reaching the router.
 # nodejs_compat_populate_process_env is also required — nodejs_compat alone
 # gives you a `process.env` object, but leaves it empty; this second flag is
-# what actually copies bindings/secrets (DATABASE_URL etc.) into it. Without
-# it, every DB-backed route 500s with "DATABASE_URL is not set" even though
-# `wrangler secret put` succeeded and `wrangler secret list` shows it bound.
+# what actually copies vars/secrets (JWT_SECRET etc.) into it. Without it,
+# code reading process.env sees nothing even though `wrangler secret put`
+# succeeded and `wrangler secret list` shows it bound.
 compatibility_flags = ["nodejs_compat", "nodejs_compat_populate_process_env"]
 
 # Non-secret config — safe to commit, override per environment if needed.
@@ -16,6 +16,15 @@ CONTACT_NOTIFY_EMAIL = "info@saidmurod.com"
 WEB_BASE_URL = "https://saidmurod.com"
 
 # Secrets — never put these here, set them with:
-#   wrangler secret put DATABASE_URL
 #   wrangler secret put JWT_SECRET
 #   wrangler secret put RESEND_API_KEY
+
+# Cloudflare D1 (SQLite) — replaced Neon, whose free tier slept after idle and
+# made the first visitor wait for a cold start. Read in code via
+# `env.DB` from `cloudflare:workers` (src/db/client.ts). database_id comes
+# from `wrangler d1 create saidmurod`; it's an identifier, not a secret.
+[[d1_databases]]
+binding = "DB"
+database_name = "saidmurod"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "drizzle"
