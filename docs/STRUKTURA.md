@@ -14,7 +14,7 @@
 | Frontend | React 19 + Vite 8 + Tailwind CSS v4 (`@theme inline` orqali CSS o'zgaruvchilariga bog'langan) + react-router-dom v7 |
 | Backend / API | Hono 4 |
 | Runtime / dev | Bun 1.3 |
-| Ma'lumotlar bazasi | Neon (serverless Postgres, `@neondatabase/serverless`) + Drizzle ORM |
+| Ma'lumotlar bazasi | Cloudflare D1 (SQLite, Worker'ga `DB` binding orqali ulanadi) + Drizzle ORM (`drizzle-orm/d1`) |
 | Email | Resend (`resend` npm paketi) — aloqa formasi bildirishnomasi va admin javoblari uchun |
 | Deploy (rejalashtirilgan, hali qilinmagan) | Cloudflare Pages (web) / Workers (api) |
 | Til | uz / en / ru, `/{locale}/...` path-prefiksli routing, standart **en** |
@@ -90,7 +90,7 @@ saidmurod/
 │       │   ├── controllers/ (+ admin/)
 │       │   ├── services/ (+ admin/)
 │       │   ├── db/
-│       │   │   ├── client.ts                      # getDb() — LAZY ulanish (DATABASE_URL bo'lmasa ham server ishga tushadi)
+│       │   │   ├── client.ts                      # getDb() — LAZY, D1 binding'ini birinchi so'rovda o'qiydi
 │       │   │   ├── schema.ts
 │       │   │   ├── seed.ts, seedAdmin.ts
 │       │   ├── middlewares/
@@ -119,7 +119,7 @@ saidmurod/
 | **routes** (api) | URL'ni controller'ga bog'lash |
 | **controllers** | `Context` orqali so'rov/javob, validatsiya natijasini o'qish |
 | **services** | Biznes-logika, Drizzle so'rovlari |
-| **db** | `getDb()` — lazy Neon ulanishi, sxema |
+| **db** | `getDb()` — lazy D1 klienti, sxema; `scriptClient.ts` — seed skriptlari uchun lokal D1 |
 | **middlewares** | Auth, CORS, rate-limit, xatolik ushlash |
 | **routes** (web) | Sahifa komponenti, `hooks/` orqali API bilan ishlaydi |
 
@@ -133,7 +133,7 @@ Qoida: **route → controller → service → db** (backend), **sahifa → hook 
 | `/{locale}/` | Bosh sahifa (Hero, statistika, 4 yo'nalish, tanlangan portfolio, aloqa teaser) | ✅ |
 | `/{locale}/about` | Men haqimda (bio, ko'nikmalar, yo'l, ta'lim, sertifikatlar) | ✅ |
 | `/{locale}/professions/:slug` | Har bir yo'nalish (umumiy komponent, `/api/professions/:slug`dan) | ✅ |
-| `/{locale}/portfolio` | To'liq portfolio, `/api/professions`dan olingan dinamik kategoriya filtri | ✅ (real Neon ma'lumoti bilan) |
+| `/{locale}/portfolio` | To'liq portfolio, `/api/professions`dan olingan dinamik kategoriya filtri | ✅ (real D1 ma'lumoti bilan) |
 | `/{locale}/research` | Ilmiy profil (intro/tashkilot/qiziqish/statistika), profil havolalari, ta'lim bosqichlari, nashrlar — barchasi DB'dan, `/admin/research` orqali boshqariladi | ✅ |
 | `/{locale}/contact` | Ishlaydigan forma → DB + Resend | ✅ |
 | `/admin/login` | Admin kirish | ✅ |
@@ -153,7 +153,7 @@ Qoida: **route → controller → service → db** (backend), **sahifa → hook 
 - `ThemeContext` — `data-theme="light"/"dark"` atributini `<html>`ga qo'yadi, `localStorage`da saqlaydi. Boshlang'ich holat — tizim sozlamasi (`prefers-color-scheme`).
 - Rang tokenlari `styles/globals.css`da CSS custom property sifatida, Tailwind `@theme inline` orqali utility klasslarga (`bg-accent`, `text-ink` va h.k.) ulangan — komponentda xom hex yozilmaydi.
 
-## 7. Ma'lumotlar bazasi (Neon + Drizzle) — haqiqiy sxema
+## 7. Ma'lumotlar bazasi (Cloudflare D1 + Drizzle) — haqiqiy sxema
 
 | Jadval | Maydonlar | Izoh |
 |---|---|---|
@@ -166,9 +166,9 @@ Qoida: **route → controller → service → db** (backend), **sahifa → hook 
 | `contact_messages` | `id`, `name`, `email`, `subject`, `message`, `is_read`, **`reply_text`**, **`replied_at`**, `created_at` | `reply_text`/`replied_at` — admin javobi yuborilgach to'ldiriladi |
 | `admin_users` | `id`, `email`, `password_hash`, `created_at` | 1 ta yozuv: `info@saidmurod.com` |
 
-Migratsiyalar: `apps/api/drizzle/0000_...sql` (boshlang'ich sxema), `0001_...sql` (`reply_text`/`replied_at`), `0002_...sql` (`professions`), `0003_...sql` (`portfolio_items.is_featured`), `0004_...sql` (`research_profile`, `research_profile_links`, `education_stages`, `publications.status`), `0005_...sql` (`publications.title` unique), `0006_...sql` (`portfolio_items.category` → `categories[]`), `0007_...sql`/`0008_...sql` (`research_profile`dan `affiliation`/`citations`/`h_index`/`interests` olib tashlandi), `0009_...sql`–`0010_...sql` (`contact_channels` yaratildi, keyin unique cheklov), `0011_...sql` (`research_profile_links.label` unique), `0012_...sql` (`contact_channels` **butunlay o'chirildi** — pastga qarang). `bun run db:generate` / `db:migrate` / `db:seed`.
+Migratsiyalar: `apps/api/drizzle/0000_init_d1.sql` — 2026-09-27da Neon (Postgres)dan D1 (SQLite)ga o'tilganda butun sxema bitta boshlang'ich migratsiya sifatida qayta yaratildi (eski Postgres migratsiyalari `0000`–`0012` git tarixida qoladi). SQLite'da massiv yo'qligi sababli `categories[]`, `tech_stack[]`, `skills_*[]` ustunlari JSON matn sifatida saqlanadi; API javob formati o'zgarmagan. Buyruqlar: `bun run db:generate` / `db:migrate` (lokal) / `db:migrate:remote` (production) / `db:seed` (lokal).
 
-**Muhim arxitektura qarori**: `db/client.ts`dagi `getDb()` **lazy** — `DATABASE_URL` bo'lmasa ham server (va `/api/health`) ishga tushadi, DB faqat haqiqatan kerak bo'lgan so'rovda ulanadi. Bu birinchi versiyada butun serverni yiqitib qo'ygan xato edi, tuzatildi.
+**Muhim arxitektura qarori**: `db/client.ts`dagi `getDb()` **lazy** — D1 binding'i bo'lmasa ham server (va `/api/health`) ishga tushadi, DB faqat haqiqatan kerak bo'lgan so'rovda ulanadi. Bu birinchi versiyada butun serverni yiqitib qo'ygan xato edi, tuzatildi.
 
 **Contact ma'lumotlari qasddan statik**: email/telefon/Telegram/GitHub/LinkedIn ilgari `contact_channels` jadvali orqali admin-boshqariladigan qilingan edi (`/admin/contact-info`), lekin bu ma'lumot deyarli hech qachon o'zgarmaydi va Footer **har bir sahifada** ko'rinadi — DB'dan olish har safar tarmoq so'rovi va yuklanish lahzasida noto'g'ri (masalan endi unpublish qilingan) ma'lumot birlashib ko'rinish xavfini keltirib chiqargani sababli butun feature (jadval, `/admin/contact-info`, `useContactChannels`) olib tashlandi — `ContactPage.tsx`/`ContactSection.tsx`/`Footer.tsx`da qo'lda yozilgan holda qoladi (DB'dagi so'nggi published holatga mos). Footer'ning "Research" ustuni bundan mustasno — u hamon `research_profile_links`dan dinamik o'qiydi.
 
@@ -204,13 +204,12 @@ Migratsiyalar: `apps/api/drizzle/0000_...sql` (boshlang'ich sxema), `0001_...sql
 
 | O'zgaruvchi | Vazifasi |
 |---|---|
-| `DATABASE_URL` | Neon Postgres ulanish satri |
 | `JWT_SECRET` | Admin JWT imzosi uchun (tasodifiy generatsiya qilindi) |
 | `RESEND_API_KEY` | Resend API kaliti |
 | `CONTACT_NOTIFY_EMAIL` | Yangi xabar bildirishnomasi qayerga boradi (`info@saidmurod.com`) |
 | `WEB_BASE_URL` | Frontend manzili — bildirishnoma email'idagi havolalar uchun (`http://localhost:5173`, productionda haqiqiy domen) |
 
-`.env` — root'da va `apps/api/`da nusxa (Bun ikkalasidan birini avtomatik topa olmagani uchun); ikkalasi ham `.gitignore`da.
+Lokal dev (`wrangler dev`) sirlarni `apps/api/.dev.vars`dan o'qiydi (`.gitignore`da). DB uchun o'zgaruvchi kerak emas — D1 `wrangler.toml`dagi `[[d1_databases]]` binding orqali ulanadi.
 
 ## 12. Deploy (kod tomoni tayyor — hisob ulanishi kutilmoqda)
 
@@ -218,7 +217,7 @@ Migratsiyalar: `apps/api/drizzle/0000_...sql` (boshlang'ich sxema), `0001_...sql
 - `apps/api` → Cloudflare Workers (`bun run deploy` / `wrangler deploy`, dry-run uchun `bun run deploy:dry-run`). `wrangler` devDependency va bu ikki script `apps/api/package.json`ga qo'shildi.
 - **Muhim tuzatish**: parol hash'lash avval `Bun.password.hash/.verify` (argon2id) edi — bu Workers runtime'ida (`workerd`) mavjud emas (`Bun` global yo'q), production'da har bir login xatolik bergan bo'lardi. `apps/api/src/utils/password.ts` Web Crypto (`crypto.subtle`, PBKDF2-SHA256, 210 000 iteratsiya) ga o'tkazildi — bu ham Bun'da, ham Workers'da ishlaydi. Format: `pbkdf2$<iteratsiya>$<saltHex>$<hashHex>`. **Eslatma**: eski (agar mavjud bo'lsa) argon2id hash'lar endi mos kelmaydi — production'ga chiqishdan oldin `bun run db:seed` ichidagi/`seedAdmin.ts` orqali admin parolini qayta o'rnatish kerak.
 - `wrangler.toml`ga `compatibility_flags = ["nodejs_compat"]` qo'shildi — bu bo'lmasa `process.env` Workers'da `undefined` bo'lib, birinchi so'rovdayoq server yiqiladi. Shu faylga `[vars]` ostida `CONTACT_NOTIFY_EMAIL` va `WEB_BASE_URL` (maxfiy emas, shuning uchun commit qilinadi) ham qo'shildi — deploy'dan oldin `WEB_BASE_URL`ni haqiqiy domenga tekshirib qo'ying.
-- Maxfiy qiymatlar hali ham `wrangler secret put` orqali qo'lda o'rnatilishi kerak (kod bu ishni avtomatik qila olmaydi — Cloudflare hisobi kerak): `DATABASE_URL`, `JWT_SECRET`, `RESEND_API_KEY`.
+- Maxfiy qiymatlar hali ham `wrangler secret put` orqali qo'lda o'rnatilishi kerak (kod bu ishni avtomatik qila olmaydi — Cloudflare hisobi kerak): `JWT_SECRET`, `RESEND_API_KEY`.
 - CORS (`middlewares/cors.ts`) allaqachon faqat `saidmurod.com`/`blog.saidmurod.com`/`localhost:5173`ga ruxsat beradi — o'zgartirish shart emas.
 - **Hal qilinmagan, bilib turish kerak bo'lgan cheklov**: `rateLimit.ts` hozircha in-memory (`Map`) — Cloudflare Workers'da har bir isolate alohida xotira ishlatgani uchun global rate-limit sifatida ishlamaydi (faqat bitta isolate ichida cheklaydi). Shaxsiy sayt trafigi uchun best-effort sifatida qoldirilgan; qattiqroq himoya kerak bo'lsa, Cloudflare KV yoki Durable Object'ga o'tkazish kerak (buning uchun Cloudflare hisobida KV namespace yaratish kerak).
 - `bun test` (6/6 o'tdi) va `apps/web`da `bun run build` hamda `apps/api`da `wrangler deploy --dry-run` shu holatda muvaffaqiyatli tekshirildi.

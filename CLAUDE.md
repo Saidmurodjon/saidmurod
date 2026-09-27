@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Bu loyihada ishlashda amal qilinadigan qoidalar. `saidmurod.com` — vizitka + portfolio sayt (uz/en/ru, kun/tun rejim). Stack: **React + Vite + Tailwind** (frontend), **Bun + Hono** (backend/API), **Neon + Drizzle** (DB), **Cloudflare Pages/Workers** (deploy). Struktura uchun [STRUKTURA.md](./docs/STRUKTURA.md) ga qarang.
+Bu loyihada ishlashda amal qilinadigan qoidalar. `saidmurod.com` — vizitka + portfolio sayt (uz/en/ru, kun/tun rejim). Stack: **React + Vite + Tailwind** (frontend), **Bun + Hono** (backend/API), **Cloudflare D1 (SQLite) + Drizzle** (DB), **Cloudflare Pages/Workers** (deploy). Struktura uchun [STRUKTURA.md](./docs/STRUKTURA.md) ga qarang.
 
 ## Umumiy tamoyillar
 
@@ -28,19 +28,22 @@ Bu loyihada ishlashda amal qilinadigan qoidalar. `saidmurod.com` — vizitka + p
 - **Izohlar majburiy** (loyiha egasining talabi): har bir fayl boshida qisqa vazifa tavsifi, har bir eksport qilinadigan funksiya/komponent ustida nima qilishi va nega shunday yozilganini tushuntiruvchi izoh bo'lishi kerak. Izoh **nima qilinayotganini emas, nima uchun** shunday qilinganini ham qamrab olishi kerak — faqat ochiqchasiga aytilmagan narsani takrorlash uchun emas.
 - Funksiya/o'zgaruvchi nomlari inglizcha va aniq bo'ladi (`getPortfolioItems`, emas `gp` yoki `handleData`), izohlar esa o'zbek yoki ingliz tilida yozilishi mumkin — loyiha bo'ylab bitta til tanlanib, izchil qo'llaniladi.
 
-## Ma'lumotlar bazasi (Neon + Drizzle)
+## Ma'lumotlar bazasi (Cloudflare D1 + Drizzle)
 
 - DB bilan ishlash faqat `apps/api/src/db/` qatlami orqali amalga oshiriladi, boshqa hech bir joyda to'g'ridan-to'g'ri SQL yozilmaydi.
 - Foydalanuvchi kiritgan hech qanday ma'lumot xom SQL so'roviga qo'shilmaydi — faqat Drizzle'ning parametrlashtirilgan so'rovlari orqali.
-- Sxema o'zgarishi Drizzle migratsiyasi sifatida yoziladi, production DB'ga qo'lda o'zgartirish kiritilmaydi.
+- Sxema o'zgarishi Drizzle migratsiyasi sifatida yoziladi (`bun run db:generate`), `wrangler d1 migrations apply` (`db:migrate` lokal, `db:migrate:remote` production) orqali qo'llanadi; production DB'ga qo'lda o'zgartirish kiritilmaydi.
+- D1 — SQLite: massiv turi yo'q (ro'yxatlar `jsonArray` — JSON matn), boolean `0/1` integer, sana unix-soniya integer sifatida saqlanadi (`schema.ts` boshidagi helper'lar). Postgres'ga xos funksiyalar (`ilike`, `arrayContains`, `sql\`now()\`` va h.k.) ishlatilmaydi.
+- Neon'dan D1'ga o'tish sababi: Neon bepul tarifi bo'sh turganda uxlab qolib, birinchi tashrif buyuruvchi bir necha soniya kutardi; D1 Worker'ga to'g'ridan-to'g'ri ulanadi — uyg'onish ham, tashqi tarmoq so'rovi ham yo'q.
 - Aloqa formasi/portfolio kabi yozuvlar uchun kirish ma'lumotlari service qatlamida saqlashdan oldin validatsiyadan o'tkaziladi.
 - Asosiy jadvallar: `portfolio_items` (`status: draft/published`), `publications`, `contact_messages` (`reply_text`/`replied_at` bilan), `admin_users` — to'liq sxema uchun [STRUKTURA.md](./docs/STRUKTURA.md) 7-bo'limga qarang.
 - Ommaviy (`/api/portfolio` kabi) endpointlar `portfolio_items`dan faqat `status = 'published'` yozuvlarni qaytaradi — bu filtr service qatlamida, har doim.
-- `db/client.ts`dagi `getDb()` **lazy** bo'lishi shart — DB ulanishi modul yuklanganda emas, birinchi haqiqiy so'rovda ochiladi. Sabab: Neon klienti bo'sh connection string bilan darhol xato tashlaydi; agar bu import vaqtida sodir bo'lsa, `DATABASE_URL` sozlanmagan holatda **butun server** (hatto `/health` kabi DB'siz endpointlar ham) ishga tushmay qoladi. Bu birinchi versiyada real xato sifatida uchragan va tuzatilgan — yangi DB-bog'liq modul qo'shilganda ham shu naqsh saqlanadi.
+- `db/client.ts`dagi `getDb()` **lazy** bo'lishi shart — D1 binding'i (`env.DB`, `cloudflare:workers`dan) modul yuklanganda emas, birinchi haqiqiy so'rovda o'qiladi. Sabab: DB sozlanmagan holatda **butun server** (hatto `/health` kabi DB'siz endpointlar ham) yiqilmasligi kerak — bu birinchi (Neon) versiyada real xato sifatida uchragan va tuzatilgan; yangi DB-bog'liq modul qo'shilganda ham shu naqsh saqlanadi.
+- `getDb()` faqat Worker ichida ishlaydi. Bun orqali ishga tushiriladigan skriptlar (seed'lar) `db/scriptClient.ts`dagi `getScriptDb()`dan foydalanadi — u wrangler'ning lokal D1'iga ulanadi. Lokal dev endi `bun run dev` = `wrangler dev` (lokal sirlar `apps/api/.dev.vars`da).
 
 ## Xavfsizlik
 
-- Maxfiy ma'lumotlar (`DATABASE_URL`, `JWT_SECRET`, API kalitlar) hech qachon kodga yozilmaydi — lokal dev'da `.env`, production'da `wrangler secret` orqali saqlanadi.
+- Maxfiy ma'lumotlar (`JWT_SECRET`, API kalitlar) hech qachon kodga yozilmaydi — lokal dev'da `apps/api/.dev.vars`, production'da `wrangler secret` orqali saqlanadi.
 - Aloqa formasi bo'lsa, spam/bot'dan himoya (masalan rate-limit yoki captcha) ko'zda tutiladi.
 - Tashqi kiritilgan HTML/matn frontend'da ko'rsatilishidan oldin ekranlanadi (XSS'dan himoya); React'ning standart escaping'ini chetlab o'tuvchi `dangerouslySetInnerHTML` faqat aniq zaruratda va tozalangan (sanitized) matn bilan ishlatiladi.
 - CORS sozlamalari faqat kerakli domenlarga (`saidmurod.com`, `blog.saidmurod.com`) ruxsat beradi.
@@ -62,7 +65,7 @@ Bu loyihada ishlashda amal qilinadigan qoidalar. `saidmurod.com` — vizitka + p
 ## Testlar
 
 - Har bir `service` funksiyasi uchun kamida asosiy holat (happy path) va bitta xato holati uchun `bun test` yozilishi tavsiya etiladi.
-- Testlar haqiqiy tashqi resurslarga (real Neon DB, real tashqi API) bog'liq bo'lmasligi kerak — kerak bo'lsa mock/stub ishlatiladi.
+- Testlar haqiqiy tashqi resurslarga (real D1 DB, real tashqi API) bog'liq bo'lmasligi kerak — kerak bo'lsa mock/stub ishlatiladi.
 
 ## Dizayn va moslashuvchanlik (responsive)
 
@@ -74,7 +77,7 @@ Bu loyihada ishlashda amal qilinadigan qoidalar. `saidmurod.com` — vizitka + p
 
 - `apps/web` — Cloudflare Pages'ga, `apps/api` — Cloudflare Workers'ga alohida deploy qilinadi.
 - Deploy **Cloudflare'ning o'z GitHub integratsiyasi** orqali amalga oshiriladi (GitHub Actions emas): Cloudflare dashboard'da repo ulanadi (Pages uchun "Connect to Git", Workers uchun "Workers Builds"), `main`ga push bo'lganda Cloudflare o'zi build+deploy qiladi. Bu GitHub Secrets yoki `.github/workflows` talab qilmaydi — hammasi Cloudflare tomonida sozlanadi.
-- Backend sirlari (`DATABASE_URL`, `JWT_SECRET`, `RESEND_API_KEY`) GitHub'ga hech qachon qo'yilmaydi — `wrangler secret put <NAME>` orqali yoki Cloudflare dashboard'ning Worker → Settings → Variables sahifasidan to'g'ridan-to'g'ri Cloudflare'ga kiritiladi.
+- Backend sirlari (`JWT_SECRET`, `RESEND_API_KEY`) GitHub'ga hech qachon qo'yilmaydi — `wrangler secret put <NAME>` orqali yoki Cloudflare dashboard'ning Worker → Settings → Variables sahifasidan to'g'ridan-to'g'ri Cloudflare'ga kiritiladi.
 - Deploy oldidan `bun test` va build (`vite build` / `wrangler deploy --dry-run`) lokalda muvaffaqiyatli o'tishi shart.
 
 ## Git va commit

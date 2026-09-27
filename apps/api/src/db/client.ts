@@ -1,22 +1,23 @@
-import { neon } from "@neondatabase/serverless";
-import { drizzle } from "drizzle-orm/neon-http";
-import { env } from "../config/env";
+// Worker-side Drizzle client over the Cloudflare D1 binding (`DB` in wrangler.toml).
+import { env } from "cloudflare:workers";
+import { drizzle } from "drizzle-orm/d1";
 import * as schema from "./schema";
 
 type Db = ReturnType<typeof drizzle<typeof schema>>;
 
 let cachedDb: Db | null = null;
 
-// Neon's client throws immediately on an empty connection string, so the
-// connection is only opened on first real use — this lets the server boot
-// (and non-DB routes like /health work) even before DATABASE_URL is set.
+// Kept lazy on purpose: the binding is only read on first real use, so a
+// missing/misnamed binding fails just the DB-backed request with a clear
+// message instead of the whole Worker (and non-DB routes like /health).
+// `env` comes from `cloudflare:workers` rather than the fetch handler's
+// argument so services can keep calling getDb() without being handed a Context.
 export function getDb(): Db {
   if (!cachedDb) {
-    if (!env.databaseUrl) {
-      throw new Error("DATABASE_URL is not set");
+    if (!env.DB) {
+      throw new Error("D1 binding `DB` is not configured");
     }
-    const sql = neon(env.databaseUrl);
-    cachedDb = drizzle(sql, { schema });
+    cachedDb = drizzle(env.DB, { schema });
   }
   return cachedDb;
 }

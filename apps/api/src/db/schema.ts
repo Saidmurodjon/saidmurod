@@ -1,25 +1,46 @@
-import { pgTable, text, integer, boolean, timestamp, serial } from "drizzle-orm/pg-core";
+// Cloudflare D1 (SQLite) schema. Moved off Neon because its free tier scales
+// to zero and the first request after idle paid a multi-second cold start;
+// D1 is bound directly to the Worker, so there is no wake-up and no network hop.
+// SQLite lacks some Postgres types, so: text[] → JSON text (`jsonArray`),
+// boolean → 0/1 integer (`flag`), timestamp → unix-seconds integer (`timestamp`).
+// Drizzle maps these back to string[] / boolean / Date in JS, so services and
+// the API response shape are unchanged.
+import { sql } from "drizzle-orm";
+import { sqliteTable, text, integer } from "drizzle-orm/sqlite-core";
 
-export const portfolioItems = pgTable("portfolio_items", {
-  id: serial("id").primaryKey(),
+// Replaces Postgres `serial` — an INTEGER PRIMARY KEY is SQLite's rowid alias.
+const id = () => integer("id").primaryKey({ autoIncrement: true });
+
+// List columns (categories, tech stack, skills) — SQLite has no array type.
+const jsonArray = (name: string) =>
+  text(name, { mode: "json" }).$type<string[]>().notNull().default(sql`'[]'`);
+
+const flag = (name: string) => integer(name, { mode: "boolean" });
+
+const timestamp = (name: string) => integer(name, { mode: "timestamp" });
+// DB-side default via unixepoch(), the SQLite equivalent of defaultNow().
+const createdTimestamp = (name: string) => timestamp(name).notNull().default(sql`(unixepoch())`);
+
+export const portfolioItems = sqliteTable("portfolio_items", {
+  id: id(),
   slug: text("slug").notNull().unique(),
   title: text("title").notNull(),
   description: text("description").notNull(),
   // A project can belong to more than one discipline (e.g. YRES is both
   // "developer" and "energy-audit") — free-text slugs, expected to match
   // professions.slug by convention, but no FK (see professions comment above).
-  categories: text("categories").array().notNull().default([]),
-  techStack: text("tech_stack").array().notNull().default([]),
+  categories: jsonArray("categories"),
+  techStack: jsonArray("tech_stack"),
   demoUrl: text("demo_url"),
   githubUrl: text("github_url"),
   imageUrl: text("image_url"),
   status: text("status").notNull().default("draft"),
   // Curates the "Selected projects" grid on the home page — admin-picked,
   // not automatic, so home doesn't just show whichever 3 items sort first.
-  isFeatured: boolean("is_featured").notNull().default(false),
+  isFeatured: flag("is_featured").notNull().default(false),
   sortOrder: integer("sort_order").notNull().default(0),
-  createdAt: timestamp("created_at").notNull().defaultNow(),
-  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  createdAt: createdTimestamp("created_at"),
+  updatedAt: createdTimestamp("updated_at"),
 });
 
 // A "profession" is one of the disciplines shown on the home page and as a
@@ -28,8 +49,8 @@ export const portfolioItems = pgTable("portfolio_items", {
 // page content (intro, skills, optional note and CTA button). The site is
 // trilingual (uz/en/ru), so every translatable field is stored per locale —
 // slug/icon/ctaPath/status/sortOrder aren't language-specific and stay single.
-export const professions = pgTable("professions", {
-  id: serial("id").primaryKey(),
+export const professions = sqliteTable("professions", {
+  id: id(),
   slug: text("slug").notNull().unique(),
   icon: text("icon").notNull().default("code"),
   ctaPath: text("cta_path"),
@@ -52,9 +73,9 @@ export const professions = pgTable("professions", {
   skillsLabelEn: text("skills_label_en"),
   skillsLabelRu: text("skills_label_ru"),
 
-  skillsUz: text("skills_uz").array().notNull().default([]),
-  skillsEn: text("skills_en").array().notNull().default([]),
-  skillsRu: text("skills_ru").array().notNull().default([]),
+  skillsUz: jsonArray("skills_uz"),
+  skillsEn: jsonArray("skills_en"),
+  skillsRu: jsonArray("skills_ru"),
 
   noteUz: text("note_uz"),
   noteEn: text("note_en"),
@@ -64,12 +85,12 @@ export const professions = pgTable("professions", {
   ctaLabelEn: text("cta_label_en"),
   ctaLabelRu: text("cta_label_ru"),
 
-  createdAt: timestamp("created_at").notNull().defaultNow(),
-  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  createdAt: createdTimestamp("created_at"),
+  updatedAt: createdTimestamp("updated_at"),
 });
 
-export const publications = pgTable("publications", {
-  id: serial("id").primaryKey(),
+export const publications = sqliteTable("publications", {
+  id: id(),
   // Unique so admin creates + the seed script can both use
   // onConflictDoNothing to stay idempotent (this table previously had no
   // unique key at all, so re-running the seed silently duplicated every row).
@@ -90,18 +111,18 @@ export const publications = pgTable("publications", {
 
 // Singleton "about my research" summary shown on /research — always live,
 // no publish toggle (it's identity info, not a list of items).
-export const researchProfile = pgTable("research_profile", {
-  id: serial("id").primaryKey(),
+export const researchProfile = sqliteTable("research_profile", {
+  id: id(),
   introUz: text("intro_uz").notNull(),
   introEn: text("intro_en").notNull(),
   introRu: text("intro_ru").notNull(),
-  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  updatedAt: createdTimestamp("updated_at"),
 });
 
 // Google Scholar / ORCID / Scopus / Web of Science profile cards — label,
 // href and the id shown as `sub` are proper nouns/identifiers, not translated.
-export const researchProfileLinks = pgTable("research_profile_links", {
-  id: serial("id").primaryKey(),
+export const researchProfileLinks = sqliteTable("research_profile_links", {
+  id: id(),
   // Unique so the seed script's onConflictDoNothing is actually idempotent
   // (same bug class as publications.title/contact_channels.icon_key — this
   // table had no unique key at all, so re-running the seed had silently
@@ -118,8 +139,8 @@ export const researchProfileLinks = pgTable("research_profile_links", {
 // Replaces the previously-fixed bachelor/master/phd tuple — shared by both
 // ResearchPage's accordion and About's education list, so admin can add
 // stages (e.g. school, lyceum) without a code change.
-export const educationStages = pgTable("education_stages", {
-  id: serial("id").primaryKey(),
+export const educationStages = sqliteTable("education_stages", {
+  id: id(),
   slug: text("slug").notNull().unique(),
   labelUz: text("label_uz").notNull(),
   labelEn: text("label_en").notNull(),
@@ -128,26 +149,26 @@ export const educationStages = pgTable("education_stages", {
   descriptionEn: text("description_en").notNull(),
   descriptionRu: text("description_ru").notNull(),
   year: text("year"),
-  ongoing: boolean("ongoing").notNull().default(false),
+  ongoing: flag("ongoing").notNull().default(false),
   status: text("status").notNull().default("draft"),
   sortOrder: integer("sort_order").notNull().default(0),
 });
 
-export const contactMessages = pgTable("contact_messages", {
-  id: serial("id").primaryKey(),
+export const contactMessages = sqliteTable("contact_messages", {
+  id: id(),
   name: text("name").notNull(),
   email: text("email").notNull(),
   subject: text("subject"),
   message: text("message").notNull(),
-  isRead: boolean("is_read").notNull().default(false),
+  isRead: flag("is_read").notNull().default(false),
   replyText: text("reply_text"),
   repliedAt: timestamp("replied_at"),
-  createdAt: timestamp("created_at").notNull().defaultNow(),
+  createdAt: createdTimestamp("created_at"),
 });
 
-export const adminUsers = pgTable("admin_users", {
-  id: serial("id").primaryKey(),
+export const adminUsers = sqliteTable("admin_users", {
+  id: id(),
   email: text("email").notNull().unique(),
   passwordHash: text("password_hash").notNull(),
-  createdAt: timestamp("created_at").notNull().defaultNow(),
+  createdAt: createdTimestamp("created_at"),
 });

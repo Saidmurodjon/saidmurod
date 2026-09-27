@@ -1,1 +1,0 @@
-ALTER TABLE "portfolio_items" ADD COLUMN "is_featured" boolean DEFAULT false NOT NULL;
