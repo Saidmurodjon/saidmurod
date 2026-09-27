@@ -19,7 +19,7 @@
 | Deploy (rejalashtirilgan, hali qilinmagan) | Cloudflare Pages (web) / Workers (api) |
 | Til | uz / en / ru, `/{locale}/...` path-prefiksli routing, standart **en** |
 | Tema | Kun / tun, `data-theme` atributi + `prefers-color-scheme` |
-| Admin autentifikatsiya | Email+parol (Bun'ning ichki `Bun.password` — argon2id) → JWT (`hono/jwt`) → httpOnly cookie |
+| Admin autentifikatsiya | Email+parol (Web Crypto PBKDF2-SHA256, `utils/password.ts`) → JWT (`hono/jwt`) → httpOnly cookie |
 
 ## 2. Monorepo papka tuzilishi (haqiqiy)
 
@@ -174,7 +174,7 @@ Migratsiyalar: `apps/api/drizzle/0000_init_d1.sql` — 2026-09-27da Neon (Postgr
 
 ## 8. Admin autentifikatsiya oqimi (amalga oshirilgan)
 
-1. `POST /api/admin/auth/login` — email+parol, `Bun.password.verify` (argon2id) bilan tekshiradi, `rateLimit` (15 daqiqada 10 urinish) ostida.
+1. `POST /api/admin/auth/login` — email+parol, `verifyPassword` (PBKDF2-SHA256) bilan tekshiradi, `rateLimit` (15 daqiqada 10 urinish) ostida.
 2. To'g'ri bo'lsa `hono/jwt` bilan imzolangan token (`HS256`, 7 kun) **httpOnly, SameSite=Lax cookie**ga yoziladi (`saidmurod_admin_session`).
 3. `requireAdminAuth` middleware — barcha `/api/admin/*` (portfolio, contact) so'rovlarida cookie'dagi JWT'ni tekshiradi.
 4. Frontend: `useAdminAuth` hook `/api/admin/auth/me`ni chaqiradi (`credentials:"include"`); `AdminLayout` sessiya yo'q bo'lsa `/admin/login`ga yo'naltiradi.
