@@ -1,5 +1,7 @@
+// Admin sahifalarining umumiy qobig'i: sessiya tekshiruvi, yon menyu va yuqori panel.
 import { useState, type ReactNode } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
+import { Newspaper } from "lucide-react";
 import { useAdminAuth } from "./useAdminAuth";
 
 const SIDEBAR_STORAGE_KEY = "saidmurod:admin-sidebar-collapsed";
@@ -57,6 +59,11 @@ const NAV = [
     ),
   },
   {
+    to: "/admin/blog",
+    label: "Blog",
+    icon: <Newspaper {...iconProps} />,
+  },
+  {
     to: "/admin/messages",
     label: "Messages",
     icon: (
@@ -103,7 +110,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
         </Link>
         <nav className="flex flex-1 flex-col gap-1">
           {NAV.map((item) => {
-            const active = location.pathname === item.to;
+            const active = location.pathname === item.to || location.pathname.startsWith(`${item.to}/`);
             return (
               <Link
                 key={item.to}
@@ -122,7 +129,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-between gap-4 border-b border-line-soft px-5 py-4 sm:px-8">
+        <header className="flex items-center justify-between gap-2 border-b border-line-soft px-4 py-4 sm:gap-4 sm:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -143,13 +150,13 @@ export function AdminLayout({ children }: { children: ReactNode }) {
             </button>
             <nav className="flex items-center gap-1 sm:hidden">
               {NAV.map((item) => {
-                const active = location.pathname === item.to;
+                const active = location.pathname === item.to || location.pathname.startsWith(`${item.to}/`);
                 return (
                   <Link
                     key={item.to}
                     to={item.to}
                     aria-label={item.label}
-                    className={`flex items-center justify-center rounded-lg p-2 no-underline ${active ? "text-accent" : "text-muted"}`}
+                    className={`flex items-center justify-center rounded-lg p-1.5 no-underline ${active ? "text-accent" : "text-muted"}`}
                   >
                     {item.icon}
                   </Link>
@@ -161,7 +168,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
           <button
             type="button"
             onClick={logout}
-            className="rounded-full border border-line-soft px-4 py-1.5 text-sm text-ink hover:border-accent hover:text-accent"
+            className="shrink-0 whitespace-nowrap rounded-full border border-line-soft px-4 py-1.5 text-sm text-ink hover:border-accent hover:text-accent"
           >
             Log out
           </button>
