@@ -93,7 +93,7 @@ Altivda React 19 da işlayotgan tayyor kod bor, noldan yozilmaydi, moslab olinad
 - Slug: eski `buildSlug` (`~/Desktop/blog/server/api/controllers/post.controller.js`) köçiriladi. Çiqqan postning slug'i sarlavha özgarsa ham özgarmaydi.
 - Hozirgi `blog.service.ts` (taşqi blogdan postlarni olib keladi) öz bazasidan öqiydigan qilib qayta yoziladi, `/api/blog-posts` keyin olib taşlanadi. `blog.service.test.ts` ham yangilanadi.
 
-### 4.3. Sayt (apps/web)
+### 4.3. Sayt (apps/web) — bajarildi 2026-12-22 (lokal)
 - `/blog` (ro'yxat, kategoriya filtri, qidiruv, "Köp öqilgan" saralaşi) va `/blog/:slug` (post) sahifalari, `useBlogPosts` / `useBlogPost` hook'lari.
 - Header'dagi `Blog ↗` taşqi havola içki `/blog` ga aylanadi (ikki joy, Header.tsx 40 va 127 qatorlar).
 - `ResearchPage.tsx` dagi `BLOG_URL`, `PersonSchema.tsx` dagi `sameAs`, `cors.ts` dagi `blog.saidmurod.com` yangilanadi.
@@ -103,7 +103,7 @@ Altivda React 19 da işlayotgan tayyor kod bor, noldan yozilmaydi, moslab olinad
 - Google Analytics (`G-CR8ZDXGFEC`) faqat blogda ulangan. Kerak bölsa, `/blog` ga qöşiladi (7-bölim).
 - i18n qoidasi: sahifa matnlari `uz.json` (va en, ru) ga kalit bilan yoziladi, post matni bazadan keladi.
 
-### 4.4. Telegram körinişi (eng muhim qism)
+### 4.4. Telegram körinişi (eng muhim qism) — bajarildi 2026-12-22 (lokal)
 Sayt faqat brauzerda çiziladi (SPA), Telegram boti JS işlatmaydi. Eski blog buni `ui/functions/post/[slug].js` bilan hal qilgan.
 - `apps/web/functions/blog/[slug].js` Pages Function. `index.html` ni olib, HTMLRewriter bilan `title`, `description`, `og:*`, `twitter:*`, `canonical` va JSON-LD `BlogPosting` ni post ma'lumotiga almaştiradi.
 - Yöq yoki qoralama slug uçun 404 ni function özi qaytaradi (eski blog bunda 200 beradi). API'ga altivdagidek oddiy `fetch` bilan boradi, service binding kerak emas.
@@ -111,20 +111,25 @@ Sayt faqat brauzerda çiziladi (SPA), Telegram boti JS işlatmaydi. Eski blog bu
 - `/blog` ro'yxat sahifasi uçun ham umumiy blog meta.
 - Tekşiruv: `curl -A TelegramBot https://saidmurod.com/blog/<slug>` javobida postning sarlavhasi va rasmi bölişi kerak.
 
-### 4.5. Admin panel
+### 4.5. Admin panel — bajarildi 2026-12-22 (lokal)
 - `/admin/blog`: ro'yxat, yangi post, tahrirlaş, qoralama yoki çiqarilgan, muqova rasmi.
 - Muharrir: eski blogdagi `react-quill` React 19 da işlamaydi. Örniga Tiptap (HTML saqlaydi, mavjud postlar importdagi tozalaşdan keyin oçiladi). Altivdagi `RichTextEditor.tsx` olinadi (yuqoridagi jadval).
 - Eski muharrirdagi himoya saqlanadi: matnning `localStorage` dagi avtomatik nusxasi va sessiya tugaganda matnni yöqotmay qayta kiriş.
 
-### 4.6. Sitemap va SEO
+### 4.6. Sitemap va SEO — bajarildi 2026-12-22 (lokal)
 - `public/sitemap.xml` statik. U öçirilib, örniga Pages Function `functions/sitemap.xml.ts` qoyiladi (hozirgi statik manzillar + postlar).
 - `robots.txt` da sitemap manzili tekşiriladi.
+
+### 4.7. Deploydan oldin hal qilinadi
+- **Admin kirişi jonli saytda (koddan aniqlangan, jonli kiriş sinalmagan):** sayt `saidmurod.com` da, API `workers.dev` da, cookie esa `SameSite=Lax`. Brauzer bunday cookie'ni boşqa saytga yubormaydi, demak kirgandan keyin ham admin API 401 beradi va öz körişlar sanaladi. Yeçim: Worker'ga `api.saidmurod.com` domenini ulaş va Pages'dagi `VITE_API_URL` ni şunga almaştiriş. Şunda `functions/_lib/blog.ts` dagi `PRODUCTION_API_URL` ham özgaradi.
+- Worker'da `NODE_ENV=production` körsatilmagan, şuning uçun cookie `Secure` belgisisiz ketadi.
+- Pages loyihasining ildiz papkasi `apps/web` bölişi şart, aks holda `functions/` işlamaydi. Deploydan keyin `curl -A TelegramBot` bilan tekşiriladi.
 
 ## 5. Köçiriş kuni (tartib bilan)
 
 0. Muzlatiş: şu paytdan eski blogda post yozilmaydi, tahrirlanmaydi va **öçirilmaydi**. Eski admin postni öçirganda yoki rasmini almaştirganda faylni umumiy `blog-images` bucketidan ham öçiradi, yangi saytda rasm yöqoladi. Post id va holatlari şu kuni qayta öqiladi (29-post ungaça çiqqan bölişi mumkin).
 1. Prod `blog` D1 dan zaxira: `wrangler d1 export blog --remote --output blog-2026-12-XX.sql` (fayl repo'ga qöşilmaydi).
-2. Import skripti (`apps/api/src/db/import-blog.ts`): eski `posts` dan tanlangan id'lar, yangi slug (3-bölim jadvali), `created_at` va `views` saqlanadi. Postdagi içki havolalar `blog.saidmurod.com/post/` → `/blog/` ga almaştiriladi (hozir bunday havola yöq). HTML tozalanadi:
+2. `cd apps/api && bun run src/db/import-blog.ts <eksport.sql> <natija.sql>`, natija `wrangler d1 execute saidmurod --local|--remote --file <natija.sql>` bilan qöllanadi. Qayta işlatilsa yangi admindagi tahrirlarni bosib ketadi, şuning uçun tahrirdan OLDIN. Skript (`apps/api/src/db/import-blog.ts`): eski `posts` dan tanlangan id'lar, yangi slug (3-bölim jadvali), `created_at` va `views` saqlanadi. Postdagi içki havolalar `blog.saidmurod.com/post/` → `/blog/` ga almaştiriladi (hozir bunday havola yöq). HTML tozalanadi:
    - boş `<p><br></p>` olib taşlanadi, oraliqni CSS beradi
    - `<img>` `<p>` içidan çiqariladi (24, 25, 26, 28, 29)
    - `<pre class="ql-syntax">` → `<pre><code>` (25)
