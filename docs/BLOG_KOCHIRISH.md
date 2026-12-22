@@ -128,6 +128,11 @@ Sayt faqat brauzerda çiziladi (SPA), Telegram boti JS işlatmaydi. Eski blog bu
 - **Yagona dashboard:** `saidmurod.com/admin/dashboard` da blog körişlari, qoralamalar va eng köp öqilgan postlar ham bor. Eski blog dashboardi (izohlar, foydalanuvçilar, hujjatlar) köçmaydi va blog bilan birga töxtaydi.
 - Pages loyihasining ildiz papkasi `apps/web` bölişi şart, aks holda `functions/` işlamaydi. Deploydan keyin `curl -A TelegramBot` bilan tekşiriladi.
 
+### 4.8. Haqiqiy nusxa bilan sinov — bajarildi 2026-12-22 (lokal)
+9 ta post va 6 obunaçi lokal bazaga ikki marta kiritildi, takror yöq. Hamma postda matn, rasm, havola, röyxat va kod soni muharrirda ham bir xil, 11 ta rasmning hammasi oçiladi.
+25-post (qoralama): eski blogdayoq jadvali bir abzatsga yopişib qolgan ("AlgoritmAnalogiyaSamaradorlik…"), çiqarişdan oldin qölda tuzatiladi. Muharrirda jadval yöq, röyxat qilib yozilsa böladi.
+Eksport köçiriş kuni qayta olinadi (muzlatişdan keyin).
+
 ## 5. Köçiriş kuni (tartib bilan)
 
 0. Muzlatiş: şu paytdan eski blogda post yozilmaydi, tahrirlanmaydi va **öçirilmaydi**. Eski admin postni öçirganda yoki rasmini almaştirganda faylni umumiy `blog-images` bucketidan ham öçiradi, yangi saytda rasm yöqoladi. Post id va holatlari şu kuni qayta öqiladi (29-post ungaça çiqqan bölişi mumkin).
