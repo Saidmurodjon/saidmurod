@@ -45,7 +45,7 @@ export function LocaleDropdown() {
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1.5 rounded-full border border-line-soft bg-bg-raised px-3 py-1.5 font-medium text-ink"
+        className="flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-ink transition-colors hover:bg-bg-raised"
       >
         <span>{locale.toUpperCase()}</span>
         <svg
@@ -61,7 +61,7 @@ export function LocaleDropdown() {
       </button>
       <ul
         role="listbox"
-        className={`absolute right-0 top-[calc(100%+8px)] min-w-36 origin-top-right rounded-2xl border border-line-soft bg-bg-raised p-1.5 shadow-[var(--shadow)] transition-all duration-200 ${
+        className={`absolute right-0 top-[calc(100%+8px)] min-w-36 origin-top-right rounded-2xl bg-bg-raised p-1.5 shadow-[var(--shadow)] transition-all duration-200 ${
           open ? "visible scale-100 opacity-100" : "invisible scale-95 opacity-0"
         }`}
       >
