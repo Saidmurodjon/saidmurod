@@ -76,18 +76,25 @@ export interface Publication {
   sortOrder: number;
 }
 
-// blog.saidmurod.com dagi post - bu saytda tahrirlanmaydi, faqat
-// `/api/blog-posts` orqali o'qib ko'rsatiladi (shuning uchun `status`/
-// `sortOrder` kabi boshqaruv maydonlari yo'q). `url` to'liq tashqi havola,
-// chunki post matni blogda ochiladi.
-export interface BlogPost {
+// List shape of a blog post: no `content`, since lists never show the full text.
+export interface BlogPostSummary {
   id: number;
-  title: string;
   slug: string;
-  url: string;
-  category: string | null;
+  title: string;
   excerpt: string;
-  publishedAt: string;
+  coverImage: string | null;
+  category: string | null;
+  views: number;
+  publishedAt: string | null;
+  updatedAt: string;
+}
+
+// Full post as shown on /blog/:slug. `content` is raw editor HTML — sanitize
+// before rendering.
+export interface BlogPost extends BlogPostSummary {
+  content: string;
+  status: PortfolioStatus;
+  createdAt: string;
 }
 
 // Public shape: locale-resolved research summary shown on /research.

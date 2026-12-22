@@ -18,5 +18,5 @@ export const routes = new Hono()
   .route("/research-profile", researchProfileRoutes)
   .route("/research-links", researchProfileLinksRoutes)
   .route("/education-stages", educationStagesRoutes)
-  .route("/blog-posts", blogRoutes)
+  .route("/blog", blogRoutes)
   .route("/admin", adminRoutes);

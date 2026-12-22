@@ -7,6 +7,7 @@ import { adminResearchProfileRoutes } from "./researchProfile.routes";
 import { adminResearchProfileLinksRoutes } from "./researchProfileLinks.routes";
 import { adminEducationStagesRoutes } from "./educationStages.routes";
 import { adminPublicationsRoutes } from "./publications.routes";
+import { adminBlogRoutes } from "./blog.routes";
 
 export const adminRoutes = new Hono()
   .route("/auth", adminAuthRoutes)
@@ -16,4 +17,5 @@ export const adminRoutes = new Hono()
   .route("/research-profile", adminResearchProfileRoutes)
   .route("/research-links", adminResearchProfileLinksRoutes)
   .route("/education-stages", adminEducationStagesRoutes)
-  .route("/publications", adminPublicationsRoutes);
+  .route("/publications", adminPublicationsRoutes)
+  .route("/blog", adminBlogRoutes);

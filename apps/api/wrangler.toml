@@ -14,6 +14,7 @@ compatibility_flags = ["nodejs_compat", "nodejs_compat_populate_process_env"]
 [vars]
 CONTACT_NOTIFY_EMAIL = "info@saidmurod.com"
 WEB_BASE_URL = "https://saidmurod.com"
+BLOG_IMAGES_PUBLIC_URL = "https://img.saidmurod.com"
 
 # Secrets — never put these here, set them with:
 #   wrangler secret put JWT_SECRET
@@ -28,3 +29,10 @@ binding = "DB"
 database_name = "saidmurod"
 database_id = "4610a695-75c6-46f2-95f1-00b861241c00"
 migrations_dir = "drizzle"
+
+# Blog post images. The bucket predates this site (created by the old blog app)
+# and is served publicly at BLOG_IMAGES_PUBLIC_URL. `wrangler dev` uses a local
+# stand-in, so images uploaded locally won't load from that URL.
+[[r2_buckets]]
+binding = "BLOG_IMAGES"
+bucket_name = "blog-images"

@@ -78,17 +78,17 @@ Altivda React 19 da işlayotgan tayyor kod bor, noldan yozilmaydi, moslab olinad
 | Telegram/SEO teglari, haqiqiy 404 | `functions/_middleware.ts`, `src/lib/seo.ts` |
 | Dinamik sitemap | `functions/sitemap.xml.ts` |
 
-### 4.1. Baza (apps/api)
+### 4.1. Baza (apps/api) — bajarildi 2026-12-22 (prodga qöllanmagan)
 - `schema.ts` ga `blog_posts` jadvali: `id, slug (unique), title, excerpt, content (HTML), cover_image, category, status (draft/published), views, published_at, created_at, updated_at`.
 - Eski `posts` da `excerpt` va `published_at` yöq: excerpt matndan yasaladi, `published_at` = `created_at`.
 - `blog_subscribers` jadvali (faqat röyxatni saqlaş uçun, forma va xat birinçi versiyada yöq).
 - Drizzle migratsiyasi `apps/api/drizzle/` da, lokal `db:migrate` bilan tekşiriladi.
 
-### 4.2. API (apps/api, route → controller → service)
+### 4.2. API (apps/api, route → controller → service) — bajarildi 2026-12-22
 - `GET /api/blog` (çiqqanlar, sahifalaş, `?category=`, `?q=` qidiruv)
 - `GET /api/blog/:slug` (bitta post)
 - `POST /api/blog/:slug/view` (sanoq; bir brauzer bir marta, admin sanalmaydi, eski blogdagi qoida)
-- Admin: `GET/POST/PUT/DELETE /api/admin/blog`, rasm yuklaş `POST /api/admin/blog/images` (R2 `blog-images` bucket, `wrangler.toml` ga binding qöşiladi)
+- Admin: `GET/POST/PATCH/DELETE /api/admin/blog`, rasm yuklaş `POST /api/admin/blog/images` (R2 `blog-images` bucket, `wrangler.toml` ga binding qöşiladi)
 - Post HTML ni tozalaş (sanitize), çunki sahifada `dangerouslySetInnerHTML` bilan çiqadi. DOMPurify DOM talab qiladi va Worker'da işlamaydi, şuning uçun altivdagidek körsatiş paytida brauzerda tozalanadi.
 - Slug: eski `buildSlug` (`~/Desktop/blog/server/api/controllers/post.controller.js`) köçiriladi. Çiqqan postning slug'i sarlavha özgarsa ham özgarmaydi.
 - Hozirgi `blog.service.ts` (taşqi blogdan postlarni olib keladi) öz bazasidan öqiydigan qilib qayta yoziladi, `/api/blog-posts` keyin olib taşlanadi. `blog.service.test.ts` ham yangilanadi.
