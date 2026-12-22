@@ -10,7 +10,7 @@
   },
   "hero": {
     "eyebrow": "Energetika · Dasturlash · Tadqiqot · Data Science",
-    "lede": "Men <strong>full-stack dasturchi</strong> va <strong>energiya auditoriman</strong>. Elektr ta'minoti, muqobil energiya manbalari, tarmoq xavfsizligi va energiya auditi yo'nalishlarida ishlayman, energetika uchun dasturlar yozaman.",
+    "lede": "Men <strong>energiya auditori</strong> va <strong>full-stack dasturchiman</strong>. Bino va korxonalarda energiya yo'qotishlarini aniqlayman, elektr ta'minoti, qayta tiklanuvchi energiya va tarmoq xavfsizligini tadqiq qilaman, energetika uchun dasturlar yozaman.",
     "ctaContact": "Bog'lanish"
   },
   "stats": {
@@ -33,7 +33,7 @@
     },
     "researcher": {
       "title": "Ilmiy tadqiqotchi",
-      "desc": "Elektr ta'minoti, muqobil energiya manbalari va elektr tarmoqlari xavfsizligi bo'yicha tadqiqotlar."
+      "desc": "Elektr ta'minoti ishonchliligi, qayta tiklanuvchi energiya manbalari va elektr tarmoqlari xavfsizligi bo'yicha tadqiqotlar."
     },
     "dataScience": {
       "title": "Data science mutaxassisi",
@@ -51,7 +51,7 @@
       "note": "Audit qilingan obyektlarning ko'pi strategik ahamiyatga ega, shuning uchun nomi va manzilini oshkor qilmayman."
     },
     "researcher": {
-      "intro": "Elektr ta'minoti, muqobil energiya manbalari va elektr tarmoqlari xavfsizligini tadqiq qilaman. Nashrlarim kuchlanish nomutanosibligi va transformatorlarning issiqlik holati haqida.",
+      "intro": "Elektr ta'minoti ishonchliligi, qayta tiklanuvchi energiya manbalari va elektr tarmoqlari xavfsizligini tadqiq qilaman. Nashrlarim kuchlanish nomutanosibligi va transformatorlarning issiqlik holati haqida.",
       "cta": "To'liq ilmiy profilni ko'rish"
     },
     "dataScience": {
@@ -63,7 +63,7 @@
     "title": "Men haqimda",
     "role": "Full-stack dasturchi · Energiya auditori · Elektr energetikasi tadqiqotchisi",
     "fullName": "To'liq ismim: Xamdamov Saidmurodjon Elmurod o'g'li. Hujjat va maqolalarda Khamdamov yoki Saidmurodjon Xamdamov deb ham yoziladi.",
-    "bio": "Dasturlash bilan 5 yildan ortiq, energo audit bilan 2 yildan ortiq shug'ullanaman. Shu vaqt ichida veb-ilovalar, Telegram botlar va mobil ilovalar yozdim, O'zbekiston bo'ylab 70 dan ortiq bino va sanoat obyektida audit o'tkazdim. Tadqiqotlarim elektr ta'minoti, muqobil energiya manbalari va elektr tarmoqlari xavfsizligiga bag'ishlangan.",
+    "bio": "Dasturlash bilan 5 yildan ortiq, energo audit bilan 2 yildan ortiq shug'ullanaman. Shu vaqt ichida veb-ilovalar, Telegram botlar va mobil ilovalar yozdim, O'zbekiston bo'ylab 70 dan ortiq bino va sanoat obyektida audit o'tkazdim. Tadqiqotlarim elektr ta'minoti ishonchliligi, qayta tiklanuvchi energiya manbalari va elektr tarmoqlari xavfsizligiga bag'ishlangan.",
     "skills": {
       "title": "Ko'nikmalar",
       "dev": "Dasturlash: JavaScript/TypeScript, Node.js, Express, React, Python, SQL, MongoDB, Tailwind CSS, Telegram Bot API",
@@ -94,7 +94,7 @@
   },
   "research": {
     "title": "Ilmiy faoliyat",
-    "intro": "Elektr ta'minoti, muqobil energiya manbalari, elektr tarmoqlari xavfsizligi va energiya samaradorligini o'rganaman.",
+    "intro": "Elektr ta'minoti ishonchliligi, qayta tiklanuvchi energiya manbalarining tarmoqqa ulanishi, elektr tarmoqlari xavfsizligi va energiya samaradorligini o'rganaman.",
     "profilesLabel": "Profillar",
     "citations": "{n} ta iqtibos",
     "publicationsLabel": "Nashrlar",

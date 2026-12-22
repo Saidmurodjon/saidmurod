@@ -43,6 +43,13 @@
       "when": 1797943840136,
       "tag": "0005_general_research_copy",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1797943931314,
+      "tag": "0006_expert_research_copy",
+      "breakpoints": true
     }
   ]
 }

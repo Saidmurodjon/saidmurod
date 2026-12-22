@@ -85,15 +85,15 @@ async function seed() {
           titleUz: "Ilmiy tadqiqotchi",
           titleEn: "Researcher",
           titleRu: "Исследователь",
-          shortDescriptionUz: "Elektr ta'minoti, muqobil energiya manbalari va elektr tarmoqlari xavfsizligi bo'yicha tadqiqotlar.",
-          shortDescriptionEn: "Research on power supply, alternative energy sources and the safety of electrical grids.",
-          shortDescriptionRu: "Исследования по электроснабжению, альтернативным источникам энергии и безопасности электросетей.",
+          shortDescriptionUz: "Elektr ta'minoti ishonchliligi, qayta tiklanuvchi energiya manbalari va elektr tarmoqlari xavfsizligi bo'yicha tadqiqotlar.",
+          shortDescriptionEn: "Research on power supply reliability, renewable energy and the security of electrical grids.",
+          shortDescriptionRu: "Исследования надёжности электроснабжения, возобновляемых источников энергии и безопасности электросетей.",
           detailIntroUz:
-            "Elektr ta'minoti, muqobil energiya manbalari va elektr tarmoqlari xavfsizligini tadqiq qilaman. Nashrlarim kuchlanish nomutanosibligi va transformatorlarning issiqlik holati haqida.",
+            "Elektr ta'minoti ishonchliligi, qayta tiklanuvchi energiya manbalari va elektr tarmoqlari xavfsizligini tadqiq qilaman. Nashrlarim kuchlanish nomutanosibligi va transformatorlarning issiqlik holati haqida.",
           detailIntroEn:
-            "I research power supply, alternative energy sources and the safety of electrical grids. My publications cover voltage unbalance and transformer heating.",
+            "I research power supply reliability, renewable energy and the security of electrical grids. My publications cover voltage unbalance and transformer heating.",
           detailIntroRu:
-            "Исследую электроснабжение, альтернативные источники энергии и безопасность электросетей. Мои публикации посвящены несимметрии напряжения и нагреву трансформаторов.",
+            "Исследую надёжность электроснабжения, возобновляемые источники энергии и безопасность электросетей. Мои публикации посвящены несимметрии напряжения и нагреву трансформаторов.",
           ctaLabelUz: "To'liq ilmiy profilni ko'rish",
           ctaLabelEn: "View full research profile",
           ctaLabelRu: "Смотреть полный научный профиль",
@@ -196,9 +196,9 @@ async function seed() {
       .insert(researchProfile)
       .values([
         {
-          introUz: "Elektr ta'minoti, muqobil energiya manbalari, elektr tarmoqlari xavfsizligi va energiya samaradorligini o'rganaman.",
-          introEn: "I study power supply, alternative energy sources, the safety of electrical grids and energy efficiency.",
-          introRu: "Изучаю электроснабжение, альтернативные источники энергии, безопасность электросетей и энергоэффективность.",
+          introUz: "Elektr ta'minoti ishonchliligi, qayta tiklanuvchi energiya manbalarining tarmoqqa ulanishi, elektr tarmoqlari xavfsizligi va energiya samaradorligini o'rganaman.",
+          introEn: "I study power supply reliability, the grid integration of renewable energy, the security of electrical grids and energy efficiency.",
+          introRu: "Изучаю надёжность электроснабжения, подключение возобновляемых источников энергии к сети, безопасность электросетей и энергоэффективность.",
         },
       ])
       .onConflictDoNothing();

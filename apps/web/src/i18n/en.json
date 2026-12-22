@@ -10,7 +10,7 @@
   },
   "hero": {
     "eyebrow": "Power Engineering · Software · Research · Data Science",
-    "lede": "I'm a <strong>full-stack developer</strong> and <strong>energy auditor</strong>. I work in power supply, alternative energy, grid safety and energy auditing, and write software for the energy sector.",
+    "lede": "I'm an <strong>energy auditor</strong> and <strong>full-stack developer</strong>. I find energy losses in buildings and industrial plants, research power supply, renewable energy and grid security, and write software for the energy sector.",
     "ctaContact": "Get in touch"
   },
   "stats": {
@@ -33,7 +33,7 @@
     },
     "researcher": {
       "title": "Researcher",
-      "desc": "Research on power supply, alternative energy sources and the safety of electrical grids."
+      "desc": "Research on power supply reliability, renewable energy and the security of electrical grids."
     },
     "dataScience": {
       "title": "Data scientist",
@@ -51,7 +51,7 @@
       "note": "Most of the sites I have audited are strategic, so I don't disclose their names or locations."
     },
     "researcher": {
-      "intro": "I research power supply, alternative energy sources and the safety of electrical grids. My publications cover voltage unbalance and transformer heating.",
+      "intro": "I research power supply reliability, renewable energy and the security of electrical grids. My publications cover voltage unbalance and transformer heating.",
       "cta": "View full research profile"
     },
     "dataScience": {
@@ -63,7 +63,7 @@
     "title": "About",
     "role": "Full-stack developer · Energy auditor · Power-engineering researcher",
     "fullName": "My full legal name is Xamdamov Saidmurodjon Elmurod o'g'li. In papers and documents it also appears as Khamdamov or Saidmurodjon Khamdamov.",
-    "bio": "I have worked in software for more than 5 years and in energy auditing for more than 2. In that time I have written web apps, Telegram bots and mobile apps, and audited more than 70 buildings and industrial sites across Uzbekistan. My research is about power supply, alternative energy sources and the safety of electrical grids.",
+    "bio": "I have worked in software for more than 5 years and in energy auditing for more than 2. In that time I have written web apps, Telegram bots and mobile apps, and audited more than 70 buildings and industrial sites across Uzbekistan. My research is about power supply reliability, renewable energy and the security of electrical grids.",
     "skills": {
       "title": "Skills",
       "dev": "Development: JavaScript/TypeScript, Node.js, Express, React, Python, SQL, MongoDB, Tailwind CSS, Telegram Bot API",
@@ -94,7 +94,7 @@
   },
   "research": {
     "title": "Research",
-    "intro": "I study power supply, alternative energy sources, the safety of electrical grids and energy efficiency.",
+    "intro": "I study power supply reliability, the grid integration of renewable energy, the security of electrical grids and energy efficiency.",
     "profilesLabel": "Profiles",
     "citations": "Citations: {n}",
     "publicationsLabel": "Publications",
