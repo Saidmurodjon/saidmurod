@@ -38,7 +38,7 @@ export function ProviderButtons({
     window.setTimeout(() => telegramButtonRef.current?.focus());
   }
 
-  const pairClass = providers.github && providers.telegram ? "min-[381px]:grid-cols-2" : "";
+  const pairClass = providers.github && providers.telegram ? "grid-cols-2" : "";
 
   return (
     <div>

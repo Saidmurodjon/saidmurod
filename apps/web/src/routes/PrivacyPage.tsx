@@ -24,7 +24,7 @@ export function PrivacyPage() {
   return (
     <PageShell>
       <Seo title={t("seo.privacy.title")} description={t("seo.privacy.description")} path="/privacy" />
-      <div className="mx-auto max-w-[760px] px-5 py-14 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-[760px] px-5 py-9 sm:px-8 sm:py-20">
         <h1 className="text-balance text-3xl font-medium tracking-tight text-ink sm:text-5xl">{t("privacy.title")}</h1>
         <p className="mt-3 text-sm text-muted">{t("privacy.updated")}</p>
         <p className="prose-justify mt-6 text-lg leading-relaxed text-muted">{t("privacy.intro")}</p>

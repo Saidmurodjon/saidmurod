@@ -159,7 +159,7 @@ export function ContactPage() {
   return (
     <PageShell>
       <Seo title={t("seo.contact.title")} description={t("seo.contact.description")} path="/contact" />
-      <div className="mx-auto max-w-[980px] px-5 py-16 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-[980px] px-5 py-9 sm:px-8 sm:py-20">
         <h1 className="text-4xl font-medium tracking-tight text-ink sm:text-5xl">{t("contact.title")}</h1>
         <p className="mt-5 prose-justify max-w-2xl text-lg leading-relaxed text-muted">{t("contact.lede")}</p>
 

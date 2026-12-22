@@ -25,7 +25,7 @@ function ProfessionCard({
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}s` }}
-      className={`group flex flex-col gap-4 rounded-[20px] bg-bg-raised p-6 transition-all duration-[400ms] hover:-translate-y-1.5 hover:shadow-[var(--shadow)] ${
+      className={`group grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2.5 rounded-[20px] bg-bg-raised p-4 sm:flex sm:flex-col sm:items-stretch sm:gap-4 sm:p-6 transition-all duration-[400ms] hover:-translate-y-1.5 hover:shadow-[var(--shadow)] ${
         visible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
       }`}
     >
@@ -33,8 +33,8 @@ function ProfessionCard({
         {icon}
       </div>
       <h3 className="text-base font-medium text-ink">{title}</h3>
-      <p className="prose-justify grow text-[0.9rem] leading-relaxed text-muted">{desc}</p>
-      <Link to={to} className="text-[0.85rem] font-medium text-accent no-underline">
+      <p className="col-span-2 grow hyphens-auto text-[0.9rem] sm:text-justify leading-relaxed text-muted">{desc}</p>
+      <Link to={to} className="col-span-2 text-[0.85rem] font-medium text-accent no-underline">
         {detailsLabel} →
       </Link>
     </div>
@@ -84,10 +84,10 @@ export function Professions() {
         }));
 
   return (
-    <section id="professions" className="py-14 sm:py-20 md:py-24">
+    <section id="professions" className="py-9 sm:py-20 md:py-24">
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
-        <h2 className="mb-9 text-2xl font-medium sm:text-[2.2rem]">{t("professions.title")}</h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <h2 className="mb-5 text-2xl sm:mb-9 font-medium sm:text-[2.2rem]">{t("professions.title")}</h2>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {items.map((item) => (
             <ProfessionCard
               key={item.key}

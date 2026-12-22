@@ -14,13 +14,13 @@ export function ContactSection() {
   const { t, locale } = useLocale();
 
   return (
-    <section id="contact" className="py-14 sm:py-20 md:py-24">
+    <section id="contact" className="py-9 sm:py-20 md:py-24">
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
-        <div className="mb-9">
+        <div className="mb-4 sm:mb-9">
           <h2 className="text-2xl font-medium sm:text-[2.2rem]">{t("contact.title")}</h2>
         </div>
-        <p className="prose-justify max-w-xl text-[1.05rem] leading-relaxed text-muted">{t("contact.lede")}</p>
-        <div className="mt-6 flex flex-wrap items-center gap-4">
+        <p className="prose-justify max-w-xl text-base sm:text-[1.05rem] leading-relaxed text-muted">{t("contact.lede")}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-3 sm:gap-4">
           <Link
             to={`/${locale}/contact`}
             className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-[var(--pill-primary-ink)] transition-all duration-[250ms] hover:-translate-y-0.5 hover:scale-[1.02] hover:opacity-90"

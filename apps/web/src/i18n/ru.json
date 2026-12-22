@@ -184,8 +184,8 @@
     "signin": "Войти",
     "register": "Зарегистрироваться",
     "google": "Продолжить с Google",
-    "github": "Через GitHub",
-    "telegram": "Через Telegram",
+    "github": "GitHub",
+    "telegram": "Telegram",
     "or": "или",
     "tabs": {
       "label": "Вход или регистрация",

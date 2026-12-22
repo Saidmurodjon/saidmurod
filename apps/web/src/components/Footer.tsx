@@ -26,11 +26,11 @@ export function Footer() {
   const { t, linkLocale } = useLocale();
 
   return (
-    <footer className="border-t border-line-soft py-11">
+    <footer className="border-t border-line-soft py-7 sm:py-11">
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
-        <div className="flex flex-wrap justify-between gap-8">
+        <div className="flex flex-wrap justify-between gap-6 sm:gap-8">
           <p className="prose-justify max-w-md text-sm leading-relaxed text-muted">{t("footer.bio")}</p>
-          <div className="flex flex-wrap gap-12">
+          <div className="grid w-full grid-cols-2 gap-x-6 gap-y-5 sm:flex sm:w-auto sm:flex-wrap sm:gap-12">
             <div>
               <h4 className="mb-3 text-xs font-semibold text-muted">{t("footer.contact")}</h4>
               {DIRECT_LINKS.map((c) => (
@@ -47,8 +47,8 @@ export function Footer() {
                 </a>
               ))}
             </div>
-            <div>
-              <h4 className="mb-3 text-xs font-semibold text-muted">{t("footer.research")}</h4>
+            <div className="col-span-2 grid grid-cols-2 gap-x-6 sm:block">
+              <h4 className="col-span-2 mb-3 text-xs font-semibold text-muted">{t("footer.research")}</h4>
               {RESEARCH_LINKS.map((l) => (
                 <a key={l.key} href={l.href} className="mb-2 block text-sm text-ink no-underline hover:text-accent">
                   {l.value}
@@ -57,7 +57,7 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <div className="mt-9 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-line-soft pt-3 text-xs text-muted">
+        <div className="mt-5 flex flex-wrap sm:mt-9 items-center justify-between gap-x-6 gap-y-1 border-t border-line-soft pt-3 text-xs text-muted">
           <p>{t("footer.copyright")}</p>
           <Link to={`/${linkLocale}/privacy`} className="inline-flex min-h-11 items-center hover:text-accent">
             {t("privacy.link")}

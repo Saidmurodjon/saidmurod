@@ -10,7 +10,9 @@ const OPTIONS: { value: Locale; label: string }[] = [
   { value: "ru", label: "Русский" },
 ];
 
-export function LocaleDropdown() {
+// `align` ro'yxat qaysi chetdan ochilishini belgilaydi: yon menyuda tugma chapda
+// turadi, o'ngdan ochilsa ro'yxat panel tashqarisiga chiqib ketardi.
+export function LocaleDropdown({ align = "right" }: { align?: "left" | "right" }) {
   const { locale, setLocale } = useLocale();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -61,7 +63,7 @@ export function LocaleDropdown() {
       </button>
       <ul
         role="listbox"
-        className={`absolute right-0 top-[calc(100%+8px)] min-w-36 origin-top-right rounded-2xl bg-bg-raised p-1.5 shadow-[var(--shadow)] transition-all duration-200 ${
+        className={`absolute z-10 top-[calc(100%+8px)] min-w-36 ${align === "left" ? "left-0 origin-top-left" : "right-0 origin-top-right"} rounded-2xl bg-bg-raised p-1.5 shadow-[var(--shadow)] transition-all duration-200 ${
           open ? "visible scale-100 opacity-100" : "invisible scale-95 opacity-0"
         }`}
       >

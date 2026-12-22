@@ -31,7 +31,7 @@ function StaticFallback({ professionKey, slug }: { professionKey: ProfessionKey;
   const title = t(`professions.${professionKey}.title`);
 
   return (
-    <div className="mx-auto max-w-[860px] px-5 py-16 sm:px-8 sm:py-20">
+    <div className="mx-auto max-w-[860px] px-5 py-9 sm:px-8 sm:py-20">
       <Seo title={title} description={`${title}. ${t("seo.professions.descriptionSuffix")}`} path={`/professions/${slug}`} />
       <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-bg-raised shadow-[var(--shadow)]">
         <svg viewBox="0 0 24 24" className="h-6 w-6 stroke-accent fill-none" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
@@ -89,7 +89,7 @@ export function ProfessionPage({ slug }: { slug: string }) {
 
   return (
     <PageShell>
-      <div className="mx-auto max-w-[860px] px-5 py-16 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-[860px] px-5 py-9 sm:px-8 sm:py-20">
         <Seo
           title={profession.title}
           description={`${profession.title}. ${t("seo.professions.descriptionSuffix")}`}

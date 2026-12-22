@@ -13,7 +13,7 @@ export function PostCard({ post, headingLevel = 2 }: { post: BlogPostSummary; he
   return (
     <Link
       to={`/blog/${post.slug}`}
-      className="group flex flex-col gap-4 rounded-2xl border border-line-soft bg-bg-raised p-5 no-underline transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--shadow)] sm:flex-row sm:items-center sm:gap-6"
+      className="group flex flex-col gap-3 rounded-2xl border border-line-soft bg-bg-raised p-4 no-underline sm:p-5 transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--shadow)] sm:flex-row sm:items-center sm:gap-6"
     >
       {post.coverImage && (
         <img
@@ -38,7 +38,7 @@ export function PostCard({ post, headingLevel = 2 }: { post: BlogPostSummary; he
           {post.views > 0 && <span>{t("blog.views").replace("{n}", String(post.views))}</span>}
         </div>
         <Heading className="mt-2.5 text-lg font-medium leading-snug text-ink [overflow-wrap:anywhere] sm:text-xl">{post.title}</Heading>
-        <p className="prose-justify mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted [overflow-wrap:anywhere]">{post.excerpt}</p>
+        <p className="mt-1.5 hyphens-auto sm:text-justify line-clamp-2 text-sm leading-relaxed text-muted [overflow-wrap:anywhere]">{post.excerpt}</p>
       </div>
     </Link>
   );

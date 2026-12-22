@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { useLocale } from "../i18n/LocaleContext";
 import { LocaleDropdown } from "./LocaleDropdown";
@@ -30,7 +31,7 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-20 border-b border-line-soft bg-bg/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1160px] items-center justify-between gap-6 px-5 py-4 sm:px-8">
+        <div className="mx-auto flex max-w-[1160px] items-center justify-between gap-6 px-5 py-3 sm:px-8 sm:py-4">
           <Link to={base} className="whitespace-nowrap text-base font-semibold text-ink no-underline">
             Saidmurod Hamdam
           </Link>
@@ -84,42 +85,24 @@ export function Header() {
           menuOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
-      {/*
-        The header button above handles the closed state. This one only exists for the open
-        state — it rides the drawer's left edge and shares its bg with no border/shadow, so it
-        reads as a handle grown out of the panel's top corner rather than a floating icon.
-        Kept mounted (not conditionally rendered) so the slide-in transition has something to
-        animate from; opacity/pointer-events gate its visibility instead.
-      */}
-      <button
-        type="button"
-        aria-label="Close menu"
-        tabIndex={menuOpen ? 0 : -1}
-        onClick={() => setMenuOpen(false)}
-        style={{ right: menuOpen ? "min(80vw, 18rem)" : "0px" }}
-        className={`fixed top-7 z-50 flex h-10 w-6 -translate-y-1/2 items-center justify-center rounded-l-lg bg-bg transition-[right,opacity] duration-300 xl:hidden ${
-          menuOpen ? "opacity-100" : "pointer-events-none opacity-0"
-        }`}
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          strokeWidth={2}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="h-3.5 w-3.5 stroke-ink"
-        >
-          <path d="M9 6l6 6-6 6" />
-        </svg>
-      </button>
+      {/* inert: yopiq menyudagi havolalar klaviatura bilan yurganda fokus olmasin. */}
       <nav
-        className={`fixed inset-y-0 right-0 z-40 flex w-72 max-w-[80%] flex-col gap-1 bg-bg px-5 py-4 shadow-[var(--shadow)] transition-transform duration-300 xl:hidden ${
+        inert={!menuOpen}
+        className={`fixed inset-y-0 right-0 z-40 flex w-72 max-w-[80%] flex-col gap-0.5 overflow-y-auto bg-bg px-5 py-3 shadow-[var(--shadow)] transition-transform duration-300 xl:hidden ${
           menuOpen ? "translate-x-0" : "pointer-events-none translate-x-full"
         }`}
       >
-        <div className="mb-2 flex items-center gap-2.5 border-b border-line-soft pb-3">
-          <LocaleDropdown />
+        <div className="mb-2 flex items-center gap-2.5 border-b border-line-soft pb-2">
+          <LocaleDropdown align="left" />
           <ThemeToggle />
+          <button
+            type="button"
+            aria-label="Close menu"
+            onClick={() => setMenuOpen(false)}
+            className="ml-auto flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-bg-raised"
+          >
+            <X aria-hidden="true" className="h-5 w-5" />
+          </button>
         </div>
         <HeaderAccountLink variant="drawer" />
         {navLinks.map((link) => (

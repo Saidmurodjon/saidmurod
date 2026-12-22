@@ -78,11 +78,11 @@ export function BlogPage() {
   return (
     <PageShell>
       <Seo title={t("seo.blog.title")} description={t("seo.blog.description")} path="/blog" localized={false} />
-      <div className="mx-auto max-w-[860px] px-5 py-16 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-[860px] px-5 py-9 sm:px-8 sm:py-20">
         <h1 className="text-4xl font-medium tracking-tight text-ink sm:text-5xl">{t("blog.title")}</h1>
-        <p className="mt-5 prose-justify max-w-2xl text-lg leading-relaxed text-muted">{t("blog.lede")}</p>
+        <p className="mt-4 prose-justify max-w-2xl text-base sm:mt-5 sm:text-lg leading-relaxed text-muted">{t("blog.lede")}</p>
 
-        <label className="relative mt-8 block">
+        <label className="relative mt-6 block sm:mt-8">
           <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
           <input
             type="search"
@@ -127,7 +127,7 @@ export function BlogPage() {
           </div>
         </div>
 
-        <div className="mt-8" aria-busy={loading}>
+        <div className="mt-5 sm:mt-8" aria-busy={loading}>
           {error ? (
             <LoadError onRetry={retry} />
           ) : !posts ? (

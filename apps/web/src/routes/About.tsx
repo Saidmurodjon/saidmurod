@@ -8,8 +8,8 @@ import { useEducationStages } from "../hooks/useEducationStages";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="border-t border-line-soft py-10 first:border-t-0 first:pt-0">
-      <h2 className="mb-5 text-xl font-medium">{title}</h2>
+    <div className="border-t border-line-soft py-7 first:border-t-0 sm:py-10 first:pt-0">
+      <h2 className="mb-4 text-xl sm:mb-5 font-medium">{title}</h2>
       {children}
     </div>
   );
@@ -27,13 +27,13 @@ export function About() {
   return (
     <PageShell>
       <Seo title={t("seo.about.title")} description={t("seo.about.description")} path="/about" />
-      <div className="mx-auto max-w-[860px] px-5 py-16 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-[860px] px-5 py-9 sm:px-8 sm:py-20">
         <p className="text-[0.85rem] font-medium text-muted">{t("about.role")}</p>
         <h1 className="mt-3 text-4xl font-medium tracking-tight text-ink sm:text-5xl">{t("about.title")}</h1>
         <p className="prose-justify mt-3 text-sm text-muted">{t("about.fullName")}</p>
-        <p className="mt-6 prose-justify max-w-2xl text-lg leading-relaxed text-muted">{t("about.bio")}</p>
+        <p className="mt-4 prose-justify max-w-2xl text-base sm:mt-6 sm:text-lg leading-relaxed text-muted">{t("about.bio")}</p>
         {/* Bosh sahifadagi ikkinchi darajali tugma ko'rinishi: bu sahifada asosiy narsa matn, yuklash emas. */}
-        <div className="mb-10 mt-6">
+        <div className="mb-8 mt-5 sm:mb-10 sm:mt-6">
           {cv && (
             <a
               href={cvFileUrl(cv, true)}

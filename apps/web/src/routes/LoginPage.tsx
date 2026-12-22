@@ -81,7 +81,7 @@ export function LoginPage() {
       ) : (
         <div className="auth-rise">
           <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("auth.title")}</h1>
-          <p className="mb-5 mt-2 leading-relaxed text-muted">{t(hasProvider ? "auth.lead" : "auth.leadEmail")}</p>
+          <p className="mb-4 mt-1.5 text-sm leading-relaxed text-muted sm:mb-5 sm:mt-2 sm:text-base">{t(hasProvider ? "auth.lead" : "auth.leadEmail")}</p>
           {notice && (
             <div className="mb-4">
               <Notice tone={notice.tone}>{t(notice.key)}</Notice>
@@ -90,7 +90,7 @@ export function LoginPage() {
           {hasProvider && (
             <div>
               <ProviderButtons providers={providers} next={next} onSignedIn={finishTelegram} />
-              <p className="my-4 flex items-center gap-3 text-sm text-muted before:h-px before:flex-1 before:bg-line-soft after:h-px after:flex-1 after:bg-line-soft">
+              <p className="my-3 flex items-center sm:my-4 gap-3 text-sm text-muted before:h-px before:flex-1 before:bg-line-soft after:h-px after:flex-1 after:bg-line-soft">
                 {t("auth.or")}
               </p>
             </div>
@@ -108,7 +108,7 @@ export function LoginPage() {
               <RegisterForm email={email} onEmailChange={setEmail} onSubmit={() => setNotice(null)} />
             )}
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-muted">
+          <p className="mt-2 text-xs leading-relaxed text-muted sm:mt-4 sm:text-sm">
             <PrivacyText textKey="auth.privacyNote" />
           </p>
         </div>

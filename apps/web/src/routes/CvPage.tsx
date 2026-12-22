@@ -15,7 +15,7 @@ export function CvPage() {
   return (
     <PageShell>
       <Seo title={t("seo.cv.title")} description={t("seo.cv.description")} path="/cv" />
-      <div className="mx-auto max-w-[1100px] px-5 py-12 sm:px-8 sm:py-16">
+      <div className="mx-auto max-w-[1100px] px-5 py-9 sm:px-8 sm:py-16">
         <div className="flex flex-wrap items-center justify-between gap-5">
           <h1 className="text-4xl font-semibold tracking-tight text-ink">{t("cv.title")}</h1>
           {cv && (

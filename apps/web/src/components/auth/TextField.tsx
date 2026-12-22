@@ -21,7 +21,7 @@ export function TextField({ id, label, icon: Icon, hint, error, onChange, type =
   const describedBy = [error && `${id}-error`, hint && `${id}-hint`].filter(Boolean).join(" ") || undefined;
 
   return (
-    <div className="mt-3.5">
+    <div className="mt-3 sm:mt-3.5">
       <label htmlFor={id} className="mb-1.5 block text-sm font-semibold text-ink">
         {label}
       </label>

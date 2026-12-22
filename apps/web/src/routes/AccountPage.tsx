@@ -83,7 +83,7 @@ export function AccountPage() {
   return (
     <PageShell>
       <Seo title={t("seo.account.title")} description={t("seo.account.description")} path="/account" noindex />
-      <div className="mx-auto min-h-[60vh] max-w-[720px] px-5 py-12 sm:px-8 sm:py-16">
+      <div className="mx-auto min-h-[60vh] max-w-[720px] px-5 py-9 sm:px-8 sm:py-16">
         <h1 className="text-3xl font-medium tracking-tight text-ink sm:text-4xl">{t("account.title")}</h1>
 
         {!user && status === "loading" && (
