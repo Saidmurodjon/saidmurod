@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useLocale } from "../i18n/LocaleContext";
 import { LocaleDropdown } from "./LocaleDropdown";
 import { ThemeToggle } from "./ThemeToggle";
+import { HeaderAccountLink } from "./auth/HeaderAccountLink";
 
 export function Header() {
   const { t, linkLocale } = useLocale();
@@ -21,6 +22,7 @@ export function Header() {
     { to: `${base}#professions`, label: t("nav.professions") },
     { to: `${base}/about`, label: t("nav.about") },
     { to: `${base}/research`, label: t("nav.research") },
+    { to: `${base}/cv`, label: t("nav.cv") },
     { to: `${base}/contact`, label: t("nav.contact") },
     { to: "/blog", label: t("nav.blog") },
   ];
@@ -29,38 +31,45 @@ export function Header() {
     <>
       <header className="sticky top-0 z-20 border-b border-line-soft bg-bg/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1160px] items-center justify-between gap-6 px-5 py-4 sm:px-8">
-          <Link to={base} className="text-base font-semibold text-ink no-underline">
+          <Link to={base} className="whitespace-nowrap text-base font-semibold text-ink no-underline">
             Saidmurod Hamdam
           </Link>
-          <nav className="hidden items-center gap-8 sm:flex">
+          {/* xl gacha menyu yig'iladi: ruscha 7 ta havola torroq ekranga bir qatorda sig'maydi. */}
+          <nav className="hidden items-center gap-6 whitespace-nowrap xl:flex">
             {navLinks.map((link) => (
               <Link key={link.to} to={link.to} className="text-sm font-medium text-muted hover:text-ink">
                 {link.label}
               </Link>
             ))}
           </nav>
-          <div className="hidden items-center gap-2.5 sm:flex">
-            <LocaleDropdown />
-            <ThemeToggle />
-          </div>
-          <button
-            type="button"
-            aria-label="Toggle menu"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((v) => !v)}
-            className="flex h-8 w-8 items-center justify-center border-none bg-transparent p-0 sm:hidden"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-5 w-5 stroke-ink"
+          <div className="flex items-center gap-3">
+            <div className="hidden items-center gap-2.5 xl:flex">
+              <LocaleDropdown />
+              <ThemeToggle />
+            </div>
+            {/* Telefonda joy yo'q: kirish havolasi yon menyuda turadi. */}
+            <div className="hidden sm:block">
+              <HeaderAccountLink variant="bar" />
+            </div>
+            <button
+              type="button"
+              aria-label="Toggle menu"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((v) => !v)}
+              className="flex h-8 w-8 items-center justify-center border-none bg-transparent p-0 xl:hidden"
             >
-              {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-            </svg>
-          </button>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-5 w-5 stroke-ink"
+              >
+                {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+              </svg>
+            </button>
+          </div>
         </div>
       </header>
       {/*
@@ -71,7 +80,7 @@ export function Header() {
       <div
         aria-hidden="true"
         onClick={() => setMenuOpen(false)}
-        className={`fixed inset-0 z-30 bg-black/40 transition-opacity duration-300 sm:hidden ${
+        className={`fixed inset-0 z-30 bg-black/40 transition-opacity duration-300 xl:hidden ${
           menuOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
@@ -88,7 +97,7 @@ export function Header() {
         tabIndex={menuOpen ? 0 : -1}
         onClick={() => setMenuOpen(false)}
         style={{ right: menuOpen ? "min(80vw, 18rem)" : "0px" }}
-        className={`fixed top-7 z-50 flex h-10 w-6 -translate-y-1/2 items-center justify-center rounded-l-lg bg-bg transition-[right,opacity] duration-300 sm:hidden ${
+        className={`fixed top-7 z-50 flex h-10 w-6 -translate-y-1/2 items-center justify-center rounded-l-lg bg-bg transition-[right,opacity] duration-300 xl:hidden ${
           menuOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
@@ -104,7 +113,7 @@ export function Header() {
         </svg>
       </button>
       <nav
-        className={`fixed inset-y-0 right-0 z-40 flex w-72 max-w-[80%] flex-col gap-1 bg-bg px-5 py-4 shadow-[var(--shadow)] transition-transform duration-300 sm:hidden ${
+        className={`fixed inset-y-0 right-0 z-40 flex w-72 max-w-[80%] flex-col gap-1 bg-bg px-5 py-4 shadow-[var(--shadow)] transition-transform duration-300 xl:hidden ${
           menuOpen ? "translate-x-0" : "pointer-events-none translate-x-full"
         }`}
       >
@@ -112,6 +121,7 @@ export function Header() {
           <LocaleDropdown />
           <ThemeToggle />
         </div>
+        <HeaderAccountLink variant="drawer" />
         {navLinks.map((link) => (
           <Link
             key={link.to}

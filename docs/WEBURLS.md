@@ -16,3 +16,10 @@ Sayt sahifalari (blog)
 https://saidmurod.com/blog
 https://saidmurod.com/blog/:slug
 https://saidmurod.com/admin/blog
+
+CV va akkaunt sahifalari (har biri uz, en, ru tilida)
+https://saidmurod.com/:locale/cv (PDF: /cv/Saidmurod-Hamdam-CV-uz.pdf, -en, -ru; matn o'zgarsa `apps/web`da `bun run cv:pdf`)
+https://saidmurod.com/:locale/login
+https://saidmurod.com/:locale/reset
+https://saidmurod.com/:locale/account
+https://saidmurod.com/:locale/privacy

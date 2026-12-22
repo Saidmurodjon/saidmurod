@@ -4,6 +4,7 @@
     "professions": "Yo'nalishlar",
     "about": "Men haqimda",
     "research": "Ilmiy faoliyat",
+    "cv": "CV",
     "contact": "Aloqa",
     "blog": "Blog"
   },
@@ -168,7 +169,298 @@
       "personal": "Shaxsiy rivojlanish"
     }
   },
+  "cv": {
+    "download": "PDF yuklab olish",
+    "aboutDownload": "CV yuklab olish",
+    "name": "Saidmurod Hamdam",
+    "role": "Full-stack dasturchi, sertifikatlangan energiya auditori, elektr energetikasi tadqiqotchisi",
+    "fullName": "To'liq ismi: Xamdamov Saidmurodjon Elmurod o'g'li (Saidmurodjon Khamdamov)",
+    "summary": {
+      "title": "Qisqacha",
+      "text": "Dasturlashda 5 yildan ortiq tajribaga ega full-stack dasturchi. 70 dan ortiq shaxsiy va mijoz loyihasini bajargan: veb-ilovalar, Telegram botlar va mobil ilovalar. Bino va sanoat obyektlari bo'yicha sertifikatlangan energiya auditori, 2 yildan ortiq vaqtda O'zbekistonda 70 dan ortiq obyektni tekshirgan. Tadqiqot mavzusi taqsimlash tarmoqlaridagi kuchlanish nosimmetriyasi va transformatorlarning issiqlik holati. PhD izlanishi davom etmoqda."
+    },
+    "experience": {
+      "title": "Tajriba",
+      "dev": {
+        "title": "Dasturiy ta'minot ishlab chiqish",
+        "period": "5+ yil",
+        "note": "Shaxsiy va mijoz loyihalari",
+        "scope": "70 dan ortiq loyiha: veb-ilovalar, Telegram botlar va mobil ilovalar.",
+        "stack": "Frontend React va TypeScript'da, backend Node.js'da PostgreSQL va MongoDB bilan, mobil ilovalar Flutter'da.",
+        "clients": "Loyihalar orasida davlat xizmatlari uchun backendlar va hackathon ishlari bor."
+      },
+      "audit": {
+        "title": "Energiya auditi",
+        "period": "2+ yil",
+        "note": "Bino va sanoat obyektlari, O'zbekiston",
+        "scope": "70 dan ortiq bino va sanoat obyektida audit o'tkazilgan.",
+        "work": "Energetik tekshiruv, termografiya, energiya balansini hisoblash, audit hisoboti va energiya tejash tavsiyalari.",
+        "confidential": "Obyektlarning aksariyati strategik ahamiyatga ega, shuning uchun nomi va manzili oshkor qilinmaydi."
+      }
+    },
+    "projects": {
+      "title": "Tanlangan loyihalar",
+      "yres": {
+        "title": "YRES, binolar energiya auditi platformasi",
+        "text": "Binolar auditida ishlatiladigan katta Excel jadvali o'rnini bosadigan veb-platforma. EN ISO 13790 asosidagi hisoblash moduli, bino va auditlar bazasi, yoritish, HVAC va quyosh panellari modellari, energiya tejash choralari hamda moliyaviy tahlilli PDF hisobotlar mavjud."
+      },
+      "monitoring": {
+        "title": "Smart Monitoring, GES uskunalari monitoringi",
+        "text": "GESdagi turbina, generator va transformatorlarni real vaqtda kuzatadi. Samaradorlikni hisoblaydi, qiymat me'yordan chiqsa ogohlantiradi, jonli grafiklar va obyektlar xaritasi bor."
+      },
+      "hisobkit": {
+        "title": "HisobKit, shaxsiy moliya ilovasi",
+        "text": "Internetsiz ishlaydigan va ma'lumotni shifrlangan lokal bazada saqlaydigan mobil ilova. Biometrik qulf, bir nechta valyutadagi hisoblar, budjet, qarzlar hisobi hamda PDF va Excel hisobotlar bor."
+      },
+      "bot": {
+        "title": "media-downloader-bot, Telegram bot",
+        "text": "YouTube, Instagram va TikTok'dan video va audio yuklab beradi. Yuklashlar navbati, foydalanish statistikasi, ommaviy xabar yuborish va admin rollari bor."
+      },
+      "hackathon": {
+        "title": "Bemorlarni boshqarish tizimi, tibbiyot hackathonida 1-o'rin",
+        "text": "Shifokor va administrator uchun alohida oynalari, bemorni ro'yxatga olish va bemorlar yozuvlari bo'lgan veb-ilova."
+      }
+    },
+    "education": {
+      "title": "Ta'lim",
+      "phd": {
+        "title": "PhD izlanuvchisi, 05.05.01 ixtisosligi",
+        "period": "davom etmoqda",
+        "note": "Elektr energetikasi"
+      },
+      "master": {
+        "title": "Magistr, Elektr ta'minoti",
+        "period": "2023–2025",
+        "note": "TIIAME Milliy tadqiqot universiteti, Toshkent"
+      },
+      "bachelor": {
+        "title": "Bakalavr, Energetika (gidroenergetika)",
+        "period": "2019–2023",
+        "note": "Farg'ona politexnika instituti (hozirgi FDTU), Farg'ona"
+      }
+    },
+    "certificates": {
+      "title": "Sertifikatlar",
+      "buildings": {
+        "title": "Energiya auditori, bino-inshootlar, № EAB-250001264",
+        "date": "2025",
+        "note": "Energiya samaradorligi milliy agentligi va O'zenergoinspeksiya"
+      },
+      "industry": {
+        "title": "Energiya auditori, sanoat, № EAS-250000060",
+        "date": "2025",
+        "note": "Energiya samaradorligi milliy agentligi va O'zenergoinspeksiya"
+      },
+      "advanced": {
+        "title": "Energy Expert Advanced Course",
+        "date": "2025-yil avgust",
+        "note": "Ajou University in Tashkent"
+      },
+      "basic": {
+        "title": "Energy Expert Basic Course",
+        "date": "2025-yil iyul",
+        "note": "Ajou University in Tashkent"
+      }
+    },
+    "research": {
+      "title": "Ilmiy ish va nashrlar",
+      "text": "Tadqiqot mavzulari: taqsimlash tarmoqlarini modellashtirish, kuchlanish nosimmetriyasi va transformatorning issiqlik holatini bashorat qilish."
+    },
+    "skills": {
+      "title": "Ko'nikmalar",
+      "dev": {
+        "label": "Dasturlash",
+        "items": "JavaScript, TypeScript, React, Node.js, Express, Hono, Python, Dart/Flutter, Tailwind CSS, REST API, Telegram Bot API"
+      },
+      "databases": {
+        "label": "Ma'lumotlar bazalari",
+        "items": "PostgreSQL, MySQL, MongoDB"
+      },
+      "energy": {
+        "label": "Energiya auditi",
+        "items": "tekshiruv hisobotlari, termografiya, energiya balansi hisobi, energiya tejash tavsiyalari"
+      },
+      "power": {
+        "label": "Elektr energetikasi",
+        "items": "taqsimlash tarmoqlarini modellashtirish, kuchlanish nosimmetriyasi tahlili"
+      },
+      "data": {
+        "label": "Ma'lumotlar tahlili",
+        "items": "Python, Pandas, SQL, ma'lumotlarni tozalash va vizuallashtirish"
+      }
+    }
+  },
+  "auth": {
+    "title": "Kirish",
+    "lead": "Quyidagi xizmatlardan biri yoki email va parol bilan kiring.",
+    "leadEmail": "Email va parolingiz bilan kiring.",
+    "signin": "Kirish",
+    "register": "Ro'yxatdan o'tish",
+    "google": "Google bilan davom etish",
+    "github": "GitHub orqali",
+    "telegram": "Telegram orqali",
+    "or": "yoki",
+    "tabs": {
+      "label": "Kirish yoki ro'yxatdan o'tish",
+      "signin": "Kirish",
+      "register": "Ro'yxatdan o'tish"
+    },
+    "fields": {
+      "name": "Ism va familiya",
+      "email": "Email",
+      "password": "Parol",
+      "newPassword": "Yangi parol",
+      "repeat": "Parolni takrorlang"
+    },
+    "showPassword": "Parolni ko'rsatish",
+    "hidePassword": "Parolni yashirish",
+    "passwordHint": "Kamida 8 belgi.",
+    "consent": "{privacy} bilan tanishdim va roziman.",
+    "privacyLink": "Maxfiylik siyosati",
+    "privacyNote": "Sayt qaysi ma'lumotlarni saqlashi shu yerda yozilgan: {privacy}.",
+    "forgotLink": "Parolni unutdingizmi?",
+    "back": "Kirishga qaytish",
+    "verified": "Email tasdiqlandi.",
+    "panel": {
+      "badge": "Uch fazali tok",
+      "title": "saidmurod.com saytidagi hisobingiz",
+      "text": "Sayt va blogni hisobsiz ham o'qish mumkin. Hisob ochsangiz, uni istalgan vaqtda o'zingiz o'chira olasiz."
+    },
+    "tg": {
+      "title": "Telegram'da tasdiqlang",
+      "text": "Botda «Start» tugmasini, keyin «Kirishni tasdiqlash» tugmasini bosing. Shundan so'ng bu sahifa o'zi davom etadi.",
+      "code": "Bot xabarida ham shu kod turishi kerak:",
+      "open": "Telegram'ni ochish",
+      "cancel": "Bekor qilish",
+      "waiting": "Tasdiqlash kutilmoqda",
+      "expired": "Tasdiqlash vaqti tugadi. Telegram tugmasini qayta bosing."
+    },
+    "forgot": {
+      "title": "Parolni tiklash",
+      "lead": "Ro'yxatdan o'tgan emailingizni yozing. Yangi parol o'rnatish uchun havola yuboramiz.",
+      "submit": "Havola yuborish",
+      "sent": "Bu email ro'yxatda bo'lsa, unga havola yuborildi. Xat ko'rinmasa, «Spam» papkasini ham tekshiring."
+    },
+    "reset": {
+      "title": "Yangi parol",
+      "submit": "Parolni saqlash",
+      "done": "Yangi parol saqlandi."
+    },
+    "errors": {
+      "required": "Bu maydonni to'ldiring.",
+      "email": "Email manzilini to'liq yozing, masalan, ism@pochta.uz.",
+      "mismatch": "Parollar bir xil emas.",
+      "consent": "Hisob ochish uchun maxfiylik siyosatiga rozilik bering.",
+      "bad_request": "Kiritilgan ma'lumotlarni tekshiring.",
+      "bad_credentials": "Email yoki parol noto'g'ri.",
+      "email_taken": "Bu email bilan hisob bor. Kiring yoki parolni tiklang.",
+      "weak_password": "Parol kamida 8 belgidan iborat bo'lsin.",
+      "too_many": "Urinishlar soni oshib ketdi. Birozdan keyin qayta urinib ko'ring.",
+      "bad_token": "Havola eskirgan yoki ishlatilgan. Kirish sahifasida yangisini so'rang.",
+      "blocked": "Bu hisob bloklangan. Savol bo'lsa, info@saidmurod.com manziliga yozing.",
+      "expired": "Muddat tugagan. Qaytadan boshlang.",
+      "not_configured": "Bu kirish usuli hozir yoqilmagan. Boshqasini tanlang.",
+      "unauthorized": "Kirish seansi topilmadi. Qayta kiring. Takrorlansa, brauzerda cookie'larga ruxsat berilganini tekshiring.",
+      "network": "Serverga ulanib bo'lmadi. Internet aloqasini tekshirib, qayta urinib ko'ring.",
+      "server": "Server so'rovni bajara olmadi. Birozdan keyin qayta urinib ko'ring."
+    },
+    "redirectErrors": {
+      "state": "Kirish vaqti tugagan. Qaytadan urinib ko'ring.",
+      "google": "Google kirishni tasdiqlamadi. Qaytadan urinib ko'ring yoki boshqa usulni tanlang.",
+      "github": "GitHub kirishni tasdiqlamadi. Qaytadan urinib ko'ring yoki boshqa usulni tanlang.",
+      "blocked": "Bu hisob bloklangan. Savol bo'lsa, info@saidmurod.com manziliga yozing.",
+      "not_configured": "Bu kirish usuli hozir yoqilmagan. Boshqasini tanlang.",
+      "verify": "Tasdiqlash havolasi eskirgan yoki allaqachon ishlatilgan."
+    }
+  },
+  "account": {
+    "title": "Hisobim",
+    "loading": "Hisob ochilmoqda",
+    "retry": "Qayta urinish",
+    "noEmail": "Email ulanmagan",
+    "verified": "Tasdiqlangan",
+    "unverified": "Tasdiqlanmagan",
+    "unverifiedHint": "Emailingizga yuborilgan xatdagi havolani oching. Xat ko'rinmasa, «Spam» papkasini tekshiring.",
+    "methods": {
+      "title": "Kirish usullari",
+      "google": "Google",
+      "github": "GitHub",
+      "telegram": "Telegram",
+      "password": "Email va parol"
+    },
+    "signOut": "Hisobdan chiqish",
+    "signOutText": "Faqat shu brauzerdan chiqasiz, boshqa qurilmalarda kirgan holda qolasiz.",
+    "delete": "Hisobni o'chirish",
+    "deleteText": "Ism, email, kirish usullari va barcha seanslar o'chiriladi. Buni ortga qaytarib bo'lmaydi.",
+    "deleted": "Hisobingiz o'chirildi.",
+    "deleteDialog": {
+      "title": "Hisob o'chirilsinmi?",
+      "text": "Hisob va unga bog'liq ma'lumotlar butunlay o'chadi, ularni tiklab bo'lmaydi.",
+      "confirm": "O'chirish",
+      "cancel": "Bekor qilish"
+    }
+  },
+  "privacy": {
+    "link": "Maxfiylik siyosati",
+    "title": "Maxfiylik siyosati",
+    "updated": "Oxirgi o'zgarish: 2026-yil 22-dekabr",
+    "intro": "Bu sahifada saidmurod.com sayti qaysi ma'lumotlarni saqlashi, ular nima uchun kerakligi va ularni qanday o'chirish mumkinligi yozilgan. Saytni hisob ochmasdan ham o'qish mumkin.",
+    "stored": {
+      "title": "Nimalar saqlanadi",
+      "text": "Hisob ochsangiz yoki aloqa formasidan yozsangiz, quyidagilar saqlanadi:",
+      "profile": "Ismingiz, email manzilingiz va profil rasmingizning havolasi (Google yoki GitHub bergan bo'lsa).",
+      "password": "Parol bilan ro'yxatdan o'tsangiz, parolning o'zi emas, undan hisoblangan xesh.",
+      "provider": "Google yoki GitHub'dagi hisobingizning ID raqami. Keyingi safar sizni shu orqali taniymiz.",
+      "telegram": "Telegram orqali kirsangiz, Telegram ID raqamingiz va u yerdagi ismingiz. Botdagi so'rovni tanishingiz uchun qurilma, brauzer va taxminiy joy (shahar, davlat) ham vaqtincha yoziladi.",
+      "session": "Kirish seansi, u 30 kun amal qiladi. Ko'p marta urinishni cheklash uchun IP manzil va kiritilgan email ham vaqtincha yoziladi.",
+      "contact": "Aloqa formasidan yuborilgan ism, email va xabar matni."
+    },
+    "why": {
+      "title": "Nima uchun kerak",
+      "text": "Bu ma'lumotlar hisobingizga kirish, emailni tasdiqlash, parolni tiklash, xabaringizga javob berish va hisobni begonalardan himoya qilish uchun ishlatiladi."
+    },
+    "notStored": {
+      "title": "Nimalar so'ralmaydi",
+      "text": "Telefon raqamingiz so'ralmaydi va saqlanmaydi, Telegram orqali kirganda ham. Google, GitHub va Telegram parolingizni saytga bermaydi."
+    },
+    "services": {
+      "title": "Qaysi xizmatlar ishtirok etadi",
+      "text": "Sayt quyidagi xizmatlar yordamida ishlaydi:",
+      "cloudflare": "Cloudflare: sayt, server va ma'lumotlar bazasi shu yerda joylashgan.",
+      "resend": "Resend: tasdiqlash, parolni tiklash va javob xatlarini yuboradi.",
+      "providers": "Google, GitHub yoki Telegram: faqat shu usul bilan kirishni tanlasangiz."
+    },
+    "browser": {
+      "title": "Brauzeringizda",
+      "text": "Kirganingizda brauzerga seans cookie'si yoziladi. Tanlangan til, kun yoki tun rejimi va kirganingiz haqidagi belgi ham brauzerning o'zida saqlanadi."
+    },
+    "delete": {
+      "title": "Hisobni qanday o'chirish mumkin",
+      "text": "Hisob sahifasini ochib, «Hisobni o'chirish» tugmasini bosing. Ism, email, kirish usullari va seanslar darhol o'chadi. Aloqa formasidan yuborgan xabaringizni o'chirish uchun quyidagi manzilga yozing.",
+      "link": "Hisob sahifasini ochish"
+    },
+    "contact": {
+      "title": "Savol bo'lsa",
+      "text": "Ma'lumotlaringiz haqidagi savollarni shu manzilga yozing:"
+    }
+  },
   "seo": {
+    "login": {
+      "title": "Kirish",
+      "description": "saidmurod.com saytidagi hisobga kirish yoki ro'yxatdan o'tish."
+    },
+    "account": {
+      "title": "Hisobim",
+      "description": "saidmurod.com saytidagi hisob ma'lumotlari."
+    },
+    "privacy": {
+      "title": "Maxfiylik siyosati",
+      "description": "saidmurod.com qaysi ma'lumotlarni saqlaydi, ular nima uchun kerak va hisobni qanday o'chirish mumkin."
+    },
+    "cv": {
+      "title": "CV",
+      "description": "Saidmurod Hamdamning CV'si: dasturlash, energiya auditi, loyihalar, ta'lim, sertifikatlar va nashrlar. PDF shaklida yuklab olish mumkin."
+    },
     "blog": {"title": "Blog", "description": "Saidmurod Hamdam blogi: energetika, texnologiya va shaxsiy rivojlanish haqida maqolalar."},
     "home": {
       "title": "Saidmurod Hamdam | Full-stack dasturchi va energiya auditori",

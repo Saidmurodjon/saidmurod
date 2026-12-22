@@ -4,6 +4,7 @@
     "professions": "Expertise",
     "about": "About",
     "research": "Research",
+    "cv": "CV",
     "contact": "Contact",
     "blog": "Blog"
   },
@@ -168,7 +169,298 @@
       "personal": "Personal growth"
     }
   },
+  "cv": {
+    "download": "Download PDF",
+    "aboutDownload": "Download CV",
+    "name": "Saidmurod Hamdam",
+    "role": "Full-stack developer, certified energy auditor, power-engineering researcher",
+    "fullName": "Full name: Xamdamov Saidmurodjon Elmurod o'g'li (Saidmurodjon Khamdamov)",
+    "summary": {
+      "title": "Summary",
+      "text": "Full-stack developer with 5+ years of experience and 70+ personal and client projects: web applications, Telegram bots and mobile apps. Certified energy auditor for buildings and industry with 2+ years of practice and 70+ audited facilities in Uzbekistan. Researches voltage unbalance and transformer thermal behaviour in distribution networks. PhD in progress."
+    },
+    "experience": {
+      "title": "Experience",
+      "dev": {
+        "title": "Software development",
+        "period": "5+ years",
+        "note": "Personal and client projects",
+        "scope": "Built 70+ projects: web applications, Telegram bots and mobile apps.",
+        "stack": "Front ends in React and TypeScript, back ends in Node.js with PostgreSQL and MongoDB, mobile apps in Flutter.",
+        "clients": "Projects include back ends for government services and hackathon entries."
+      },
+      "audit": {
+        "title": "Energy audit",
+        "period": "2+ years",
+        "note": "Buildings and industrial facilities, Uzbekistan",
+        "scope": "Audited 70+ buildings and industrial facilities.",
+        "work": "Energy inspection, thermography, energy-balance calculation, audit reports and energy-saving recommendations.",
+        "confidential": "Most of the facilities are strategic sites, so their names and locations are confidential."
+      }
+    },
+    "projects": {
+      "title": "Selected projects",
+      "yres": {
+        "title": "YRES, building energy audit platform",
+        "text": "Web platform that replaces the large Excel workbook used for building energy audits. Includes a calculation engine based on EN ISO 13790, building and audit records, models for lighting, HVAC and solar PV, energy-saving measures and PDF reports with financial analysis."
+      },
+      "monitoring": {
+        "title": "Smart Monitoring, hydropower equipment monitoring",
+        "text": "Real-time monitoring of turbines, generators and transformers at hydropower plants. Calculates efficiency indicators, warns when readings are abnormal, and shows live charts and a map of facilities."
+      },
+      "hisobkit": {
+        "title": "HisobKit, personal finance app",
+        "text": "Mobile app that works fully offline and keeps data in an encrypted local database. Supports biometric lock, accounts in several currencies, budgets, debt tracking, and PDF and Excel reports."
+      },
+      "bot": {
+        "title": "media-downloader-bot, Telegram bot",
+        "text": "Downloads video and audio from YouTube, Instagram and TikTok. Has a job queue for downloads, usage statistics, broadcast messages and admin roles."
+      },
+      "hackathon": {
+        "title": "Patient management system, 1st place at a health-tech hackathon",
+        "text": "Web application with separate views for doctors and administrators, patient registration and patient records."
+      }
+    },
+    "education": {
+      "title": "Education",
+      "phd": {
+        "title": "PhD research, specialty 05.05.01",
+        "period": "in progress",
+        "note": "Power engineering"
+      },
+      "master": {
+        "title": "Master's degree, Power Supply",
+        "period": "2023–2025",
+        "note": "TIIAME National Research University, Tashkent"
+      },
+      "bachelor": {
+        "title": "Bachelor's degree, Power Engineering (hydropower)",
+        "period": "2019–2023",
+        "note": "Fergana Polytechnic Institute (now FDTU), Fergana"
+      }
+    },
+    "certificates": {
+      "title": "Certificates",
+      "buildings": {
+        "title": "Energy auditor, buildings, No. EAB-250001264",
+        "date": "2025",
+        "note": "National Agency for Energy Efficiency and Uzenergoinspeksiya"
+      },
+      "industry": {
+        "title": "Energy auditor, industry, No. EAS-250000060",
+        "date": "2025",
+        "note": "National Agency for Energy Efficiency and Uzenergoinspeksiya"
+      },
+      "advanced": {
+        "title": "Energy Expert Advanced Course",
+        "date": "August 2025",
+        "note": "Ajou University in Tashkent"
+      },
+      "basic": {
+        "title": "Energy Expert Basic Course",
+        "date": "July 2025",
+        "note": "Ajou University in Tashkent"
+      }
+    },
+    "research": {
+      "title": "Research and publications",
+      "text": "Research topics are modelling of distribution networks, voltage unbalance and prediction of transformer thermal state."
+    },
+    "skills": {
+      "title": "Skills",
+      "dev": {
+        "label": "Development",
+        "items": "JavaScript, TypeScript, React, Node.js, Express, Hono, Python, Dart/Flutter, Tailwind CSS, REST API, Telegram Bot API"
+      },
+      "databases": {
+        "label": "Databases",
+        "items": "PostgreSQL, MySQL, MongoDB"
+      },
+      "energy": {
+        "label": "Energy audit",
+        "items": "inspection reports, thermography, energy-balance calculation, energy-saving recommendations"
+      },
+      "power": {
+        "label": "Power engineering",
+        "items": "distribution network modelling, voltage unbalance analysis"
+      },
+      "data": {
+        "label": "Data analysis",
+        "items": "Python, Pandas, SQL, data cleaning and visualisation"
+      }
+    }
+  },
+  "auth": {
+    "title": "Sign in",
+    "lead": "Use one of the services below, or your email and password.",
+    "leadEmail": "Use your email and password.",
+    "signin": "Sign in",
+    "register": "Create account",
+    "google": "Continue with Google",
+    "github": "GitHub",
+    "telegram": "Telegram",
+    "or": "or",
+    "tabs": {
+      "label": "Sign in or register",
+      "signin": "Sign in",
+      "register": "Register"
+    },
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "password": "Password",
+      "newPassword": "New password",
+      "repeat": "Repeat password"
+    },
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "passwordHint": "At least 8 characters.",
+    "consent": "I have read and accept the {privacy}.",
+    "privacyLink": "privacy policy",
+    "privacyNote": "What the site stores is described in the {privacy}.",
+    "forgotLink": "Forgot your password?",
+    "back": "Back to sign in",
+    "verified": "Your email is confirmed.",
+    "panel": {
+      "badge": "Three-phase current",
+      "title": "Your account on saidmurod.com",
+      "text": "You can read the site and the blog without an account. If you create one, you can delete it yourself at any time."
+    },
+    "tg": {
+      "title": "Confirm in Telegram",
+      "text": "In the bot, press Start and then “Confirm sign-in”. This page will then continue by itself.",
+      "code": "The bot's message must show the same code:",
+      "open": "Open Telegram",
+      "cancel": "Cancel",
+      "waiting": "Waiting for confirmation",
+      "expired": "The time to confirm has run out. Press the Telegram button again."
+    },
+    "forgot": {
+      "title": "Reset password",
+      "lead": "Enter the email you registered with. We will send a link for setting a new password.",
+      "submit": "Send link",
+      "sent": "If this email is registered, a link has been sent to it. If you don't see the message, check your spam folder."
+    },
+    "reset": {
+      "title": "New password",
+      "submit": "Save password",
+      "done": "Your new password is saved."
+    },
+    "errors": {
+      "required": "Fill in this field.",
+      "email": "Enter the full email address, for example name@mail.com.",
+      "mismatch": "The passwords do not match.",
+      "consent": "To create an account, accept the privacy policy.",
+      "bad_request": "Check the details you entered.",
+      "bad_credentials": "Wrong email or password.",
+      "email_taken": "An account with this email already exists. Sign in or reset the password.",
+      "weak_password": "The password must be at least 8 characters.",
+      "too_many": "Too many attempts. Try again a little later.",
+      "bad_token": "The link has expired or was already used. Request a new one on the sign-in page.",
+      "blocked": "This account is blocked. If you have questions, write to info@saidmurod.com.",
+      "expired": "The time has run out. Start again.",
+      "not_configured": "This sign-in method is not available right now. Choose another one.",
+      "unauthorized": "No sign-in session was found. Sign in again. If this repeats, check that your browser allows cookies.",
+      "network": "Could not reach the server. Check your connection and try again.",
+      "server": "The server could not complete the request. Try again in a moment."
+    },
+    "redirectErrors": {
+      "state": "The sign-in took too long. Try again.",
+      "google": "Google did not confirm the sign-in. Try again or choose another method.",
+      "github": "GitHub did not confirm the sign-in. Try again or choose another method.",
+      "blocked": "This account is blocked. If you have questions, write to info@saidmurod.com.",
+      "not_configured": "This sign-in method is not available right now. Choose another one.",
+      "verify": "The confirmation link has expired or was already used."
+    }
+  },
+  "account": {
+    "title": "My account",
+    "loading": "Loading your account",
+    "retry": "Try again",
+    "noEmail": "No email address",
+    "verified": "Confirmed",
+    "unverified": "Not confirmed",
+    "unverifiedHint": "Open the link in the message we sent to this address. If you don't see it, check your spam folder.",
+    "methods": {
+      "title": "Sign-in methods",
+      "google": "Google",
+      "github": "GitHub",
+      "telegram": "Telegram",
+      "password": "Email and password"
+    },
+    "signOut": "Sign out",
+    "signOutText": "You will be signed out in this browser only. Other devices stay signed in.",
+    "delete": "Delete account",
+    "deleteText": "Your name, email, sign-in methods and all sessions will be deleted. This cannot be undone.",
+    "deleted": "Your account has been deleted.",
+    "deleteDialog": {
+      "title": "Delete your account?",
+      "text": "The account and its data will be deleted permanently and cannot be restored.",
+      "confirm": "Delete",
+      "cancel": "Cancel"
+    }
+  },
+  "privacy": {
+    "link": "Privacy policy",
+    "title": "Privacy policy",
+    "updated": "Last updated: 22 December 2026",
+    "intro": "This page explains what saidmurod.com stores, why it is needed and how to delete it. You can read the site without an account.",
+    "stored": {
+      "title": "What is stored",
+      "text": "If you create an account or write through the contact form, the following is stored:",
+      "profile": "Your name, email address and the link to your profile picture, if Google or GitHub provides one.",
+      "password": "If you register with a password, a hash of it, not the password itself.",
+      "provider": "The ID of your Google or GitHub account, used to recognise you next time.",
+      "telegram": "If you sign in with Telegram, your Telegram ID and the name you use there. The device, browser and approximate place (city, country) are also kept temporarily so that you can recognise the request in the bot.",
+      "session": "Your sign-in session, which lasts 30 days. The IP address and the email entered are also kept temporarily to limit repeated attempts.",
+      "contact": "The name, email and message sent through the contact form."
+    },
+    "why": {
+      "title": "Why it is needed",
+      "text": "The data is used to sign you in, confirm your email, reset your password, reply to your message and protect the account from other people."
+    },
+    "notStored": {
+      "title": "What is not collected",
+      "text": "Your phone number is not requested or stored, including when you sign in with Telegram. Google, GitHub and Telegram do not share your password with the site."
+    },
+    "services": {
+      "title": "Services involved",
+      "text": "The site relies on these services:",
+      "cloudflare": "Cloudflare hosts the site, the server and the database.",
+      "resend": "Resend sends the confirmation, password reset and reply emails.",
+      "providers": "Google, GitHub or Telegram, only if you choose to sign in with them."
+    },
+    "browser": {
+      "title": "In your browser",
+      "text": "When you sign in, a session cookie is set. The chosen language, the light or dark theme and a note that you are signed in are also kept in the browser itself."
+    },
+    "delete": {
+      "title": "How to delete your account",
+      "text": "Open the account page and press “Delete account”. Your name, email, sign-in methods and sessions are deleted right away. To have a contact form message deleted, write to the address below.",
+      "link": "Open the account page"
+    },
+    "contact": {
+      "title": "Questions",
+      "text": "Write to this address with any question about your data:"
+    }
+  },
   "seo": {
+    "login": {
+      "title": "Sign in",
+      "description": "Sign in or create an account on saidmurod.com."
+    },
+    "account": {
+      "title": "My account",
+      "description": "Your account details on saidmurod.com."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "description": "What saidmurod.com stores, why it is needed and how to delete your account."
+    },
+    "cv": {
+      "title": "CV",
+      "description": "CV of Saidmurod Hamdam: software development, energy audit, projects, education, certificates and publications. PDF available."
+    },
     "blog": {"title": "Blog", "description": "Saidmurod Hamdam's blog: articles on energy, technology and personal growth (in Uzbek)."},
     "home": {
       "title": "Saidmurod Hamdam | Full-stack developer and energy auditor",

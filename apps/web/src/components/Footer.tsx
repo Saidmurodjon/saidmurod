@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useLocale } from "../i18n/LocaleContext";
 
 // Static on purpose: this is site-wide chrome shown on every single page
@@ -22,7 +23,7 @@ const RESEARCH_LINKS = [
 ];
 
 export function Footer() {
-  const { t } = useLocale();
+  const { t, linkLocale } = useLocale();
 
   return (
     <footer className="border-t border-line-soft py-11">
@@ -56,7 +57,12 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <p className="mt-9 border-t border-line-soft pt-5 text-xs text-muted">{t("footer.copyright")}</p>
+        <div className="mt-9 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-line-soft pt-3 text-xs text-muted">
+          <p>{t("footer.copyright")}</p>
+          <Link to={`/${linkLocale}/privacy`} className="inline-flex min-h-11 items-center hover:text-accent">
+            {t("privacy.link")}
+          </Link>
+        </div>
       </div>
     </footer>
   );

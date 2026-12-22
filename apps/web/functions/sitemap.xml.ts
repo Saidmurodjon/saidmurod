@@ -9,7 +9,9 @@ const PAGES: [path: string, priority: string][] = [
   ["", "1.0"],
   ["/research", "0.7"],
   ["/about", "0.6"],
+  ["/cv", "0.6"],
   ["/contact", "0.6"],
+  ["/privacy", "0.3"],
 ];
 
 function staticEntries(): string[] {

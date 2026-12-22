@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { Download } from "lucide-react";
+import { cvPdfPath } from "../components/cv/cvData";
 import { PageShell } from "../components/PageShell";
 import { Seo } from "../components/Seo";
 import { useLocale } from "../i18n/LocaleContext";
@@ -29,6 +31,15 @@ export function About() {
         <h1 className="mt-3 text-4xl font-medium tracking-tight text-ink sm:text-5xl">{t("about.title")}</h1>
         <p className="prose-justify mt-3 text-sm text-muted">{t("about.fullName")}</p>
         <p className="mt-6 prose-justify max-w-2xl text-lg leading-relaxed text-muted">{t("about.bio")}</p>
+        {/* Bosh sahifadagi ikkinchi darajali tugma ko'rinishi: bu sahifada asosiy narsa matn, yuklash emas. */}
+        <a
+          href={cvPdfPath(locale)}
+          download
+          className="mb-10 mt-6 inline-flex items-center gap-2 rounded-full border border-[var(--pill-secondary-border)] bg-[var(--pill-secondary-bg)] px-6 py-3 font-medium text-ink no-underline transition-colors hover:border-accent"
+        >
+          <Download aria-hidden="true" className="h-4 w-4" />
+          {t("cv.aboutDownload")}
+        </a>
 
         <Section title={t("about.skills.title")}>
           <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
