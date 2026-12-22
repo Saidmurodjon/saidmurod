@@ -31,15 +31,15 @@ async function seed() {
           titleUz: "Full-stack dasturchi",
           titleEn: "Full-stack developer",
           titleRu: "Full-stack разработчик",
-          shortDescriptionUz: "Node.js, React, TypeScript va Python asosida veb-ilovalar, Telegram botlar va mobil yechimlar.",
-          shortDescriptionEn: "Web apps, Telegram bots and mobile solutions built with Node.js, React, TypeScript and Python.",
-          shortDescriptionRu: "Веб-приложения, Telegram-боты и мобильные решения на Node.js, React, TypeScript и Python.",
+          shortDescriptionUz: "Node.js, React, TypeScript va Python'da veb-ilovalar, Telegram botlar va mobil ilovalar.",
+          shortDescriptionEn: "Web apps, Telegram bots and mobile apps in Node.js, React, TypeScript and Python.",
+          shortDescriptionRu: "Веб-приложения, Telegram-боты и мобильные приложения на Node.js, React, TypeScript и Python.",
           detailIntroUz:
-            "Veb-ilovalar, Telegram botlar va mobil yechimlar yarataman — video yuklovchi botdan tortib davlat xizmati backendlari va hackathon loyihalarigacha.",
+            "Veb-ilovalar, Telegram botlar va mobil ilovalar yozaman. Qilgan ishlarim orasida video yuklovchi bot, davlat xizmatlari uchun backend va hackathon loyihalari bor.",
           detailIntroEn:
-            "I build web applications, Telegram bots and mobile solutions — from a video-downloading bot to government-service backends and hackathon projects.",
+            "I write web apps, Telegram bots and mobile apps. My work includes a video-downloading bot, backends for government services and hackathon projects.",
           detailIntroRu:
-            "Создаю веб-приложения, Telegram-ботов и мобильные решения — от бота для скачивания видео до бэкендов госуслуг и хакатон-проектов.",
+            "Пишу веб-приложения, Telegram-ботов и мобильные приложения. Среди моих работ бот для скачивания видео, бэкенды для госуслуг и проекты с хакатонов.",
           skillsLabelUz: "Ko'nikmalar",
           skillsLabelEn: "Skills",
           skillsLabelRu: "Навыки",
@@ -59,11 +59,11 @@ async function seed() {
           shortDescriptionEn: "Energy inspections, thermography and energy-balance calculations for buildings and industrial plants.",
           shortDescriptionRu: "Энергетические обследования, термография и расчёт энергобаланса зданий и промышленных предприятий.",
           detailIntroUz:
-            "Bino va sanoat korxonalari uchun to'liq tsiklli energo audit: tekshiruv hisobotlari, termografiya va sertifikatlangan metodologiyaga asoslangan energiya tejash tavsiyalari.",
+            "Bino va sanoat korxonalarida energo audit o'tkazaman: obyektni ko'rikdan o'tkazaman, termografiya qilaman, energiya balansini hisoblayman va tejash choralari yozilgan hisobot topshiraman.",
           detailIntroEn:
-            "Full-cycle energy audits for buildings and industrial plants: inspection reports, thermography, and energy-saving recommendations backed by a certified methodology.",
+            "I audit buildings and industrial plants: I inspect the site, do the thermography, calculate the energy balance and deliver a report with energy-saving measures.",
           detailIntroRu:
-            "Полный цикл энергоаудита зданий и промышленных предприятий: отчёты обследования, термография и рекомендации по энергосбережению на основе сертифицированной методологии.",
+            "Провожу энергоаудит зданий и промышленных предприятий: обследую объект, делаю термографию, считаю энергобаланс и сдаю отчёт с мерами по экономии энергии.",
           skillsLabelUz: "Xizmatlar",
           skillsLabelEn: "Services",
           skillsLabelRu: "Услуги",
@@ -71,11 +71,11 @@ async function seed() {
           skillsEn: ["Energy inspection & audit report", "Energy-saving recommendations", "Thermography", "Energy-balance calculation"],
           skillsRu: ["Энергетическое обследование и отчёт", "Рекомендации по энергосбережению", "Термография", "Расчёт энергобаланса"],
           noteUz:
-            "Audit qilingan obyektlarning aksariyati strategik ahamiyatga ega bo'lgani sababli ularning nomi va manzili maxfiy saqlanadi; namunaviy holatlar (case study) anonimlashtirilgan shaklda taqdim etiladi.",
+            "Audit qilingan obyektlarning ko'pi strategik ahamiyatga ega, shuning uchun nomi va manzilini oshkor qilmayman.",
           noteEn:
-            "Most audited facilities are strategic sites, so names and locations are kept confidential; case studies are shown in anonymised form.",
+            "Most of the sites I have audited are strategic, so I don't disclose their names or locations.",
           noteRu:
-            "Большинство обследованных объектов имеют стратегическое значение, поэтому их названия и адреса не разглашаются; конкретные примеры представлены в обезличенном виде.",
+            "Большинство обследованных объектов стратегические, поэтому их названия и адреса я не разглашаю.",
           status: "published",
           sortOrder: 2,
         },
@@ -89,11 +89,11 @@ async function seed() {
           shortDescriptionEn: "Research on voltage unbalance and transformer thermal behaviour in electrical distribution networks.",
           shortDescriptionRu: "Исследования несимметрии напряжения и теплового состояния трансформаторов в электрических сетях.",
           detailIntroUz:
-            "Ilmiy faoliyatim elektr energetikasi va amaliy sun'iy intellekt kesishmasida: elektr tarmoqlarida kuchlanish nomutanosibligini modellashtirish va transformatorlarning issiqlik holatini bashorat qilish.",
+            "Elektr tarmoqlaridagi kuchlanish nomutanosibligini modellashtiraman va transformatorlarning issiqlik holatini sun'iy intellekt usullari bilan bashorat qilaman.",
           detailIntroEn:
-            "My research sits at the intersection of power engineering and applied AI: modelling voltage unbalance and predicting transformer thermal behaviour in electrical distribution networks.",
+            "I model voltage unbalance in distribution networks and use AI methods to predict how transformers heat up.",
           detailIntroRu:
-            "Мои исследования — на стыке электроэнергетики и прикладного ИИ: моделирование несимметрии напряжения и прогнозирование теплового состояния трансформаторов в распределительных сетях.",
+            "Моделирую несимметрию напряжения в распределительных сетях и прогнозирую нагрев трансформаторов методами искусственного интеллекта.",
           ctaLabelUz: "To'liq ilmiy profilni ko'rish",
           ctaLabelEn: "View full research profile",
           ctaLabelRu: "Смотреть полный научный профиль",
@@ -111,20 +111,17 @@ async function seed() {
           shortDescriptionEn: "Cleaning, analysing and visualising data with Python, Pandas and SQL.",
           shortDescriptionRu: "Очистка, анализ и визуализация данных с помощью Python, Pandas и SQL.",
           detailIntroUz:
-            "Mohir Dev'ning Data Science va Sun'iy Intellekt dasturi orqali tayyorgarlik: Python asoslari, ma'lumotlarga ishlov berish, SQL/PostgreSQL, vizualizatsiya va machine learning.",
+            "Mohir Dev'ning Data Science va sun'iy intellekt dasturida o'qiganman: Python, ma'lumotlarga ishlov berish, SQL va PostgreSQL, vizualizatsiya, machine learning.",
           detailIntroEn:
-            "Trained through Mohir Dev's Data Science & AI programme: Python fundamentals, data wrangling, SQL/PostgreSQL, visualisation, and machine learning.",
+            "I trained in Mohir Dev's Data Science and AI programme: Python, data wrangling, SQL and PostgreSQL, visualisation and machine learning.",
           detailIntroRu:
-            "Подготовка по программе Data Science и ИИ от Mohir Dev: основы Python, работа с данными, SQL/PostgreSQL, визуализация и машинное обучение.",
+            "Учился по программе Mohir Dev «Data Science и ИИ»: Python, обработка данных, SQL и PostgreSQL, визуализация, машинное обучение.",
           skillsLabelUz: "Ko'nikmalar",
           skillsLabelEn: "Skills",
           skillsLabelRu: "Навыки",
           skillsUz: ["Python", "Ma'lumotlar tahlili", "SQL / PostgreSQL", "Vizualizatsiya", "Machine learning", "Deep learning asoslari"],
           skillsEn: ["Python", "Data analysis", "SQL / PostgreSQL", "Data visualisation", "Machine learning", "Deep learning basics"],
           skillsRu: ["Python", "Анализ данных", "SQL / PostgreSQL", "Визуализация", "Machine learning", "Основы Deep learning"],
-          noteUz: "Dasturdagi 5 ta amaliy loyihadan 2 tasi tugallangan va quyida portfolioda ko'rsatilgan; qolganlari jarayonda.",
-          noteEn: "2 of 5 practice projects from the programme are complete and shown in the portfolio below; the rest are in progress.",
-          noteRu: "2 из 5 практических проектов программы завершены и показаны в портфолио ниже; остальные в процессе.",
           status: "published",
           sortOrder: 4,
         },
@@ -199,9 +196,9 @@ async function seed() {
       .insert(researchProfile)
       .values([
         {
-          introUz: "Ilmiy faoliyatim elektr energetikasi va amaliy sun'iy intellekt kesishmasida bo'lib, tarmoqlar barqarorligiga qaratilgan.",
-          introEn: "My research sits at the intersection of electrical power engineering and applied AI, focused on the reliability of distribution networks.",
-          introRu: "Мои исследования — на стыке электроэнергетики и прикладного ИИ, сфокусированы на надёжности распределительных сетей.",
+          introUz: "Elektr taqsimlash tarmoqlarining ishonchliligini o'rganaman: kuchlanish nomutanosibligi, transformatorlarning qizishi va ularni sun'iy intellekt yordamida oldindan aniqlash.",
+          introEn: "I study the reliability of electrical distribution networks: voltage unbalance, transformer heating, and how to predict both with AI.",
+          introRu: "Изучаю надёжность распределительных электросетей: несимметрию напряжения, нагрев трансформаторов и их прогнозирование с помощью ИИ.",
         },
       ])
       .onConflictDoNothing();
@@ -255,9 +252,9 @@ async function seed() {
           labelUz: "Bakalavr",
           labelEn: "Bachelor's",
           labelRu: "Бакалавриат",
-          descriptionUz: "Bakalavr — Farg'ona politexnika instituti (hozirgi FDTU), «Energetika (gidroenergetika)», Muhandis-energetik, 2023-yil 1-iyul, Farg'ona",
-          descriptionEn: "Bachelor's — Fergana Polytechnic Institute (now FDTU), “Power Engineering (hydro power engineering)”, Energy Engineer, 1 July 2023, Fergana",
-          descriptionRu: "Бакалавр — Ферганский политехнический институт (ныне FDTU), «Энергетика (гидроэнергетика)», инженер-энергетик, 1 июля 2023, Фергана",
+          descriptionUz: "Bakalavr. Farg'ona politexnika instituti (hozirgi FDTU), «Energetika (gidroenergetika)», muhandis-energetik, 2023-yil 1-iyul, Farg'ona",
+          descriptionEn: "Bachelor's degree. Fergana Polytechnic Institute (now FDTU), “Power Engineering (hydro power engineering)”, Energy Engineer, 1 July 2023, Fergana",
+          descriptionRu: "Бакалавр. Ферганский политехнический институт (ныне FDTU), «Энергетика (гидроэнергетика)», инженер-энергетик, 1 июля 2023, Фергана",
           year: "2023",
           ongoing: false,
           status: "published",
@@ -269,11 +266,11 @@ async function seed() {
           labelEn: "Master's",
           labelRu: "Магистратура",
           descriptionUz:
-            "Magistr — «TIIAME» Milliy tadqiqot universiteti, «Elektr ta'minoti (tarmoqlar bo'yicha)», Muhandis-energetik, 2025-yil 20-iyun, Toshkent",
+            "Magistr. «TIIAME» Milliy tadqiqot universiteti, «Elektr ta'minoti (tarmoqlar bo'yicha)», muhandis-energetik, 2025-yil 20-iyun, Toshkent",
           descriptionEn:
-            "Master's — “TIIAME” National Research University, “Power supply (by networks)”, Power Engineer, 20 June 2025, Tashkent",
+            "Master's degree. “TIIAME” National Research University, “Power supply (by networks)”, Power Engineer, 20 June 2025, Tashkent",
           descriptionRu:
-            "Магистр — Национальный исследовательский университет «TIIAME», «Электроснабжение (по сетям)», инженер-энергетик, 20 июня 2025, Ташкент",
+            "Магистр. Национальный исследовательский университет «TIIAME», «Электроснабжение (по сетям)», инженер-энергетик, 20 июня 2025, Ташкент",
           year: "2025",
           ongoing: false,
           status: "published",
@@ -284,9 +281,9 @@ async function seed() {
           labelUz: "PhD izlanuvchisi",
           labelEn: "PhD candidate",
           labelRu: "Соискатель PhD",
-          descriptionUz: "PhD izlanuvchisi — 05.05.01 ixtisosligi bo'yicha (davom etmoqda)",
-          descriptionEn: "PhD candidate — specialty 05.05.01 (in progress)",
-          descriptionRu: "Соискатель PhD — специальность 05.05.01 (в процессе)",
+          descriptionUz: "PhD izlanuvchisi, 05.05.01 ixtisosligi (davom etmoqda)",
+          descriptionEn: "PhD candidate, specialty 05.05.01 (in progress)",
+          descriptionRu: "Соискатель PhD, специальность 05.05.01 (в процессе)",
           year: null,
           ongoing: true,
           status: "published",

@@ -103,6 +103,14 @@ body {
   color: var(--ink);
 }
 
+/* Oqib o'qiladigan matn (abzats) ikki chetga tekislanadi. Tor ekranda so'zlar
+   orasi ochilib ketmasligi uchun bo'g'in ko'chirish yoqilgan (brauzer lug'ati bor
+   tillarda ishlaydi). Sarlavha, tugma va qisqa yorliqlarga qo'yilmaydi. */
+.prose-justify {
+  text-align: justify;
+  hyphens: auto;
+}
+
 @keyframes fadeUp {
   from {
     opacity: 0;

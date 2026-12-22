@@ -32,14 +32,14 @@ function StaticFallback({ professionKey, slug }: { professionKey: ProfessionKey;
 
   return (
     <div className="mx-auto max-w-[860px] px-5 py-16 sm:px-8 sm:py-20">
-      <Seo title={title} description={`${title} ${t("seo.professions.descriptionSuffix")}`} path={`/professions/${slug}`} />
+      <Seo title={title} description={`${title}. ${t("seo.professions.descriptionSuffix")}`} path={`/professions/${slug}`} />
       <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-bg-raised shadow-[var(--shadow)]">
         <svg viewBox="0 0 24 24" className="h-6 w-6 stroke-accent fill-none" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
           {professionIconPath(icon[professionKey])}
         </svg>
       </div>
       <h1 className="text-4xl font-medium tracking-tight text-ink sm:text-5xl">{title}</h1>
-      <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{t(`professionPages.${professionKey}.intro`)}</p>
+      <p className="mt-5 prose-justify max-w-2xl text-lg leading-relaxed text-muted">{t(`professionPages.${professionKey}.intro`)}</p>
 
       {professionKey !== "researcher" && skills.length > 0 && (
         <div className="mt-9 flex flex-wrap gap-2">
@@ -52,7 +52,7 @@ function StaticFallback({ professionKey, slug }: { professionKey: ProfessionKey;
       )}
 
       {professionKey === "energyAudit" && (
-        <p className="mt-6 max-w-2xl rounded-2xl bg-bg-raised p-4 text-sm leading-relaxed text-muted">{t("professionPages.energyAudit.note")}</p>
+        <p className="prose-justify mt-6 max-w-2xl rounded-2xl bg-bg-raised p-4 text-sm leading-relaxed text-muted">{t("professionPages.energyAudit.note")}</p>
       )}
 
       {professionKey === "researcher" && (
@@ -92,7 +92,7 @@ export function ProfessionPage({ slug }: { slug: string }) {
       <div className="mx-auto max-w-[860px] px-5 py-16 sm:px-8 sm:py-20">
         <Seo
           title={profession.title}
-          description={`${profession.title} ${t("seo.professions.descriptionSuffix")}`}
+          description={`${profession.title}. ${t("seo.professions.descriptionSuffix")}`}
           path={`/professions/${profession.slug}`}
         />
         <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-bg-raised shadow-[var(--shadow)]">
@@ -101,7 +101,7 @@ export function ProfessionPage({ slug }: { slug: string }) {
           </svg>
         </div>
         <h1 className="text-4xl font-medium tracking-tight text-ink sm:text-5xl">{profession.title}</h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{profession.detailIntro}</p>
+        <p className="mt-5 prose-justify max-w-2xl text-lg leading-relaxed text-muted">{profession.detailIntro}</p>
 
         {profession.skillsLabel && profession.skills.length > 0 && (
           <div className="mt-9 flex flex-wrap gap-2">
@@ -114,7 +114,7 @@ export function ProfessionPage({ slug }: { slug: string }) {
         )}
 
         {profession.note && (
-          <p className="mt-6 max-w-2xl rounded-2xl bg-bg-raised p-4 text-sm leading-relaxed text-muted">{profession.note}</p>
+          <p className="prose-justify mt-6 max-w-2xl rounded-2xl bg-bg-raised p-4 text-sm leading-relaxed text-muted">{profession.note}</p>
         )}
 
         {profession.ctaLabel && profession.ctaPath && (

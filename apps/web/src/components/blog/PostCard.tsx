@@ -38,7 +38,7 @@ export function PostCard({ post, headingLevel = 2 }: { post: BlogPostSummary; he
           {post.views > 0 && <span>{t("blog.views").replace("{n}", String(post.views))}</span>}
         </div>
         <Heading className="mt-2.5 text-lg font-medium leading-snug text-ink [overflow-wrap:anywhere] sm:text-xl">{post.title}</Heading>
-        <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted [overflow-wrap:anywhere]">{post.excerpt}</p>
+        <p className="prose-justify mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted [overflow-wrap:anywhere]">{post.excerpt}</p>
       </div>
     </Link>
   );

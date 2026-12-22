@@ -20,7 +20,7 @@ export function Hero() {
             Saidmurod Hamdam
           </h1>
           <p
-            className="text-lg leading-relaxed text-muted [&_strong]:font-semibold [&_strong]:text-ink"
+            className="prose-justify text-lg leading-relaxed text-muted [&_strong]:font-semibold [&_strong]:text-ink"
             dangerouslySetInnerHTML={{ __html: t("hero.lede") }}
           />
           <div className="mt-2 flex flex-wrap gap-3.5">

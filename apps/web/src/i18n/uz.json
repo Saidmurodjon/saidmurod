@@ -9,7 +9,7 @@
   },
   "hero": {
     "eyebrow": "Energetika · Dasturlash · Tadqiqot · Data Science",
-    "lede": "<strong>Full-stack dasturchi</strong> va <strong>energiya auditori</strong> — elektr tarmoqlari barqarorligi bo'yicha tadqiqot olib boraman va ma'lumotlar tahlili yordamida dasturlashni energetika bilan bir tizimda birlashtiraman.",
+    "lede": "Men <strong>full-stack dasturchi</strong> va <strong>energiya auditoriman</strong>. Elektr tarmoqlaridagi kuchlanish muammolarini tadqiq qilaman, energetika uchun dasturlar yozaman.",
     "ctaContact": "Bog'lanish"
   },
   "stats": {
@@ -23,7 +23,7 @@
     "details": "Batafsil",
     "developer": {
       "title": "Full-stack dasturchi",
-      "desc": "Node.js, React, TypeScript va Python asosida veb-ilovalar, Telegram botlar va mobil yechimlar."
+      "desc": "Node.js, React, TypeScript va Python'da veb-ilovalar, Telegram botlar va mobil ilovalar."
     },
     "energyAudit": {
       "title": "Energiya auditori",
@@ -40,28 +40,28 @@
   },
   "professionPages": {
     "developer": {
-      "intro": "Veb-ilovalar, Telegram botlar va mobil yechimlar yarataman — video yuklovchi botdan tortib davlat xizmati backendlari va hackathon loyihalarigacha.",
+      "intro": "Veb-ilovalar, Telegram botlar va mobil ilovalar yozaman. Qilgan ishlarim orasida video yuklovchi bot, davlat xizmatlari uchun backend va hackathon loyihalari bor.",
       "skills": "JavaScript/TypeScript|Node.js|Express|React|Tailwind CSS|Bootstrap|MongoDB|MySQL|REST API|Python|Dart/Flutter|Telegraf"
     },
     "energyAudit": {
-      "intro": "Bino va sanoat korxonalari uchun to'liq tsiklli energo audit: tekshiruv hisobotlari, termografiya va sertifikatlangan metodologiyaga asoslangan energiya tejash tavsiyalari.",
+      "intro": "Bino va sanoat korxonalarida energo audit o'tkazaman: obyektni ko'rikdan o'tkazaman, termografiya qilaman, energiya balansini hisoblayman va tejash choralari yozilgan hisobot topshiraman.",
       "services": "Energetik tekshiruv va audit hisoboti|Energiya tejash bo'yicha tavsiyalar|Termografiya|Energiya balansi hisob-kitobi",
-      "note": "Audit qilingan obyektlarning aksariyati strategik ahamiyatga ega bo'lgani sababli ularning nomi va manzili maxfiy saqlanadi; namunaviy holatlar (case study) anonimlashtirilgan shaklda taqdim etiladi."
+      "note": "Audit qilingan obyektlarning ko'pi strategik ahamiyatga ega, shuning uchun nomi va manzilini oshkor qilmayman."
     },
     "researcher": {
-      "intro": "Ilmiy faoliyatim elektr energetikasi va amaliy sun'iy intellekt kesishmasida: elektr tarmoqlarida kuchlanish nomutanosibligini modellashtirish va transformatorlarning issiqlik holatini bashorat qilish.",
+      "intro": "Elektr tarmoqlaridagi kuchlanish nomutanosibligini modellashtiraman va transformatorlarning issiqlik holatini sun'iy intellekt usullari bilan bashorat qilaman.",
       "cta": "To'liq ilmiy profilni ko'rish"
     },
     "dataScience": {
-      "intro": "Mohir Dev'ning Data Science va Sun'iy Intellekt dasturi orqali tayyorgarlik: Python asoslari, ma'lumotlarga ishlov berish, SQL/PostgreSQL, vizualizatsiya va machine learning.",
+      "intro": "Mohir Dev'ning Data Science va sun'iy intellekt dasturida o'qiganman: Python, ma'lumotlarga ishlov berish, SQL va PostgreSQL, vizualizatsiya, machine learning.",
       "skills": "Python|Ma'lumotlar tahlili|SQL / PostgreSQL|Vizualizatsiya|Machine learning|Deep learning asoslari"
     }
   },
   "about": {
     "title": "Men haqimda",
     "role": "Full-stack dasturchi · Energiya auditori · Elektr energetikasi tadqiqotchisi",
-    "fullName": "To'liq ismi: Xamdamov Saidmurodjon Elmurod o'g'li — ba'zan Khamdamov, Saidmurodjon Xamdamov, Elmurodjon o'g'li yoki Saidmurod Hamdam nomi bilan ham qidiriladi.",
-    "bio": "Saidmurod Hamdam kamdan-kam uchraydigan ikki sohani birlashtiradi: dasturiy injiniring va elektr energetikasi. 5+ yildan beri veb-ilovalar, Telegram botlar va mobil yechimlar yaratib kelgan, so'nggi 2+ yilda esa O'zbekiston bo'ylab 100 dan ortiq bino va sanoat obyektida energo audit o'tkazgan. Ilmiy faoliyati elektr tarmoqlaridagi kuchlanish barqarorligi va transformatorlarning issiqlik holatiga qaratilgan.",
+    "fullName": "To'liq ismim: Xamdamov Saidmurodjon Elmurod o'g'li. Hujjat va maqolalarda Khamdamov yoki Saidmurodjon Xamdamov deb ham yoziladi.",
+    "bio": "Dasturlash bilan 5 yildan ortiq, energo audit bilan 2 yildan ortiq shug'ullanaman. Shu vaqt ichida veb-ilovalar, Telegram botlar va mobil ilovalar yozdim, O'zbekiston bo'ylab 70 dan ortiq bino va sanoat obyektida audit o'tkazdim. Tadqiqotlarim elektr tarmoqlaridagi kuchlanish barqarorligi va transformatorlarning issiqlik holatiga bag'ishlangan.",
     "skills": {
       "title": "Ko'nikmalar",
       "dev": "Dasturlash: JavaScript/TypeScript, Node.js, Express, React, Python, SQL, MongoDB, Tailwind CSS, Telegram Bot API",
@@ -71,28 +71,28 @@
     },
     "timeline": {
       "title": "Yo'l",
-      "item1": "2023 — Farg'ona politexnika institutida (hozirgi FDTU) energetika bo'yicha bakalavr darajasi",
-      "item2": "2023–2026 — 70+ shaxsiy va mijoz loyihalarida full-stack dasturlash",
-      "item3": "2025 — TIIAME Milliy tadqiqot universitetida magistratura (Elektr ta'minoti); energo audit sertifikatlari",
-      "item4": "2024–2025 — Elektr tarmoqlaridagi assimetriya va transformator issiqlik modellashtirilishi bo'yicha ilk ilmiy nashrlar"
+      "item1": "2023: Farg'ona politexnika instituti (hozirgi FDTU), energetika bo'yicha bakalavr",
+      "item2": "2023–2026: 70 dan ortiq shaxsiy va mijoz loyihasida full-stack dasturlash",
+      "item3": "2025: TIIAME Milliy tadqiqot universiteti, elektr ta'minoti bo'yicha magistr; energo audit sertifikatlari",
+      "item4": "2024–2025: elektr tarmoqlaridagi assimetriya va transformatorlarning issiqlik modeli haqida ilk ilmiy maqolalar"
     },
     "education": {
       "title": "Ta'lim",
-      "bachelor": "Bakalavr — Farg'ona politexnika instituti (hozirgi FDTU), «Energetika (gidroenergetika)», Muhandis-energetik, 2023-yil 1-iyul, Farg'ona",
-      "master": "Magistr — «TIIAME» Milliy tadqiqot universiteti, «Elektr ta'minoti (tarmoqlar bo'yicha)», Muhandis-energetik, 2025-yil 20-iyun, Toshkent",
-      "phd": "PhD izlanuvchisi — 05.05.01 ixtisosligi bo'yicha (davom etmoqda)"
+      "bachelor": "Bakalavr. Farg'ona politexnika instituti (hozirgi FDTU), «Energetika (gidroenergetika)», muhandis-energetik, 2023-yil 1-iyul, Farg'ona",
+      "master": "Magistr. «TIIAME» Milliy tadqiqot universiteti, «Elektr ta'minoti (tarmoqlar bo'yicha)», muhandis-energetik, 2025-yil 20-iyun, Toshkent",
+      "phd": "PhD izlanuvchisi, 05.05.01 ixtisosligi (davom etmoqda)"
     },
     "certificates": {
       "title": "Sertifikatlar",
-      "eab": "Energiya auditori sertifikati (bino-inshootlar) — №EAB-250001264, 44 ball, Energiya samaradorligi milliy agentligi va O'zenergoinspeksiya",
-      "eas": "Energiya auditori sertifikati (sanoat) — №EAS-250000060, 40 ball, xuddi shu tashkilotlar",
-      "basic": "Energy Expert Basic Course — Ajou University in Tashkent / Energy Expert Training Center, 2025-yil iyul",
-      "advanced": "Energy Expert Advanced Course — Ajou University in Tashkent / Energy Expert Training Center, 2025-yil avgust"
+      "eab": "Energiya auditori sertifikati (bino-inshootlar), №EAB-250001264, 44 ball. Energiya samaradorligi milliy agentligi va O'zenergoinspeksiya",
+      "eas": "Energiya auditori sertifikati (sanoat), №EAS-250000060, 40 ball. O'sha tashkilotlar bergan",
+      "basic": "Energy Expert Basic Course, Ajou University in Tashkent / Energy Expert Training Center, 2025-yil iyul",
+      "advanced": "Energy Expert Advanced Course, Ajou University in Tashkent / Energy Expert Training Center, 2025-yil avgust"
     }
   },
   "research": {
     "title": "Ilmiy faoliyat",
-    "intro": "Ilmiy faoliyatim elektr energetikasi va amaliy sun'iy intellekt kesishmasida bo'lib, tarmoqlar barqarorligiga qaratilgan.",
+    "intro": "Elektr taqsimlash tarmoqlarining ishonchliligini o'rganaman: kuchlanish nomutanosibligi, transformatorlarning qizishi va ularni sun'iy intellekt yordamida oldindan aniqlash.",
     "profilesLabel": "Profillar",
     "publicationsLabel": "Nashrlar",
     "blogLabel": "Blogdan",
@@ -108,7 +108,7 @@
   },
   "contact": {
     "title": "Bog'lanish",
-    "lede": "Loyiha, hamkorlik yoki energo audit bo'yicha savolingiz bo'lsa, quyidagi kanallar orqali murojaat qiling.",
+    "lede": "Loyiha, hamkorlik yoki energo audit bo'yicha savolingiz bo'lsa, yozing yoki qo'ng'iroq qiling.",
     "form": {
       "name": "Ism",
       "email": "Email",
@@ -116,8 +116,8 @@
       "message": "Xabar",
       "submit": "Yuborish",
       "sending": "Yuborilmoqda…",
-      "success": "Rahmat — xabaringiz yuborildi. Tez orada email orqali javob beraman.",
-      "error": "Nimadir xato ketdi. Qayta urinib ko'ring yoki to'g'ridan-to'g'ri email yozing."
+      "success": "Xabaringiz yuborildi. Emailingizga javob yozaman.",
+      "error": "Xabar yuborilmadi. Qayta urinib ko'ring yoki info@saidmurod.com ga yozing."
     },
     "channels": {
       "emailLabel": "Email",
@@ -128,7 +128,7 @@
     }
   },
   "footer": {
-    "bio": "Saidmurod Hamdam — dasturchi, energiya auditori, energetika muhandisi, ilmiy izlanuvchi va data science muhandisi. Farg'ona politexnika instituti (hozirgi FDTU) va TIIAME NRU bitiruvchisi.",
+    "bio": "Saidmurod Hamdam, dasturchi va energiya auditori. Farg'ona politexnika instituti (hozirgi FDTU) va TIIAME NRU bitiruvchisi.",
     "contact": "Aloqa",
     "social": "Ijtimoiy",
     "research": "Ilmiy profil",
@@ -136,7 +136,7 @@
   },
   "notFound": {
     "title": "Sahifa topilmadi",
-    "description": "Siz qidirayotgan sahifa mavjud emas yoki boshqa manzilga ko'chirilgan.",
+    "description": "Bunday sahifa yo'q yoki uning manzili o'zgargan.",
     "cta": "Bosh sahifaga qaytish"
   },
   "blog": {
@@ -171,24 +171,24 @@
   "seo": {
     "blog": {"title": "Blog", "description": "Saidmurod Hamdam blogi: energetika, texnologiya va shaxsiy rivojlanish haqida maqolalar."},
     "home": {
-      "title": "Saidmurod Hamdam — Full-stack dasturchi va energiya auditori",
+      "title": "Saidmurod Hamdam | Full-stack dasturchi va energiya auditori",
       "description": "Saidmurod Hamdam: full-stack dasturchi, sertifikatlangan energiya auditori va elektr energetikasi tadqiqotchisi."
     },
     "about": {
       "title": "Men haqimda",
-      "description": "Saidmurod Hamdamning tajribasi, ko'nikmalari, ta'limi va sertifikatlari — full-stack dasturchi va energiya auditori."
+      "description": "Full-stack dasturchi va energiya auditori Saidmurod Hamdamning tajribasi, ko'nikmalari, ta'limi va sertifikatlari."
     },
     "research": {
       "title": "Ilmiy faoliyat",
       "description": "Elektr tarmoqlaridagi kuchlanish barqarorligi va transformatorlarning issiqlik holati bo'yicha ilmiy profil va nashrlar.",
-      "descriptionSuffix": "— Saidmurod Hamdamning ilmiy profili, nashrlari va ta'limi."
+      "descriptionSuffix": "Saidmurod Hamdamning ilmiy profili, nashrlari va ta'limi."
     },
     "contact": {
       "title": "Bog'lanish",
       "description": "Loyiha, hamkorlik yoki energo audit bo'yicha Saidmurod Hamdam bilan bog'laning."
     },
     "professions": {
-      "descriptionSuffix": "— Saidmurod Hamdamning ko'nikmalari va tajribasi."
+      "descriptionSuffix": "Saidmurod Hamdamning ko'nikmalari va tajribasi."
     }
   }
 }

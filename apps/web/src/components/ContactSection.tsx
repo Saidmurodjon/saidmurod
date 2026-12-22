@@ -19,7 +19,7 @@ export function ContactSection() {
         <div className="mb-9">
           <h2 className="text-2xl font-medium sm:text-[2.2rem]">{t("contact.title")}</h2>
         </div>
-        <p className="max-w-xl text-[1.05rem] leading-relaxed text-muted">{t("contact.lede")}</p>
+        <p className="prose-justify max-w-xl text-[1.05rem] leading-relaxed text-muted">{t("contact.lede")}</p>
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <Link
             to={`/${locale}/contact`}

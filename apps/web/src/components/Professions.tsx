@@ -33,7 +33,7 @@ function ProfessionCard({
         {icon}
       </div>
       <h3 className="text-base font-medium text-ink">{title}</h3>
-      <p className="grow text-[0.9rem] leading-relaxed text-muted">{desc}</p>
+      <p className="prose-justify grow text-[0.9rem] leading-relaxed text-muted">{desc}</p>
       <Link to={to} className="text-[0.85rem] font-medium text-accent no-underline">
         {detailsLabel} →
       </Link>

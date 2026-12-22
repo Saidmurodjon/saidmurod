@@ -54,11 +54,11 @@ export function ResearchPage() {
 
   const displayStages =
     stages && stages.length > 0
-      ? stages.map((s) => ({ key: s.slug, label: s.label, year: s.year ?? "—", ongoing: s.ongoing, description: s.description }))
+      ? stages.map((s) => ({ key: s.slug, label: s.label, year: s.year, ongoing: s.ongoing, description: s.description }))
       : (["bachelor", "master", "phd"] as const).map((slug) => ({
           key: slug,
           label: t(`research.education.${slug}Label`),
-          year: slug === "bachelor" ? "2023" : slug === "master" ? "2025" : "—",
+          year: slug === "bachelor" ? "2023" : slug === "master" ? "2025" : null,
           ongoing: slug === "phd",
           description: t(`about.education.${slug}`),
         }));
@@ -70,7 +70,7 @@ export function ResearchPage() {
       <Seo title={t("seo.research.title")} description={t("seo.research.description")} path="/research" />
       <div className="mx-auto max-w-[860px] px-5 py-16 sm:px-8 sm:py-20">
         <h1 className="text-4xl font-medium tracking-tight text-ink sm:text-5xl">{t("research.title")}</h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>
+        <p className="mt-5 prose-justify max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>
 
         <div
           ref={eduRef}
@@ -92,7 +92,7 @@ export function ResearchPage() {
                   />
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-medium text-ink">{stage.label}</span>
-                    <span className="font-mono text-xs tabular-nums text-muted">{stage.year}</span>
+                    {stage.year && <span className="font-mono text-xs tabular-nums text-muted">{stage.year}</span>}
                     <span
                       className={`shrink-0 rounded-full px-2.5 py-0.5 text-[0.7rem] font-medium ${
                         stage.ongoing ? "bg-bg-raised text-[var(--pulse)]" : "bg-[var(--pill-secondary-bg)] text-accent"

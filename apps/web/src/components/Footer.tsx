@@ -28,7 +28,7 @@ export function Footer() {
     <footer className="border-t border-line-soft py-11">
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
         <div className="flex flex-wrap justify-between gap-8">
-          <p className="max-w-md text-sm leading-relaxed text-muted">{t("footer.bio")}</p>
+          <p className="prose-justify max-w-md text-sm leading-relaxed text-muted">{t("footer.bio")}</p>
           <div className="flex flex-wrap gap-12">
             <div>
               <h4 className="mb-3 text-xs font-semibold text-muted">{t("footer.contact")}</h4>

@@ -161,7 +161,7 @@ export function ContactPage() {
       <Seo title={t("seo.contact.title")} description={t("seo.contact.description")} path="/contact" />
       <div className="mx-auto max-w-[980px] px-5 py-16 sm:px-8 sm:py-20">
         <h1 className="text-4xl font-medium tracking-tight text-ink sm:text-5xl">{t("contact.title")}</h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{t("contact.lede")}</p>
+        <p className="mt-5 prose-justify max-w-2xl text-lg leading-relaxed text-muted">{t("contact.lede")}</p>
 
         <div className="mt-9 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_280px]">
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
