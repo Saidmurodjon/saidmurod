@@ -5,7 +5,7 @@
 
 ## 0. Loyiha qisqacha
 
-`saidmurod.com` — Saidmurod Hamdamning shaxsiy **vizitka + portfolio** sayti (uz/en/ru). Blog qismi `blog.saidmurod.com` ga ko'chiriladi, bu yerdan faqat unga havola qoladi. Sayt bir nechta "yo'nalish/professiya" (masalan **Full-stack dasturchi**, **Energo auditor**, **Ilmiy tadqiqotchi**, **Data science mutaxassisi**) taqdim etadi — bular endi kodga qattiq yozilmagan, `professions` jadvali orqali `/admin/professions`dan to'liq boshqariladi (qo'shish/tahrirlash/o'chirish, jumladan batafsil sahifa matni).
+`saidmurod.com` — Saidmurod Hamdamning shaxsiy **vizitka + portfolio** sayti (uz/en/ru). Blog (faqat o'zbekcha) shu saytda, `/blog` manzilida (ko'chirish: [BLOG_KOCHIRISH.md](./BLOG_KOCHIRISH.md)). Sayt bir nechta "yo'nalish/professiya" (masalan **Full-stack dasturchi**, **Energo auditor**, **Ilmiy tadqiqotchi**, **Data science mutaxassisi**) taqdim etadi — bular endi kodga qattiq yozilmagan, `professions` jadvali orqali `/admin/professions`dan to'liq boshqariladi (qo'shish/tahrirlash/o'chirish, jumladan batafsil sahifa matni).
 
 ## 1. Stack (haqiqiy o'rnatilgan versiyalar)
 
@@ -64,13 +64,17 @@ saidmurod/
 │   │   │   ├── data/professionIcons.tsx          # Admin panelda tanlanadigan sobit icon to'plami (slug/kategoriya xaritasi endi DB'da)
 │   │   │   ├── styles/globals.css                # Rang tokenlari (kun/tun) + Tailwind @theme
 │   │   │   └── config.ts                         # API_BASE_URL
+│   │   ├── functions/                        # Cloudflare Pages Functions (botlar JS ishlatmaydi)
+│   │   │   ├── blog/index.ts, blog/[slug].ts # /blog va /blog/:slug meta teglari, yo'q postga 404
+│   │   │   ├── sitemap.xml.ts                # statik sahifalar + chiqarilgan postlar
+│   │   │   └── _lib/blog.ts                  # umumiy qism; API_URL bilan API manzili almashtiriladi
 │   │   ├── index.html, vite.config.ts, package.json
 │   │
 │   └── api/
 │       ├── src/
 │       │   ├── index.ts, app.ts
 │       │   ├── routes/
-│       │   │   ├── index.ts                      # /api/health, /portfolio, /professions, /contact, /publications, /research-profile, /research-links, /education-stages, /admin
+│       │   │   ├── index.ts                      # /api/health, /portfolio, /professions, /contact, /publications, /research-profile, /research-links, /education-stages, /blog, /admin
 │       │   │   ├── portfolio.routes.ts             # GET — faqat published (+ profession'i published bo'lganlar, kaskad)
 │       │   │   ├── professions.routes.ts           # GET / (faqat published), GET /:slug
 │       │   │   ├── contact.routes.ts                # POST — validatsiya + DB + Resend bildirishnoma
@@ -78,7 +82,9 @@ saidmurod/
 │       │   │   ├── researchProfile.routes.ts        # GET — yagona yozuv, ?locale=
 │       │   │   ├── researchProfileLinks.routes.ts   # GET — faqat published
 │       │   │   ├── educationStages.routes.ts        # GET — faqat published, ?locale=
+│       │   │   ├── blog.routes.ts                   # GET /, GET /:slug, POST /:slug/view
 │       │   │   └── admin/
+│       │   │       ├── blog.routes.ts                 # CRUD + POST /images (R2)
 │       │   │       ├── auth.routes.ts                 # POST /login, POST /logout, GET /me
 │       │   │       ├── portfolio.routes.ts            # GET (barchasi), PATCH /:id (to'liq tahrirlash)
 │       │   │       ├── professions.routes.ts          # GET (barchasi), POST, PATCH /:id, DELETE /:id
@@ -93,6 +99,7 @@ saidmurod/
 │       │   │   ├── client.ts                      # getDb() — LAZY, D1 binding'ini birinchi so'rovda o'qiydi
 │       │   │   ├── schema.ts
 │       │   │   ├── seed.ts, seedAdmin.ts
+│       │   │   ├── import-blog.ts                 # eski blog eksporti → SQL (bir martalik)
 │       │   ├── middlewares/
 │       │   │   ├── errorHandler.ts, cors.ts
 │       │   │   ├── requireAdminAuth.ts             # Cookie'dagi JWT'ni tekshiradi
@@ -136,6 +143,9 @@ Qoida: **route → controller → service → db** (backend), **sahifa → hook 
 | `/{locale}/portfolio` | To'liq portfolio, `/api/professions`dan olingan dinamik kategoriya filtri | ✅ (real D1 ma'lumoti bilan) |
 | `/{locale}/research` | Ilmiy profil (intro/tashkilot/qiziqish/statistika), profil havolalari, ta'lim bosqichlari, nashrlar — barchasi DB'dan, `/admin/research` orqali boshqariladi | ✅ |
 | `/{locale}/contact` | Ishlaydigan forma → DB + Resend | ✅ |
+| `/blog` | Blog ro'yxati: kategoriya filtri, qidiruv (tilsiz, o'zbekcha) | ✅ |
+| `/blog/:slug` | Bitta post | ✅ |
+| `/admin/blog` | Postlar: ro'yxat, muharrir, qoralama/chiqarish, muqova | ✅ |
 | `/admin/login` | Admin kirish | ✅ |
 | `/admin/portfolio` | Portfolio: publish/draft + to'liq tahrirlash formasi | ✅ |
 | `/admin/professions` | Professions: publish/draft + to'liq tahrirlash (ro'yxat kartasi va batafsil sahifa matni) | ✅ |
@@ -163,6 +173,8 @@ Qoida: **route → controller → service → db** (backend), **sahifa → hook 
 | `research_profile` | `id`, `intro_{uz,en,ru}`, `updated_at` | Yagona qator (`/research`dagi intro paragraf) — publish/draft yo'q, doim ko'rinadi, `/admin/research`dan tahrirlanadi. Affiliation/qiziqishlar/statistika keyinchalik olib tashlandi (foydalanuvchi so'rovi) |
 | `research_profile_links` | `id`, `label` (**unique**), `href`, `mono`, `tone` (`accent`/`pulse`), `sub` (ixtiyoriy), `status`, `sort_order` | Google Scholar/ORCID/Scopus/WoS kartalari — tarjima qilinmaydi (atoqli nom/ID). `/research`, `/admin/research` va Footer'ning "Research" ustuni shu yerdan o'qiydi. Seed: 4 ta mavjud havola, `published` |
 | `education_stages` | `id`, `slug`, `label_{uz,en,ru}`, `description_{uz,en,ru}`, `year`, `ongoing`, `status`, `sort_order` | `/about` va `/research`ning ta'lim ro'yxati shu yerdan (ikkalasi ham bir manbadan o'qiydi, ajralib ketmasligi uchun). Seed: `bachelor`/`master`/`phd` (`published`); "umumiy o'rta ta'lim" va "o'rta maxsus/litsey" bosqichlari **qasddan seed qilinmagan** (haqiqiy ma'lumot yo'q) — admin `/admin/research`dan qo'shishi kerak |
+| `blog_posts` | `id`, `slug` (**unique**), `title`, `excerpt`, `content` (HTML, brauzerda tozalanadi), `cover_image`, `category`, `status` (`draft`/`published`), `views`, `published_at`, `created_at`, `updated_at` | Ommaviy API faqat `published`ni qaytaradi |
+| `blog_subscribers` | `id`, `email` (**unique**), `unsubscribe_token` (**unique**), `unsubscribed_at`, `created_at` | Eski blogdan saqlangan ro'yxat; hozircha forma ham, xat ham yo'q |
 | `contact_messages` | `id`, `name`, `email`, `subject`, `message`, `is_read`, **`reply_text`**, **`replied_at`**, `created_at` | `reply_text`/`replied_at` — admin javobi yuborilgach to'ldiriladi |
 | `admin_users` | `id`, `email`, `password_hash`, `created_at` | 1 ta yozuv: `info@saidmurod.com` |
 

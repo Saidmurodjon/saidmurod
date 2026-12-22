@@ -13,7 +13,7 @@ Ilmiy tadqiqotchi · Energo auditor · Full-stack dasturchi · Data science muta
 [![Bun](https://img.shields.io/badge/Bun-1.3+-000000?logo=bun&logoColor=white)](https://bun.sh)
 [![Cloudflare](https://img.shields.io/badge/Cloudflare-Pages%20%2B%20Workers%20%2B%20D1-F38020?logo=cloudflare&logoColor=white)](https://developers.cloudflare.com)
 
-[saidmurod.com](https://saidmurod.com) · [blog.saidmurod.com](https://blog.saidmurod.com)
+[saidmurod.com](https://saidmurod.com) · [saidmurod.com/blog](https://saidmurod.com/blog)
 
 </div>
 
@@ -35,7 +35,7 @@ Ilmiy tadqiqotchi · Energo auditor · Full-stack dasturchi · Data science muta
 
 ## Loyiha haqida
 
-`saidmurod.com` — uch tilli (o'zbek, ingliz, rus), kun/tun rejimli professional vizitka sayt. Unda qisqa ma'lumot, ilmiy faoliyat, kasbiy yo'nalishlar va portfolio jamlangan. Avval shu domenda ishlagan blog [blog.saidmurod.com](https://blog.saidmurod.com)ga ko'chirilgan; bu sayt undagi so'nggi postlarni faqat havola sifatida ko'rsatadi.
+`saidmurod.com` — uch tilli (o'zbek, ingliz, rus), kun/tun rejimli professional vizitka sayt. Unda qisqa ma'lumot, ilmiy faoliyat, kasbiy yo'nalishlar va portfolio jamlangan. Blog (faqat o'zbekcha) `/blog` manzilida, postlari shu saytning bazasida; `blog.saidmurod.com`dan ko'chirish tartibi: [docs/BLOG_KOCHIRISH.md](./docs/BLOG_KOCHIRISH.md).
 
 Sayt kontentining deyarli hammasi (yo'nalishlar, portfolio, ilmiy profil, nashrlar, ta'lim bosqichlari) kodga yozilmagan — u ma'lumotlar bazasida saqlanadi va himoyalangan admin panel orqali boshqariladi.
 
@@ -49,6 +49,7 @@ Sayt kontentining deyarli hammasi (yo'nalishlar, portfolio, ilmiy profil, nashrl
 - 🧭 **Yo'nalishlar** — har bir kasbiy yo'nalish uchun alohida sahifa va ko'nikmalar ro'yxati
 - 🗂️ **Portfolio** — yo'nalish bo'yicha filtrlanadigan loyihalar
 - 🎓 **Ilmiy faoliyat** — Google Scholar, ORCID, Scopus, Web of Science profillari, nashrlar, ta'lim bosqichlari va blogdagi so'nggi postlar
+- 📝 **Blog** — `/blog` ro'yxati va postlar, admin panelda muharrir; Telegram/Facebook kartochkasi va postlarni ham o'z ichiga olgan `sitemap.xml` Pages Functions orqali
 - ✉️ **Aloqa formasi** — xabar DB'ga yoziladi, adminga Resend orqali email bildirishnoma boradi
 - 🔎 **SEO** — `Person` sxemasi (JSON-LD), sahifa meta teglari, `sitemap.xml`, `robots.txt`
 
@@ -83,7 +84,7 @@ Sayt kontentining deyarli hammasi (yo'nalishlar, portfolio, ilmiy profil, nashrl
                     │                     │
                     ▼                     ▼
             Cloudflare D1           Resend (email)
-                                    blog.saidmurod.com (postlar, server-server proxy)
+                                    R2 blog-images (post rasmlari)
 ```
 
 Asosiy tamoyillar:
@@ -102,6 +103,7 @@ Batafsil: [docs/STRUKTURA.md](./docs/STRUKTURA.md).
 saidmurod/
 ├── apps/
 │   ├── web/                 # React + Vite frontend (Cloudflare Pages)
+│   │   ├── functions/       # Pages Functions: /blog meta teglari, sitemap.xml
 │   │   └── src/
 │   │       ├── routes/      # Ommaviy sahifalar
 │   │       ├── admin/       # Admin panel sahifalari
@@ -217,7 +219,9 @@ Barcha endpointlar `/api` prefiksi ostida. Ommaviy endpointlar faqat `published`
 | `GET` | `/api/research-profile` | Ilmiy profil (`?locale=`) |
 | `GET` | `/api/research-links` | Scholar / ORCID / Scopus / WoS havolalari |
 | `GET` | `/api/education-stages` | Ta'lim bosqichlari (`?locale=`) |
-| `GET` | `/api/blog-posts` | blog.saidmurod.com'dagi so'nggi postlar (keshlangan proxy) |
+| `GET` | `/api/blog`, `/api/blog/:slug` | Chiqarilgan postlar (`?category=`, `?q=`, `?sort=`, `?limit=`, `?offset=`) va bitta post |
+| `POST` | `/api/blog/:slug/view` | Ko'rishlar sanog'i |
+| — | `/api/admin/blog` | Postlar CRUD, rasm yuklash `POST /api/admin/blog/images` |
 | `POST` | `/api/contact` | Aloqa formasi (Zod validatsiyasi) |
 | — | `/api/admin/*` | Admin CRUD — `requireAdminAuth` middleware ortida |
 
