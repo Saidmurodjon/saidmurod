@@ -9,6 +9,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "wrangler d1 migrations apply saidmurod --local",
     "admin:password": "bun run src/db/adminPasswordSql.ts",
+    "auth:setup": "bun run src/db/authSetup.ts",
     "db:seed": "bun run src/db/seed.ts",
     "deploy": "wrangler deploy",
     "deploy:dry-run": "wrangler deploy --dry-run",

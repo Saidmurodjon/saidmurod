@@ -31,7 +31,8 @@ BLOG_IMAGES_PUBLIC_URL = "https://img.saidmurod.com"
 #   wrangler secret put RESEND_API_KEY
 #
 # Visitor sign-in (/api/auth). Each provider stays off, and its button hidden,
-# until all of its values are set (locally: in .dev.vars):
+# until all of its values are set (locally: in .dev.vars). `bun run auth:setup
+# google|github|telegram` asks for them, checks them and sets them:
 #   wrangler secret put GOOGLE_CLIENT_ID
 #   wrangler secret put GOOGLE_CLIENT_SECRET     redirect URI: <API_BASE_URL>/api/auth/google/callback
 #   wrangler secret put GITHUB_CLIENT_ID
