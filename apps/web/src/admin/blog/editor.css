@@ -1,6 +1,6 @@
 /* Tahrirlagich ichidagi matn ko'rinishi. Tailwind preflight sarlavha va
    ro'yxat uslublarini o'chirgani uchun ular shu yerda, palitra tokenlari bilan. */
-.blog-rte { min-height: 320px; padding: 1rem; outline: none; color: var(--ink); line-height: 1.65; overflow-wrap: anywhere; }
+.blog-rte { min-height: 320px; padding: 1.25rem 0; outline: none; color: var(--ink); line-height: 1.65; overflow-wrap: anywhere; }
 .blog-rte > * + * { margin-top: 0.75em; }
 .blog-rte h1 { font-size: 1.75rem; font-weight: 600; }
 .blog-rte h2 { font-size: 1.45rem; font-weight: 600; line-height: 1.3; margin-top: 1.4em; }

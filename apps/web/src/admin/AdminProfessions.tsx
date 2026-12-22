@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { ProfessionRecord } from "@saidmurod/shared";
 import { API_BASE_URL } from "../config";
+import { AdminTopActions } from "./ui/AdminTopActions";
 import { PROFESSION_ICON_KEYS } from "../data/professionIcons";
 import { ChipListEditor } from "./ChipListEditor";
 
@@ -148,7 +149,7 @@ function ProfessionFields({
         <input
           value={form.slug}
           onChange={(e) => setForm({ ...form, slug: e.target.value })}
-          placeholder="Slug (e.g. developer, lowercase + hyphens)"
+          placeholder="Slug (masalan developer, kichik harf va chiziqcha)"
           className={fieldClass}
         />
       )}
@@ -164,13 +165,13 @@ function ProfessionFields({
         <input
           value={form.ctaPath}
           onChange={(e) => setForm({ ...form, ctaPath: e.target.value })}
-          placeholder="CTA path, e.g. /research"
+          placeholder="Tugma manzili, masalan /research"
           className={fieldClass}
         />
         <input
           value={form.sortOrder}
           onChange={(e) => setForm({ ...form, sortOrder: e.target.value })}
-          placeholder="Sort order"
+          placeholder="Tartib raqami"
           type="number"
           className={fieldClass}
         />
@@ -191,24 +192,24 @@ function ProfessionFields({
         ))}
       </div>
 
-      <input value={get("title")} onChange={(e) => set("title")(e.target.value)} placeholder={`Title (${tab})`} className={fieldClass} />
+      <input value={get("title")} onChange={(e) => set("title")(e.target.value)} placeholder={`Nomi (${tab})`} className={fieldClass} />
       <input
         value={get("shortDescription")}
         onChange={(e) => set("shortDescription")(e.target.value)}
-        placeholder={`Short description (${tab}) — home card / pill`}
+        placeholder={`Qisqa tavsif (${tab}), bosh sahifadagi karta uchun`}
         className={fieldClass}
       />
       <textarea
         value={get("detailIntro")}
         onChange={(e) => set("detailIntro")(e.target.value)}
-        placeholder={`Detail page intro paragraph (${tab})`}
+        placeholder={`Sahifa boshidagi matn (${tab})`}
         rows={3}
         className={fieldClass}
       />
       <input
         value={get("skillsLabel")}
         onChange={(e) => set("skillsLabel")(e.target.value)}
-        placeholder={`Skills section label (${tab}) — optional`}
+        placeholder={`Ko'nikmalar bo'limi nomi (${tab}), ixtiyoriy`}
         className={fieldClass}
       />
       <div>
@@ -233,19 +234,19 @@ function ProfessionFields({
             })}
           </div>
         </div>
-        <ChipListEditor values={skills} onChange={setSkills} placeholder="Type a skill, press Enter" />
+        <ChipListEditor values={skills} onChange={setSkills} placeholder="Ko'nikmani yozib, Enter bosing" />
       </div>
       <textarea
         value={get("note")}
         onChange={(e) => set("note")(e.target.value)}
-        placeholder={`Optional note block (${tab})`}
+        placeholder={`Qo'shimcha izoh (${tab}), ixtiyoriy`}
         rows={2}
         className={fieldClass}
       />
       <input
         value={get("ctaLabel")}
         onChange={(e) => set("ctaLabel")(e.target.value)}
-        placeholder={`CTA label (${tab}) — optional`}
+        placeholder={`Tugma yozuvi (${tab}), ixtiyoriy`}
         className={fieldClass}
       />
     </div>
@@ -281,7 +282,7 @@ export function AdminProfessions() {
     });
     if (!res.ok) {
       const body = await res.json().catch(() => null);
-      throw new Error(body?.error?.message ?? "Update failed");
+      throw new Error(body?.error?.message ?? "Saqlab bo'lmadi");
     }
     const body: { data: ProfessionRecord } = await res.json();
     setItems((prev) => prev?.map((it) => (it.id === id ? body.data : it)) ?? prev);
@@ -317,7 +318,7 @@ export function AdminProfessions() {
       await patchItem(id, { slug: form.slug, ...toPayload(form) });
       cancelEdit();
     } catch (err) {
-      setSaveError(err instanceof Error ? err.message : "Update failed");
+      setSaveError(err instanceof Error ? err.message : "Saqlab bo'lmadi");
     } finally {
       setPendingId(null);
     }
@@ -333,12 +334,12 @@ export function AdminProfessions() {
       });
       if (!res.ok) {
         const body = await res.json().catch(() => null);
-        throw new Error(body?.error?.message ?? "Delete failed");
+        throw new Error(body?.error?.message ?? "O'chirib bo'lmadi");
       }
       setItems((prev) => prev?.filter((it) => it.id !== id) ?? prev);
       setConfirmDeleteId(null);
     } catch (err) {
-      setDeleteError(err instanceof Error ? err.message : "Delete failed");
+      setDeleteError(err instanceof Error ? err.message : "O'chirib bo'lmadi");
     } finally {
       setPendingId(null);
     }
@@ -356,14 +357,14 @@ export function AdminProfessions() {
       });
       if (!res.ok) {
         const body = await res.json().catch(() => null);
-        throw new Error(body?.error?.message ?? "Create failed");
+        throw new Error(body?.error?.message ?? "Yaratib bo'lmadi");
       }
       const body: { data: ProfessionRecord } = await res.json();
       setItems((prev) => [...(prev ?? []), body.data]);
       setCreating(false);
       setNewForm(EMPTY_FORM);
     } catch (err) {
-      setCreateError(err instanceof Error ? err.message : "Create failed");
+      setCreateError(err instanceof Error ? err.message : "Yaratib bo'lmadi");
     } finally {
       setPendingId(null);
     }
@@ -371,19 +372,18 @@ export function AdminProfessions() {
 
   return (
     <div>
-      <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-medium text-ink">Professions</h1>
+      <AdminTopActions>
         <button
           type="button"
           onClick={() => {
             setCreating((v) => !v);
             setCreateError(null);
           }}
-          className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-[var(--pill-primary-ink)] hover:opacity-90"
+          className="adm-btn primary"
         >
-          {creating ? "Cancel" : "+ New profession"}
+          {creating ? "Bekor qilish" : "+ Yangi yo'nalish"}
         </button>
-      </div>
+      </AdminTopActions>
 
       {creating && (
         <div className="mb-6 rounded-2xl bg-bg-raised p-4">
@@ -395,7 +395,7 @@ export function AdminProfessions() {
               onClick={createItem}
               className="rounded-full bg-accent px-5 py-2 text-sm font-medium text-[var(--pill-primary-ink)] hover:opacity-90 disabled:opacity-60"
             >
-              {pendingId === "new" ? "Creating…" : "Create (as draft)"}
+              {pendingId === "new" ? "Yaratilmoqda…" : "Yaratish (qoralama)"}
             </button>
             {createError && <p className="text-sm text-[var(--pulse)]">{createError}</p>}
           </div>
@@ -407,20 +407,18 @@ export function AdminProfessions() {
           const isEditing = editingId === item.id;
           return (
             <div key={item.id} className="rounded-2xl bg-bg-raised p-4">
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
                 <div className="min-w-0">
                   <p className="truncate font-medium text-ink">{item.titleEn}</p>
                   <p className="truncate text-sm text-muted">
                     {item.slug} · {item.icon}
                   </p>
                 </div>
-                <div className="flex shrink-0 items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2">
                   <span
-                    className={`rounded-full px-3 py-1 text-xs font-medium ${
-                      item.status === "published" ? "bg-[var(--pill-secondary-bg)] text-accent" : "bg-bg text-muted"
-                    }`}
+                    className={`adm-badge ${item.status === "published" ? "ok" : "warn"}`}
                   >
-                    {item.status}
+                    {item.status === "published" ? "Chop etilgan" : "Qoralama"}
                   </span>
                   <button
                     type="button"
@@ -428,25 +426,25 @@ export function AdminProfessions() {
                     onClick={() => toggleStatus(item)}
                     className="rounded-full border border-line-soft px-3 py-1.5 text-sm text-ink hover:border-accent hover:text-accent disabled:opacity-50"
                   >
-                    {item.status === "published" ? "Unpublish" : "Publish"}
+                    {item.status === "published" ? "Qoralamaga qaytarish" : "Chop etish"}
                   </button>
                   <button
                     type="button"
                     onClick={() => (isEditing ? cancelEdit() : startEdit(item))}
                     className="rounded-full border border-line-soft px-3 py-1.5 text-sm text-ink hover:border-accent hover:text-accent"
                   >
-                    {isEditing ? "Cancel" : "Edit"}
+                    {isEditing ? "Bekor qilish" : "Tahrirlash"}
                   </button>
                   {confirmDeleteId === item.id ? (
                     <div className="flex items-center gap-2">
-                      <span className="text-sm text-muted">Delete?</span>
+                      <span className="text-sm text-muted">O'chirilsinmi?</span>
                       <button
                         type="button"
                         disabled={pendingId === item.id}
                         onClick={() => deleteItem(item.id)}
                         className="rounded-full bg-[var(--pulse)] px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
                       >
-                        {pendingId === item.id ? "…" : "Confirm"}
+                        {pendingId === item.id ? "…" : "Ha, o'chirish"}
                       </button>
                       <button
                         type="button"
@@ -456,7 +454,7 @@ export function AdminProfessions() {
                         }}
                         className="rounded-full border border-line-soft px-3 py-1.5 text-sm text-ink hover:border-accent hover:text-accent"
                       >
-                        Cancel
+                        Bekor qilish
                       </button>
                     </div>
                   ) : (
@@ -468,7 +466,7 @@ export function AdminProfessions() {
                       }}
                       className="rounded-full border border-line-soft px-3 py-1.5 text-sm text-[var(--pulse)] hover:border-[var(--pulse)]"
                     >
-                      Delete
+                      O'chirish
                     </button>
                   )}
                 </div>
@@ -485,7 +483,7 @@ export function AdminProfessions() {
                       onClick={() => saveEdit(item.id)}
                       className="rounded-full bg-accent px-5 py-2 text-sm font-medium text-[var(--pill-primary-ink)] hover:opacity-90 disabled:opacity-60"
                     >
-                      {pendingId === item.id ? "Saving…" : "Save changes"}
+                      {pendingId === item.id ? "Saqlanmoqda…" : "Saqlash"}
                     </button>
                     {saveError && <p className="text-sm text-[var(--pulse)]">{saveError}</p>}
                   </div>
@@ -494,8 +492,8 @@ export function AdminProfessions() {
             </div>
           );
         })}
-        {items === null && <p className="text-muted">Loading…</p>}
-        {items && items.length === 0 && <p className="text-muted">No professions yet.</p>}
+        {items === null && <p className="text-muted">Yuklanmoqda…</p>}
+        {items && items.length === 0 && <p className="text-muted">Hali yo'nalish yo'q.</p>}
       </div>
     </div>
   );

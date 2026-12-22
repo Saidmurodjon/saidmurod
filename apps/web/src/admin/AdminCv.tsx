@@ -3,6 +3,7 @@ import { useRef, useState, type ChangeEvent } from "react";
 import type { CvInfo } from "@saidmurod/shared";
 import { cvFileUrl, useCv } from "../hooks/useCv";
 import { request } from "./blog/api";
+import { formatDayTime } from "./ui/format";
 
 const MAX_CV_BYTES = 10 * 1024 * 1024;
 const outlineButton =
@@ -21,7 +22,7 @@ export function AdminCv() {
     try {
       await action();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Request failed");
+      setError(err instanceof Error ? err.message : "Amal bajarilmadi");
     } finally {
       setBusy(false);
       setConfirming(false);
@@ -34,7 +35,7 @@ export function AdminCv() {
     e.target.value = "";
     if (!file) return;
     if (file.size > MAX_CV_BYTES) {
-      setError("The file must be 10 MB or smaller.");
+      setError("Fayl 10 MB dan oshmasligi kerak.");
       return;
     }
     void run(async () => {
@@ -53,18 +54,17 @@ export function AdminCv() {
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-medium text-ink">CV</h1>
       <div className="rounded-2xl bg-bg-raised p-5">
-        {cv === undefined && !failed && <p className="text-muted">Loading…</p>}
-        {failed && cv === undefined && <p className="text-muted">Could not load the current CV.</p>}
-        {cv === null && <p className="text-muted">No CV yet. Upload a PDF and it appears on the CV page.</p>}
+        {cv === undefined && !failed && <p className="text-muted">Yuklanmoqda…</p>}
+        {failed && cv === undefined && <p className="text-muted">Hozirgi CV'ni yuklab bo'lmadi.</p>}
+        {cv === null && <p className="text-muted">CV hali yo'q. PDF yuklasangiz, CV sahifasida chiqadi.</p>}
         {cv && (
           <p className="text-ink">
-            Uploaded {new Date(cv.uploadedAt).toLocaleString()}
+            Yuklangan: {formatDayTime(cv.uploadedAt)}
             <span className="text-muted"> · {(cv.size / 1024 / 1024).toFixed(2)} MB</span>
           </p>
         )}
-        <input ref={inputRef} type="file" accept="application/pdf" aria-label="CV file" onChange={upload} className="hidden" />
+        <input ref={inputRef} type="file" accept="application/pdf" aria-label="CV fayli" onChange={upload} className="hidden" />
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <button
             type="button"
@@ -72,25 +72,25 @@ export function AdminCv() {
             onClick={() => inputRef.current?.click()}
             className="rounded-full bg-accent px-5 py-2 text-sm font-medium text-[var(--pill-primary-ink)] hover:opacity-90 disabled:opacity-60"
           >
-            {busy ? "Working…" : cv ? "Replace PDF" : "Upload PDF"}
+            {busy ? "Bajarilmoqda…" : cv ? "PDF'ni almashtirish" : "PDF yuklash"}
           </button>
           {cv && (
             <a href={cvFileUrl(cv)} target="_blank" rel="noreferrer" className={outlineButton}>
-              View
+              Ko'rish
             </a>
           )}
           {cv && !confirming && (
             <button type="button" disabled={busy} onClick={() => setConfirming(true)} className={outlineButton}>
-              Delete
+              O'chirish
             </button>
           )}
           {cv && confirming && (
             <>
               <button type="button" disabled={busy} onClick={remove} className={outlineButton}>
-                Yes, delete
+                Ha, o'chirish
               </button>
               <button type="button" disabled={busy} onClick={() => setConfirming(false)} className={outlineButton}>
-                Cancel
+                Bekor qilish
               </button>
             </>
           )}
@@ -100,7 +100,7 @@ export function AdminCv() {
             {error}
           </p>
         )}
-        <p className="mt-4 text-sm text-muted">PDF, up to 10 MB. The same file is shown in all three languages.</p>
+        <p className="mt-4 text-sm text-muted">PDF, 10 MB gacha. Uchala tilda shu bitta fayl ko'rinadi.</p>
       </div>
     </div>
   );

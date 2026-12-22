@@ -16,6 +16,7 @@ Sayt sahifalari (blog)
 https://saidmurod.com/blog
 https://saidmurod.com/blog/:slug
 https://saidmurod.com/admin/blog
+https://saidmurod.com/admin/users (ro'yxatdan o'tganlar, faqat ko'rish)
 
 CV va akkaunt sahifalari (har biri uz, en, ru tilida)
 https://saidmurod.com/:locale/cv (PDF, `/admin/cv` da yuklanadi, uchala tilda bitta fayl)

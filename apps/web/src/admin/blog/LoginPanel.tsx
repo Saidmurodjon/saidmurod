@@ -21,24 +21,24 @@ export function LoginPanel({ onDone, onCancel }: { onDone: () => void; onCancel:
       await request("/api/admin/auth/login", "POST", { email, password });
       onDone();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Login failed");
+      setError(err instanceof Error ? err.message : "Kirib bo'lmadi");
       setBusy(false);
     }
   }
 
   return (
-    <form onSubmit={submit} className="mt-3 border-t border-line-soft pt-3" aria-label="Log in again">
+    <form onSubmit={submit} className="adm-card p-4" aria-label="Qayta kirish">
       <p role="alert" className="mb-2 text-sm text-ink">
-        Your session expired. Your text is still here — log in to finish.
+        Sessiya tugadi. Matningiz joyida, davom etish uchun qayta kiring.
       </p>
       <div className="flex flex-wrap gap-2">
         <input type="email" required autoFocus autoComplete="username" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
-        <input type="password" required autoComplete="current-password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
+        <input type="password" required autoComplete="current-password" placeholder="Parol" value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
         <button type="submit" disabled={busy} className="rounded-full bg-accent px-5 py-2 text-sm font-medium text-[var(--pill-primary-ink)] hover:opacity-90 disabled:opacity-60">
-          {busy ? "Logging in…" : "Log in"}
+          {busy ? "Tekshirilmoqda…" : "Kirish"}
         </button>
         <button type="button" onClick={onCancel} className="rounded-full border border-line-soft px-4 py-2 text-sm text-ink hover:border-accent hover:text-accent">
-          Cancel
+          Bekor qilish
         </button>
       </div>
       {error && <p className="mt-2 text-sm text-[var(--pulse)]">{error}</p>}

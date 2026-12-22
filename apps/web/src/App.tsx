@@ -23,6 +23,7 @@ import { AdminDashboard } from "./admin/AdminDashboard";
 import { AdminPortfolio } from "./admin/AdminPortfolio";
 import { AdminProfessions } from "./admin/AdminProfessions";
 import { AdminResearch } from "./admin/AdminResearch";
+import { AdminUsers } from "./admin/AdminUsers";
 import { AdminMessages } from "./admin/AdminMessages";
 import { AdminCv } from "./admin/AdminCv";
 import { AdminBlog } from "./admin/AdminBlog";
@@ -114,6 +115,14 @@ export default function App() {
                 }
               />
               <Route
+                path="/admin/users"
+                element={
+                  <AdminLayout>
+                    <AdminUsers />
+                  </AdminLayout>
+                }
+              />
+              <Route
                 path="/admin/cv"
                 element={
                   <AdminLayout>
@@ -132,7 +141,7 @@ export default function App() {
               <Route
                 path="/admin/blog/:id"
                 element={
-                  <AdminLayout>
+                  <AdminLayout wide>
                     <AdminBlogEditor />
                   </AdminLayout>
                 }

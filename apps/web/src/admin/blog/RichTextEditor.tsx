@@ -53,7 +53,7 @@ export default function RichTextEditor({ initialContent, onReady, onChange, onBu
     content: initialContent,
     onUpdate: ({ editor: e }) => onChange(e.getHTML()),
     editorProps: {
-      attributes: { class: "blog-rte", role: "textbox", "aria-label": "Post text", "aria-multiline": "true" },
+      attributes: { class: "blog-rte", role: "textbox", "aria-label": "Maqola matni", "aria-multiline": "true" },
       handlePaste(_view, event) {
         const files = Array.from(event.clipboardData?.files ?? []).filter((f) => f.type.startsWith("image/"));
         // Word kabi dasturlar matn bilan birga uning rasmini ham beradi - bunda matn ustun.
@@ -95,7 +95,7 @@ export default function RichTextEditor({ initialContent, onReady, onChange, onBu
       if (ed.isDestroyed) return;
       ed.chain().insertContentAt(pos, { type: "image", attrs: { src: url, alt: "" } }).run();
     } catch (err) {
-      setError(`Upload failed: ${err instanceof Error ? err.message : file.name}`);
+      setError(`Rasm yuklanmadi: ${err instanceof Error ? err.message : file.name}`);
     } finally {
       ed.off("transaction", track);
       setUploading((n) => n - 1);
@@ -121,7 +121,7 @@ export default function RichTextEditor({ initialContent, onReady, onChange, onBu
       chain.unsetLink().run();
     } else {
       const href = safeHref(linkUrl);
-      if (!href) return setError("That link type is not allowed. Use http, https, mailto or tel.");
+      if (!href) return setError("Bunday havola mumkin emas. http, https, mailto yoki tel ishlating.");
       if (editor.state.selection.empty && !editor.isActive("link")) {
         chain.insertContent({ type: "text", text: linkUrl.trim(), marks: [{ type: "link", attrs: { href } }] }).run();
       } else {
@@ -133,9 +133,9 @@ export default function RichTextEditor({ initialContent, onReady, onChange, onBu
   }
 
   return (
-    <div className="rounded-2xl border border-line-soft bg-bg focus-within:border-accent">
+    <div>
       {/* Havola va alt maydonlari ham yopishadi: uzun matnning o'rtasida ham ko'rinishi kerak. */}
-      <div className="sticky top-0 z-10 overflow-hidden rounded-t-2xl bg-bg">
+      <div className="sticky top-[var(--adm-top-h)] z-10 overflow-hidden rounded-xl border border-line-soft bg-bg">
         <Toolbar editor={editor} onLink={() => setLinkUrl((v) => (v === null ? String(editor.getAttributes("link").href ?? "") : null))} onImage={() => fileInput.current?.click()} />
         <input
           ref={fileInput}
@@ -155,20 +155,20 @@ export default function RichTextEditor({ initialContent, onReady, onChange, onBu
               value={linkUrl}
               onChange={(e) => setLinkUrl(e.target.value)}
               onKeyDown={(e) => e.key === "Escape" && setLinkUrl(null)}
-              placeholder="https://… (empty removes the link)"
-              aria-label="Link URL"
+              placeholder="https://… (bo'sh qolsa, havola olinadi)"
+              aria-label="Havola manzili"
               className="min-w-0 flex-1 rounded-xl border border-line-soft bg-bg px-3 py-1.5 text-sm text-ink outline-none focus:border-accent"
             />
             <button type="submit" className="rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-[var(--pill-primary-ink)]">
-              Apply
+              Qo'yish
             </button>
           </form>
         )}
         <AltBar editor={editor} />
       </div>
       <EditorContent editor={editor} />
-      <div className="border-t border-line-soft px-4 py-2 text-xs text-muted" aria-live="polite">
-        {uploading > 0 ? "Uploading image…" : error ? <span className="text-[var(--pulse)]">{error}</span> : "Paste or drop images straight into the text."}
+      <div className="border-t border-line-soft py-2 text-xs text-muted" aria-live="polite">
+        {uploading > 0 ? "Rasm yuklanmoqda…" : error ? <span className="text-[var(--pulse)]">{error}</span> : "Rasmni matnga sudrab tashlash yoki nusxalab qo'yish mumkin."}
       </div>
     </div>
   );
@@ -197,20 +197,20 @@ function Toolbar({ editor, onLink, onImage }: { editor: Editor; onLink: () => vo
   const run = () => editor.chain().focus();
 
   return (
-    <div role="toolbar" aria-label="Formatting" className="flex flex-wrap gap-0.5 border-b border-line-soft bg-bg-raised p-1.5">
-      <Tool label="Paragraph" active={s.paragraph} onClick={() => run().setParagraph().run()}><Pilcrow /></Tool>
-      <Tool label="Heading 2" active={s.h2} onClick={() => run().toggleHeading({ level: 2 }).run()}><Heading2 /></Tool>
-      <Tool label="Heading 3" active={s.h3} onClick={() => run().toggleHeading({ level: 3 }).run()}><Heading3 /></Tool>
-      <Tool label="Bold" active={s.bold} onClick={() => run().toggleBold().run()}><Bold /></Tool>
-      <Tool label="Italic" active={s.italic} onClick={() => run().toggleItalic().run()}><Italic /></Tool>
-      <Tool label="Link" active={s.link} disabled={s.image} onClick={onLink}><LinkIcon /></Tool>
-      <Tool label="Bullet list" active={s.bullet} onClick={() => run().toggleBulletList().run()}><List /></Tool>
-      <Tool label="Ordered list" active={s.ordered} onClick={() => run().toggleOrderedList().run()}><ListOrdered /></Tool>
-      <Tool label="Quote" active={s.quote} onClick={() => run().toggleBlockquote().run()}><Quote /></Tool>
-      <Tool label="Code block" active={s.code} onClick={() => run().toggleCodeBlock().run()}><SquareCode /></Tool>
-      <Tool label="Add image" onClick={onImage}><ImagePlus /></Tool>
-      <Tool label="Undo" disabled={!s.canUndo} onClick={() => run().undo().run()}><Undo2 /></Tool>
-      <Tool label="Redo" disabled={!s.canRedo} onClick={() => run().redo().run()}><Redo2 /></Tool>
+    <div role="toolbar" aria-label="Matn uslubi" className="flex flex-wrap gap-0.5 bg-bg-raised p-1.5">
+      <Tool label="Oddiy matn" active={s.paragraph} onClick={() => run().setParagraph().run()}><Pilcrow /></Tool>
+      <Tool label="Sarlavha" active={s.h2} onClick={() => run().toggleHeading({ level: 2 }).run()}><Heading2 /></Tool>
+      <Tool label="Kichik sarlavha" active={s.h3} onClick={() => run().toggleHeading({ level: 3 }).run()}><Heading3 /></Tool>
+      <Tool label="Qalin" active={s.bold} onClick={() => run().toggleBold().run()}><Bold /></Tool>
+      <Tool label="Kursiv" active={s.italic} onClick={() => run().toggleItalic().run()}><Italic /></Tool>
+      <Tool label="Havola" active={s.link} disabled={s.image} onClick={onLink}><LinkIcon /></Tool>
+      <Tool label="Ro'yxat" active={s.bullet} onClick={() => run().toggleBulletList().run()}><List /></Tool>
+      <Tool label="Raqamli ro'yxat" active={s.ordered} onClick={() => run().toggleOrderedList().run()}><ListOrdered /></Tool>
+      <Tool label="Iqtibos" active={s.quote} onClick={() => run().toggleBlockquote().run()}><Quote /></Tool>
+      <Tool label="Kod" active={s.code} onClick={() => run().toggleCodeBlock().run()}><SquareCode /></Tool>
+      <Tool label="Rasm qo'shish" onClick={onImage}><ImagePlus /></Tool>
+      <Tool label="Bekor qilish" disabled={!s.canUndo} onClick={() => run().undo().run()}><Undo2 /></Tool>
+      <Tool label="Qaytarish" disabled={!s.canRedo} onClick={() => run().redo().run()}><Redo2 /></Tool>
     </div>
   );
 }
@@ -245,15 +245,15 @@ function AltBar({ editor }: { editor: Editor }) {
   return (
     <div className="flex items-center gap-2 border-b border-line-soft p-2">
       <label className="flex min-w-0 flex-1 items-center gap-2 text-sm text-muted">
-        <span className="shrink-0">Alt text</span>
+        <span className="shrink-0">Rasm tavsifi</span>
         <input
           value={s.alt}
           onChange={(e) => editor.chain().updateAttributes("image", { alt: e.target.value }).run()}
-          placeholder="Describe the image"
+          placeholder="Rasmda nima borligini yozing"
           className="min-w-0 flex-1 rounded-xl border border-line-soft bg-bg px-3 py-1.5 text-sm text-ink outline-none focus:border-accent"
         />
       </label>
-      <Tool label="Remove image" onClick={() => editor.chain().focus().deleteSelection().run()}>
+      <Tool label="Rasmni olib tashlash" onClick={() => editor.chain().focus().deleteSelection().run()}>
         <Trash2 />
       </Tool>
     </div>

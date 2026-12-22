@@ -26,14 +26,14 @@ export function ChipListEditor({ values, onChange, placeholder }: { values: stri
             <button
               type="button"
               onClick={() => onChange(values.filter((v) => v !== value))}
-              aria-label={`Remove ${value}`}
+              aria-label={`Olib tashlash: ${value}`}
               className="text-muted hover:text-[var(--pulse)]"
             >
               ×
             </button>
           </span>
         ))}
-        {values.length === 0 && <span className="text-xs text-muted">None yet</span>}
+        {values.length === 0 && <span className="text-xs text-muted">Hali yo'q</span>}
       </div>
       <div className="flex gap-2">
         <input
@@ -45,11 +45,11 @@ export function ChipListEditor({ values, onChange, placeholder }: { values: stri
               add();
             }
           }}
-          placeholder={placeholder ?? "Type a value, press Enter"}
+          placeholder={placeholder ?? "Yozib, Enter bosing"}
           className={fieldClass}
         />
         <button type="button" onClick={add} className="shrink-0 rounded-xl border border-line-soft px-3 text-sm text-ink hover:border-accent hover:text-accent">
-          Add
+          Qo'shish
         </button>
       </div>
     </div>

@@ -77,19 +77,19 @@ function ProfileSection() {
       });
       if (!res.ok) {
         const body = await res.json().catch(() => null);
-        throw new Error(body?.error?.message ?? "Update failed");
+        throw new Error(body?.error?.message ?? "Saqlab bo'lmadi");
       }
       const body: { data: ResearchProfileRecord } = await res.json();
       setForm(toProfileForm(body.data));
       setSaved(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Update failed");
+      setError(err instanceof Error ? err.message : "Saqlab bo'lmadi");
     } finally {
       setSaving(false);
     }
   }
 
-  if (!form) return <p className="text-muted">Loading…</p>;
+  if (!form) return <p className="text-muted">Yuklanmoqda…</p>;
 
   const get = (base: "intro"): string => form[`${base}${tab}` as keyof ProfileForm] as string;
   const set = (base: "intro") => (value: string) => setForm({ ...form, [`${base}${tab}`]: value });
@@ -101,7 +101,7 @@ function ProfileSection() {
         <textarea
           value={get("intro")}
           onChange={(e) => set("intro")(e.target.value)}
-          placeholder={`Intro paragraph (${tab})`}
+          placeholder={`Kirish matni (${tab})`}
           rows={3}
           className={fieldClass}
         />
@@ -112,9 +112,9 @@ function ProfileSection() {
             onClick={save}
             className="rounded-full bg-accent px-5 py-2 text-sm font-medium text-[var(--pill-primary-ink)] hover:opacity-90 disabled:opacity-60"
           >
-            {saving ? "Saving…" : "Save changes"}
+            {saving ? "Saqlanmoqda…" : "Saqlash"}
           </button>
-          {saved && <p className="text-sm text-accent">Saved.</p>}
+          {saved && <p className="text-sm text-accent">Saqlandi.</p>}
           {error && <p className="text-sm text-[var(--pulse)]">{error}</p>}
         </div>
       </div>
@@ -148,15 +148,15 @@ function LinkFields({ form, setForm }: { form: LinkForm; setForm: (form: LinkFor
   return (
     <div className="flex flex-col gap-3">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <input value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} placeholder="Label, e.g. Google Scholar" className={fieldClass} />
-        <input value={form.mono} onChange={(e) => setForm({ ...form, mono: e.target.value })} placeholder="Badge, e.g. GS" maxLength={3} className={fieldClass} />
+        <input value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} placeholder="Nomi, masalan Google Scholar" className={fieldClass} />
+        <input value={form.mono} onChange={(e) => setForm({ ...form, mono: e.target.value })} placeholder="Belgi, masalan GS" maxLength={3} className={fieldClass} />
         <select value={form.tone} onChange={(e) => setForm({ ...form, tone: e.target.value as "accent" | "pulse" })} className={fieldClass}>
           <option value="accent">accent</option>
           <option value="pulse">pulse</option>
         </select>
       </div>
       <input value={form.href} onChange={(e) => setForm({ ...form, href: e.target.value })} placeholder="https://…" className={fieldClass} />
-      <input value={form.sub} onChange={(e) => setForm({ ...form, sub: e.target.value })} placeholder="Sub-label, e.g. an ORCID id — optional" className={fieldClass} />
+      <input value={form.sub} onChange={(e) => setForm({ ...form, sub: e.target.value })} placeholder="Qo'shimcha yozuv, masalan ORCID raqami (ixtiyoriy)" className={fieldClass} />
     </div>
   );
 }
@@ -186,7 +186,7 @@ function ProfileLinksSection() {
     });
     if (!res.ok) {
       const body = await res.json().catch(() => null);
-      throw new Error(body?.error?.message ?? "Update failed");
+      throw new Error(body?.error?.message ?? "Saqlab bo'lmadi");
     }
     const body: { data: ProfileLink } = await res.json();
     setItems((prev) => prev?.map((it) => (it.id === id ? body.data : it)) ?? prev);
@@ -210,7 +210,7 @@ function ProfileLinksSection() {
       setEditingId(null);
       setForm(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Update failed");
+      setError(err instanceof Error ? err.message : "Saqlab bo'lmadi");
     } finally {
       setPendingId(null);
     }
@@ -220,11 +220,11 @@ function ProfileLinksSection() {
     setPendingId(id);
     try {
       const res = await fetch(`${API_BASE_URL}/api/admin/research-links/${id}`, { method: "DELETE", credentials: "include" });
-      if (!res.ok) throw new Error("Delete failed");
+      if (!res.ok) throw new Error("O'chirib bo'lmadi");
       setItems((prev) => prev?.filter((it) => it.id !== id) ?? prev);
       setConfirmDeleteId(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Delete failed");
+      setError(err instanceof Error ? err.message : "O'chirib bo'lmadi");
     } finally {
       setPendingId(null);
     }
@@ -242,14 +242,14 @@ function ProfileLinksSection() {
       });
       if (!res.ok) {
         const body = await res.json().catch(() => null);
-        throw new Error(body?.error?.message ?? "Create failed");
+        throw new Error(body?.error?.message ?? "Yaratib bo'lmadi");
       }
       const body: { data: ProfileLink } = await res.json();
       setItems((prev) => [...(prev ?? []), body.data]);
       setCreating(false);
       setNewForm(EMPTY_LINK_FORM);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Create failed");
+      setError(err instanceof Error ? err.message : "Yaratib bo'lmadi");
     } finally {
       setPendingId(null);
     }
@@ -258,13 +258,13 @@ function ProfileLinksSection() {
   return (
     <div>
       <div className="mb-3 flex items-center justify-between">
-        <p className="text-sm text-muted">Google Scholar, ORCID, Scopus, Web of Science, ...</p>
+        <p className="text-sm text-muted">Google Scholar, ORCID, Scopus, Web of Science va boshqalar</p>
         <button
           type="button"
           onClick={() => setCreating((v) => !v)}
           className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-[var(--pill-primary-ink)] hover:opacity-90"
         >
-          {creating ? "Cancel" : "+ New link"}
+          {creating ? "Bekor qilish" : "+ Yangi havola"}
         </button>
       </div>
 
@@ -277,7 +277,7 @@ function ProfileLinksSection() {
             onClick={createItem}
             className="mt-3 rounded-full bg-accent px-5 py-2 text-sm font-medium text-[var(--pill-primary-ink)] hover:opacity-90 disabled:opacity-60"
           >
-            {pendingId === "new" ? "Creating…" : "Create (as draft)"}
+            {pendingId === "new" ? "Yaratilmoqda…" : "Yaratish (qoralama)"}
           </button>
         </div>
       )}
@@ -289,14 +289,14 @@ function ProfileLinksSection() {
           const isEditing = editingId === item.id;
           return (
             <div key={item.id} className="rounded-2xl bg-bg-raised p-4">
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
                 <div className="min-w-0">
                   <p className="truncate font-medium text-ink">{item.label}</p>
                   <p className="truncate text-sm text-muted">{item.sub ?? item.href}</p>
                 </div>
-                <div className="flex shrink-0 items-center gap-3">
-                  <span className={`rounded-full px-3 py-1 text-xs font-medium ${item.status === "published" ? "bg-[var(--pill-secondary-bg)] text-accent" : "bg-bg text-muted"}`}>
-                    {item.status}
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className={`adm-badge ${item.status === "published" ? "ok" : "warn"}`}>
+                    {item.status === "published" ? "Chop etilgan" : "Qoralama"}
                   </span>
                   <button
                     type="button"
@@ -304,7 +304,7 @@ function ProfileLinksSection() {
                     onClick={() => toggleStatus(item)}
                     className="rounded-full border border-line-soft px-3 py-1.5 text-sm text-ink hover:border-accent hover:text-accent disabled:opacity-50"
                   >
-                    {item.status === "published" ? "Unpublish" : "Publish"}
+                    {item.status === "published" ? "Qoralamaga qaytarish" : "Chop etish"}
                   </button>
                   <button
                     type="button"
@@ -319,7 +319,7 @@ function ProfileLinksSection() {
                     }}
                     className="rounded-full border border-line-soft px-3 py-1.5 text-sm text-ink hover:border-accent hover:text-accent"
                   >
-                    {isEditing ? "Cancel" : "Edit"}
+                    {isEditing ? "Bekor qilish" : "Tahrirlash"}
                   </button>
                   {confirmDeleteId === item.id ? (
                     <button
@@ -328,7 +328,7 @@ function ProfileLinksSection() {
                       onClick={() => deleteItem(item.id)}
                       className="rounded-full bg-[var(--pulse)] px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
                     >
-                      Confirm delete
+                      Ha, o'chirish
                     </button>
                   ) : (
                     <button
@@ -336,7 +336,7 @@ function ProfileLinksSection() {
                       onClick={() => setConfirmDeleteId(item.id)}
                       className="rounded-full border border-line-soft px-3 py-1.5 text-sm text-[var(--pulse)] hover:border-[var(--pulse)]"
                     >
-                      Delete
+                      O'chirish
                     </button>
                   )}
                 </div>
@@ -350,15 +350,15 @@ function ProfileLinksSection() {
                     onClick={() => saveEdit(item.id)}
                     className="mt-3 rounded-full bg-accent px-5 py-2 text-sm font-medium text-[var(--pill-primary-ink)] hover:opacity-90 disabled:opacity-60"
                   >
-                    {pendingId === item.id ? "Saving…" : "Save changes"}
+                    {pendingId === item.id ? "Saqlanmoqda…" : "Saqlash"}
                   </button>
                 </div>
               )}
             </div>
           );
         })}
-        {items === null && <p className="text-muted">Loading…</p>}
-        {items && items.length === 0 && <p className="text-muted">No profile links yet.</p>}
+        {items === null && <p className="text-muted">Yuklanmoqda…</p>}
+        {items && items.length === 0 && <p className="text-muted">Hali havola yo'q.</p>}
       </div>
     </div>
   );
@@ -428,21 +428,21 @@ function StageFields({ form, setForm, includeSlug }: { form: StageForm; setForm:
   return (
     <div className="flex flex-col gap-3">
       {includeSlug && (
-        <input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="Slug, e.g. school, lyceum" className={fieldClass} />
+        <input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="Slug, masalan school, lyceum" className={fieldClass} />
       )}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <input value={form.year} onChange={(e) => setForm({ ...form, year: e.target.value })} placeholder="Year, e.g. 2019 or 2017–2019" className={fieldClass} />
+        <input value={form.year} onChange={(e) => setForm({ ...form, year: e.target.value })} placeholder="Yil, masalan 2019 yoki 2017–2019" className={fieldClass} />
         <label className="flex items-center gap-2 rounded-xl border border-line-soft px-3.5 text-sm text-ink">
           <input type="checkbox" checked={form.ongoing} onChange={(e) => setForm({ ...form, ongoing: e.target.checked })} />
-          In progress
+          Davom etmoqda
         </label>
       </div>
       <LocaleTabs tab={tab} setTab={setTab} />
-      <input value={get("label")} onChange={(e) => set("label")(e.target.value)} placeholder={`Label (${tab}), e.g. Bachelor's`} className={fieldClass} />
+      <input value={get("label")} onChange={(e) => set("label")(e.target.value)} placeholder={`Nomi (${tab}), masalan Bakalavr`} className={fieldClass} />
       <textarea
         value={get("description")}
         onChange={(e) => set("description")(e.target.value)}
-        placeholder={`Description (${tab})`}
+        placeholder={`Tavsif (${tab})`}
         rows={2}
         className={fieldClass}
       />
@@ -475,7 +475,7 @@ function EducationStagesSection() {
     });
     if (!res.ok) {
       const body = await res.json().catch(() => null);
-      throw new Error(body?.error?.message ?? "Update failed");
+      throw new Error(body?.error?.message ?? "Saqlab bo'lmadi");
     }
     const body: { data: EducationStageRecord } = await res.json();
     setItems((prev) => prev?.map((it) => (it.id === id ? body.data : it)) ?? prev);
@@ -499,7 +499,7 @@ function EducationStagesSection() {
       setEditingId(null);
       setForm(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Update failed");
+      setError(err instanceof Error ? err.message : "Saqlab bo'lmadi");
     } finally {
       setPendingId(null);
     }
@@ -509,11 +509,11 @@ function EducationStagesSection() {
     setPendingId(id);
     try {
       const res = await fetch(`${API_BASE_URL}/api/admin/education-stages/${id}`, { method: "DELETE", credentials: "include" });
-      if (!res.ok) throw new Error("Delete failed");
+      if (!res.ok) throw new Error("O'chirib bo'lmadi");
       setItems((prev) => prev?.filter((it) => it.id !== id) ?? prev);
       setConfirmDeleteId(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Delete failed");
+      setError(err instanceof Error ? err.message : "O'chirib bo'lmadi");
     } finally {
       setPendingId(null);
     }
@@ -531,14 +531,14 @@ function EducationStagesSection() {
       });
       if (!res.ok) {
         const body = await res.json().catch(() => null);
-        throw new Error(body?.error?.message ?? "Create failed");
+        throw new Error(body?.error?.message ?? "Yaratib bo'lmadi");
       }
       const body: { data: EducationStageRecord } = await res.json();
       setItems((prev) => [...(prev ?? []), body.data]);
       setCreating(false);
       setNewForm(EMPTY_STAGE_FORM);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Create failed");
+      setError(err instanceof Error ? err.message : "Yaratib bo'lmadi");
     } finally {
       setPendingId(null);
     }
@@ -547,13 +547,13 @@ function EducationStagesSection() {
   return (
     <div>
       <div className="mb-3 flex items-center justify-between">
-        <p className="text-sm text-muted">School, lyceum, bachelor's, master's, PhD, ...</p>
+        <p className="text-sm text-muted">Maktab, litsey, bakalavr, magistr, PhD</p>
         <button
           type="button"
           onClick={() => setCreating((v) => !v)}
           className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-[var(--pill-primary-ink)] hover:opacity-90"
         >
-          {creating ? "Cancel" : "+ New stage"}
+          {creating ? "Bekor qilish" : "+ Yangi bosqich"}
         </button>
       </div>
 
@@ -566,7 +566,7 @@ function EducationStagesSection() {
             onClick={createItem}
             className="mt-3 rounded-full bg-accent px-5 py-2 text-sm font-medium text-[var(--pill-primary-ink)] hover:opacity-90 disabled:opacity-60"
           >
-            {pendingId === "new" ? "Creating…" : "Create (as draft)"}
+            {pendingId === "new" ? "Yaratilmoqda…" : "Yaratish (qoralama)"}
           </button>
         </div>
       )}
@@ -578,16 +578,16 @@ function EducationStagesSection() {
           const isEditing = editingId === item.id;
           return (
             <div key={item.id} className="rounded-2xl bg-bg-raised p-4">
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
                 <div className="min-w-0">
                   <p className="truncate font-medium text-ink">{item.labelEn}</p>
                   <p className="truncate text-sm text-muted">
-                    {item.slug} {item.year ? `· ${item.year}` : ""} {item.ongoing ? "· in progress" : ""}
+                    {item.slug} {item.year ? `· ${item.year}` : ""} {item.ongoing ? "· davom etmoqda" : ""}
                   </p>
                 </div>
-                <div className="flex shrink-0 items-center gap-3">
-                  <span className={`rounded-full px-3 py-1 text-xs font-medium ${item.status === "published" ? "bg-[var(--pill-secondary-bg)] text-accent" : "bg-bg text-muted"}`}>
-                    {item.status}
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className={`adm-badge ${item.status === "published" ? "ok" : "warn"}`}>
+                    {item.status === "published" ? "Chop etilgan" : "Qoralama"}
                   </span>
                   <button
                     type="button"
@@ -595,7 +595,7 @@ function EducationStagesSection() {
                     onClick={() => toggleStatus(item)}
                     className="rounded-full border border-line-soft px-3 py-1.5 text-sm text-ink hover:border-accent hover:text-accent disabled:opacity-50"
                   >
-                    {item.status === "published" ? "Unpublish" : "Publish"}
+                    {item.status === "published" ? "Qoralamaga qaytarish" : "Chop etish"}
                   </button>
                   <button
                     type="button"
@@ -610,7 +610,7 @@ function EducationStagesSection() {
                     }}
                     className="rounded-full border border-line-soft px-3 py-1.5 text-sm text-ink hover:border-accent hover:text-accent"
                   >
-                    {isEditing ? "Cancel" : "Edit"}
+                    {isEditing ? "Bekor qilish" : "Tahrirlash"}
                   </button>
                   {confirmDeleteId === item.id ? (
                     <button
@@ -619,7 +619,7 @@ function EducationStagesSection() {
                       onClick={() => deleteItem(item.id)}
                       className="rounded-full bg-[var(--pulse)] px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
                     >
-                      Confirm delete
+                      Ha, o'chirish
                     </button>
                   ) : (
                     <button
@@ -627,7 +627,7 @@ function EducationStagesSection() {
                       onClick={() => setConfirmDeleteId(item.id)}
                       className="rounded-full border border-line-soft px-3 py-1.5 text-sm text-[var(--pulse)] hover:border-[var(--pulse)]"
                     >
-                      Delete
+                      O'chirish
                     </button>
                   )}
                 </div>
@@ -641,15 +641,15 @@ function EducationStagesSection() {
                     onClick={() => saveEdit(item.id)}
                     className="mt-3 rounded-full bg-accent px-5 py-2 text-sm font-medium text-[var(--pill-primary-ink)] hover:opacity-90 disabled:opacity-60"
                   >
-                    {pendingId === item.id ? "Saving…" : "Save changes"}
+                    {pendingId === item.id ? "Saqlanmoqda…" : "Saqlash"}
                   </button>
                 </div>
               )}
             </div>
           );
         })}
-        {items === null && <p className="text-muted">Loading…</p>}
-        {items && items.length === 0 && <p className="text-muted">No education stages yet.</p>}
+        {items === null && <p className="text-muted">Yuklanmoqda…</p>}
+        {items && items.length === 0 && <p className="text-muted">Hali bosqich yo'q.</p>}
       </div>
     </div>
   );
@@ -695,20 +695,20 @@ function toPublicationPayload(f: PublicationForm) {
 function PublicationFields({ form, setForm }: { form: PublicationForm; setForm: (form: PublicationForm) => void }) {
   return (
     <div className="flex flex-col gap-3">
-      <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Title" className={fieldClass} />
-      <input value={form.authors} onChange={(e) => setForm({ ...form, authors: e.target.value })} placeholder="Authors" className={fieldClass} />
+      <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Nomi" className={fieldClass} />
+      <input value={form.authors} onChange={(e) => setForm({ ...form, authors: e.target.value })} placeholder="Mualliflar" className={fieldClass} />
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <input value={form.venue} onChange={(e) => setForm({ ...form, venue: e.target.value })} placeholder="Venue" className={fieldClass} />
-        <input value={form.year} onChange={(e) => setForm({ ...form, year: e.target.value })} placeholder="Year" type="number" className={fieldClass} />
+        <input value={form.venue} onChange={(e) => setForm({ ...form, venue: e.target.value })} placeholder="Jurnal yoki konferensiya" className={fieldClass} />
+        <input value={form.year} onChange={(e) => setForm({ ...form, year: e.target.value })} placeholder="Yil" type="number" className={fieldClass} />
         <input
           value={form.citationCount}
           onChange={(e) => setForm({ ...form, citationCount: e.target.value })}
-          placeholder="Citation count"
+          placeholder="Iqtiboslar soni"
           type="number"
           className={fieldClass}
         />
       </div>
-      <input value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} placeholder="URL — optional" className={fieldClass} />
+      <input value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} placeholder="Havola (ixtiyoriy)" className={fieldClass} />
     </div>
   );
 }
@@ -738,7 +738,7 @@ function PublicationsSection() {
     });
     if (!res.ok) {
       const body = await res.json().catch(() => null);
-      throw new Error(body?.error?.message ?? "Update failed");
+      throw new Error(body?.error?.message ?? "Saqlab bo'lmadi");
     }
     const body: { data: Publication } = await res.json();
     setItems((prev) => prev?.map((it) => (it.id === id ? body.data : it)) ?? prev);
@@ -762,7 +762,7 @@ function PublicationsSection() {
       setEditingId(null);
       setForm(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Update failed");
+      setError(err instanceof Error ? err.message : "Saqlab bo'lmadi");
     } finally {
       setPendingId(null);
     }
@@ -772,11 +772,11 @@ function PublicationsSection() {
     setPendingId(id);
     try {
       const res = await fetch(`${API_BASE_URL}/api/admin/publications/${id}`, { method: "DELETE", credentials: "include" });
-      if (!res.ok) throw new Error("Delete failed");
+      if (!res.ok) throw new Error("O'chirib bo'lmadi");
       setItems((prev) => prev?.filter((it) => it.id !== id) ?? prev);
       setConfirmDeleteId(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Delete failed");
+      setError(err instanceof Error ? err.message : "O'chirib bo'lmadi");
     } finally {
       setPendingId(null);
     }
@@ -794,14 +794,14 @@ function PublicationsSection() {
       });
       if (!res.ok) {
         const body = await res.json().catch(() => null);
-        throw new Error(body?.error?.message ?? "Create failed");
+        throw new Error(body?.error?.message ?? "Yaratib bo'lmadi");
       }
       const body: { data: Publication } = await res.json();
       setItems((prev) => [...(prev ?? []), body.data]);
       setCreating(false);
       setNewForm(EMPTY_PUBLICATION_FORM);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Create failed");
+      setError(err instanceof Error ? err.message : "Yaratib bo'lmadi");
     } finally {
       setPendingId(null);
     }
@@ -810,13 +810,13 @@ function PublicationsSection() {
   return (
     <div>
       <div className="mb-3 flex items-center justify-between">
-        <p className="text-sm text-muted">Peer-reviewed publications shown on /research.</p>
+        <p className="text-sm text-muted">/research sahifasida ko'rinadigan nashrlar.</p>
         <button
           type="button"
           onClick={() => setCreating((v) => !v)}
           className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-[var(--pill-primary-ink)] hover:opacity-90"
         >
-          {creating ? "Cancel" : "+ New publication"}
+          {creating ? "Bekor qilish" : "+ Yangi nashr"}
         </button>
       </div>
 
@@ -829,7 +829,7 @@ function PublicationsSection() {
             onClick={createItem}
             className="mt-3 rounded-full bg-accent px-5 py-2 text-sm font-medium text-[var(--pill-primary-ink)] hover:opacity-90 disabled:opacity-60"
           >
-            {pendingId === "new" ? "Creating…" : "Create (as draft)"}
+            {pendingId === "new" ? "Yaratilmoqda…" : "Yaratish (qoralama)"}
           </button>
         </div>
       )}
@@ -841,16 +841,16 @@ function PublicationsSection() {
           const isEditing = editingId === item.id;
           return (
             <div key={item.id} className="rounded-2xl bg-bg-raised p-4">
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
                 <div className="min-w-0">
                   <p className="truncate font-medium text-ink">{item.title}</p>
                   <p className="truncate text-sm text-muted">
                     {item.venue} · {item.year}
                   </p>
                 </div>
-                <div className="flex shrink-0 items-center gap-3">
-                  <span className={`rounded-full px-3 py-1 text-xs font-medium ${item.status === "published" ? "bg-[var(--pill-secondary-bg)] text-accent" : "bg-bg text-muted"}`}>
-                    {item.status}
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className={`adm-badge ${item.status === "published" ? "ok" : "warn"}`}>
+                    {item.status === "published" ? "Chop etilgan" : "Qoralama"}
                   </span>
                   <button
                     type="button"
@@ -858,7 +858,7 @@ function PublicationsSection() {
                     onClick={() => toggleStatus(item)}
                     className="rounded-full border border-line-soft px-3 py-1.5 text-sm text-ink hover:border-accent hover:text-accent disabled:opacity-50"
                   >
-                    {item.status === "published" ? "Unpublish" : "Publish"}
+                    {item.status === "published" ? "Qoralamaga qaytarish" : "Chop etish"}
                   </button>
                   <button
                     type="button"
@@ -873,7 +873,7 @@ function PublicationsSection() {
                     }}
                     className="rounded-full border border-line-soft px-3 py-1.5 text-sm text-ink hover:border-accent hover:text-accent"
                   >
-                    {isEditing ? "Cancel" : "Edit"}
+                    {isEditing ? "Bekor qilish" : "Tahrirlash"}
                   </button>
                   {confirmDeleteId === item.id ? (
                     <button
@@ -882,7 +882,7 @@ function PublicationsSection() {
                       onClick={() => deleteItem(item.id)}
                       className="rounded-full bg-[var(--pulse)] px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
                     >
-                      Confirm delete
+                      Ha, o'chirish
                     </button>
                   ) : (
                     <button
@@ -890,7 +890,7 @@ function PublicationsSection() {
                       onClick={() => setConfirmDeleteId(item.id)}
                       className="rounded-full border border-line-soft px-3 py-1.5 text-sm text-[var(--pulse)] hover:border-[var(--pulse)]"
                     >
-                      Delete
+                      O'chirish
                     </button>
                   )}
                 </div>
@@ -904,15 +904,15 @@ function PublicationsSection() {
                     onClick={() => saveEdit(item.id)}
                     className="mt-3 rounded-full bg-accent px-5 py-2 text-sm font-medium text-[var(--pill-primary-ink)] hover:opacity-90 disabled:opacity-60"
                   >
-                    {pendingId === item.id ? "Saving…" : "Save changes"}
+                    {pendingId === item.id ? "Saqlanmoqda…" : "Saqlash"}
                   </button>
                 </div>
               )}
             </div>
           );
         })}
-        {items === null && <p className="text-muted">Loading…</p>}
-        {items && items.length === 0 && <p className="text-muted">No publications yet.</p>}
+        {items === null && <p className="text-muted">Yuklanmoqda…</p>}
+        {items && items.length === 0 && <p className="text-muted">Hali nashr yo'q.</p>}
       </div>
     </div>
   );
@@ -921,25 +921,24 @@ function PublicationsSection() {
 export function AdminResearch() {
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-medium text-ink">Research</h1>
 
       <div className="mb-10">
-        <SectionHeading>Profile</SectionHeading>
+        <SectionHeading>Profil</SectionHeading>
         <ProfileSection />
       </div>
 
       <div className="mb-10">
-        <SectionHeading>Profile links</SectionHeading>
+        <SectionHeading>Profil havolalari</SectionHeading>
         <ProfileLinksSection />
       </div>
 
       <div className="mb-10">
-        <SectionHeading>Education stages</SectionHeading>
+        <SectionHeading>Ta'lim bosqichlari</SectionHeading>
         <EducationStagesSection />
       </div>
 
       <div>
-        <SectionHeading>Publications</SectionHeading>
+        <SectionHeading>Nashrlar</SectionHeading>
         <PublicationsSection />
       </div>
     </div>

@@ -1,20 +1,20 @@
 // Blog yozuvini yaratish va tahrirlash (/admin/blog/:id, "new" = yangi).
 // Asosiy qoida: yozilgan matn yo'qolmasligi kerak - brauzerda zaxira, 401'da joyida login.
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import { Eye, ImagePlus, Save, Send } from "lucide-react";
 import { CATEGORIES, imageProblem, request, uploadImage, ApiError, type Post, type PostStatus } from "./blog/api";
 import { readDraft, removeDraft, writeDraft, type PostFields, type StoredDraft } from "./blog/draft";
 import { LoginPanel } from "./blog/LoginPanel";
+import { PostPreview } from "./blog/PostPreview";
+import { AdminTopActions } from "./ui/AdminTopActions";
+import { ConfirmDialog } from "./ui/ConfirmDialog";
+import { adminCategoryLabel, formatDayTime } from "./ui/format";
 
 const RichTextEditor = lazy(() => import("./blog/RichTextEditor"));
 
 const EMPTY: PostFields = { title: "", category: "", coverImage: "", content: "<p></p>" };
 const AUTOSAVE_MS = 600;
-
-const fieldClass =
-  "w-full rounded-xl border border-line-soft bg-bg px-3.5 py-2.5 text-sm text-ink outline-none placeholder:text-muted focus:border-accent";
-const primaryClass = "rounded-full bg-accent px-5 py-2 text-sm font-medium text-[var(--pill-primary-ink)] hover:opacity-90 disabled:opacity-50";
-const secondaryClass = "rounded-full border border-line-soft px-4 py-2 text-sm text-ink hover:border-accent hover:text-accent disabled:opacity-50";
 
 const toFields = (post: Post): PostFields => ({
   title: post.title,
@@ -50,6 +50,13 @@ function losesContent(before: string, after: string) {
   return a.text !== b.text || a.counts.some((n, i) => b.counts[i] < n);
 }
 
+// Tasdiq oynasidan oldin ham, saqlashda ham bir xil tekshiriladi. Qoralama matnsiz saqlanaveradi.
+function missing(fields: PostFields, forPublic: boolean) {
+  if (!fields.title.trim()) return "Avval sarlavha yozing.";
+  const hasText = /<(img|hr)\b/.test(fields.content) || fields.content.replace(/<[^>]*>/g, "").trim() !== "";
+  return forPublic && !hasText ? "Chop etishdan oldin matn yozing." : null;
+}
+
 // Route ":id" bo'yicha bitta komponent: yangi yozuv saqlangach u qayta o'rnatilmasdan davom etadi.
 export function AdminBlogEditor() {
   const { id = "new" } = useParams();
@@ -69,6 +76,9 @@ export function AdminBlogEditor() {
   const [needsLogin, setNeedsLogin] = useState(false);
   const [lossy, setLossy] = useState(false);
   const [backupFailed, setBackupFailed] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const [previewing, setPreviewing] = useState(false);
+  const [dragging, setDragging] = useState(false);
 
   const dirty = fields !== null && !isSame(fields, base);
   const loadedId = useRef<string | null>(null);
@@ -88,7 +98,7 @@ export function AdminBlogEditor() {
         let reject = () => {};
         const promise = new Promise<void>((ok, fail) => {
           resolve = ok;
-          reject = () => fail(new Error("Not logged in, so nothing was sent. Your text is still here."));
+          reject = () => fail(new Error("Kirilmadi, shuning uchun hech narsa yuborilmadi. Matningiz joyida."));
         });
         login.current = { promise, resolve, reject };
         setNeedsLogin(true);
@@ -129,7 +139,7 @@ export function AdminBlogEditor() {
     let cancelled = false;
     withAuth(() => request<Post>(`/api/admin/blog/${encodeURIComponent(id)}`))
       .then((loaded) => !cancelled && open(id, loaded))
-      .catch((err: unknown) => !cancelled && setLoadError(err instanceof Error ? err.message : "Could not load the post"));
+      .catch((err: unknown) => !cancelled && setLoadError(err instanceof Error ? err.message : "Maqolani yuklab bo'lmadi"));
     return () => {
       cancelled = true;
     };
@@ -168,6 +178,7 @@ export function AdminBlogEditor() {
 
   const update = useCallback((patch: Partial<PostFields>) => {
     setNotice(null);
+    setError(null);
     setFields((prev) => (prev ? { ...prev, ...patch } : prev));
   }, []);
 
@@ -189,9 +200,8 @@ export function AdminBlogEditor() {
     if (!sent) return;
     setError(null);
     setNotice(null);
-    if (!sent.title.trim()) return setError("Add a title first.");
-    const hasText = /<(img|hr)\b/.test(sent.content) || sent.content.replace(/<[^>]*>/g, "").trim() !== "";
-    if ((status === "published" || post?.status === "published") && !hasText) return setError("Add some text before publishing.");
+    const problem = missing(sent, status === "published" || post?.status === "published");
+    if (problem) return setError(problem);
 
     setSaving(status ?? "update");
     try {
@@ -221,9 +231,9 @@ export function AdminBlogEditor() {
       setBase(stored);
       setFields(next);
       persist();
-      setNotice(status === "published" ? "Published." : status === "draft" ? "Draft saved." : "Updated.");
+      setNotice(status === "published" ? "Chop etildi." : status === "draft" ? "Qoralama saqlandi." : "Yangilandi.");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Save failed");
+      setError(err instanceof Error ? err.message : "Saqlab bo'lmadi");
     } finally {
       setSaving(null);
     }
@@ -237,7 +247,7 @@ export function AdminBlogEditor() {
     try {
       update({ coverImage: await withAuth(() => uploadImage(file)) });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Upload failed");
+      setError(err instanceof Error ? err.message : "Rasm yuklanmadi");
     } finally {
       setCoverBusy(false);
     }
@@ -245,156 +255,213 @@ export function AdminBlogEditor() {
 
   const published = post?.status === "published";
   const busy = saving !== null || imageBusy || coverBusy;
-  const back = (
-    <Link to="/admin/blog" className="text-sm text-muted no-underline hover:text-accent">
-      ← All posts
-    </Link>
-  );
 
   if (loadError || !fields) {
     return (
-      <div className="mx-auto max-w-[820px]">
-        {back}
-        <p className={`mt-4 ${loadError ? "text-[var(--pulse)]" : "text-muted"}`}>{loadError ?? "Loading…"}</p>
+      <>
+        <p className={loadError ? "adm-notice danger" : "adm-help"}>{loadError ?? "Yuklanmoqda…"}</p>
         {needsLogin && <LoginPanel onDone={() => finishLogin(true)} onCancel={() => finishLogin(false)} />}
+      </>
+    );
+  }
+
+  // Tanlov qilinmaguncha forma ko'rsatilmaydi: aks holda yangi yozish zaxirani bosib ketardi.
+  if (offer) {
+    return (
+      <div role="alert" className="adm-card mx-auto max-w-[560px] p-5">
+        <h2 className="font-medium">Saqlanmagan nusxa bor. Tiklaymizmi?</h2>
+        <p className="mt-1 text-[13px] text-muted">
+          Bu brauzerda {formatDayTime(offer.savedAt)} dagi o'zgarishlar qolgan{offer.title ? ` («${offer.title}»)` : ""}.
+          {post && offer.savedAt < Date.parse(post.updatedAt) ? " Serverdagi maqola bu nusxadan yangiroq." : ""}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button
+            type="button"
+            className="adm-btn primary"
+            onClick={() => {
+              const { title, category, coverImage, content } = offer;
+              setFields({ title, category, coverImage, content });
+              setLossy(false);
+              setOffer(null);
+            }}
+          >
+            Tiklash
+          </button>
+          <button
+            type="button"
+            className="adm-btn"
+            onClick={() => {
+              if (loadedId.current) removeDraft(loadedId.current);
+              setOffer(null);
+            }}
+          >
+            Nusxani o'chirish
+          </button>
+        </div>
       </div>
     );
   }
 
+  function askPublish() {
+    const problem = fields && missing(fields, true);
+    setError(problem);
+    if (!problem) setConfirming(true);
+  }
+
   return (
-    <div className="mx-auto max-w-[820px]">
-      {back}
-      <div className="mb-5 mt-2 flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-medium text-ink">{post ? "Edit post" : "New post"}</h1>
-        <span className={`rounded-full px-3 py-1 text-xs font-medium ${published ? "bg-[var(--pill-secondary-bg)] text-accent" : "bg-bg-raised text-muted"}`}>
-          {post?.status ?? "not saved yet"}
-        </span>
-      </div>
+    <>
+      <AdminTopActions>
+        <button type="button" className="adm-btn ghost" onClick={() => setPreviewing(true)} aria-label="Ko'rib chiqish" title="Ko'rib chiqish">
+          <Eye aria-hidden="true" /> <span className="hide-sm">Ko'rib chiqish</span>
+        </button>
+        {published ? (
+          <button type="button" className="adm-btn primary" disabled={busy || !dirty} onClick={() => save()}>
+            <Save aria-hidden="true" /> {saving ? "Saqlanmoqda…" : "Yangilash"}
+          </button>
+        ) : (
+          <>
+            <button type="button" className="adm-btn" disabled={busy || (!!post && !dirty)} onClick={() => save("draft")} aria-label="Qoralamani saqlash" title="Qoralamani saqlash">
+              <Save aria-hidden="true" /> <span className="hide-sm">{saving === "draft" ? "Saqlanmoqda…" : "Qoralamani saqlash"}</span>
+            </button>
+            <button type="button" className="adm-btn primary" disabled={busy} onClick={askPublish}>
+              <Send aria-hidden="true" /> Chop etish
+            </button>
+          </>
+        )}
+      </AdminTopActions>
 
-      {offer ? (
-        // Tanlov qilinmaguncha forma ko'rsatilmaydi: aks holda yangi yozish zaxirani bosib ketardi.
-        <div role="alert" className="rounded-2xl bg-bg-raised p-4">
-          <p className="font-medium text-ink">Restore unsaved copy?</p>
-          <p className="mt-1 text-sm text-muted">
-            This browser kept changes from {new Date(offer.savedAt).toLocaleString()} that were not saved
-            {offer.title ? ` (“${offer.title}”)` : ""}.
-            {post && offer.savedAt < Date.parse(post.updatedAt) ? " The server version is newer than this copy." : ""}
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <button
-              type="button"
-              className={primaryClass}
-              onClick={() => {
-                const { title, category, coverImage, content } = offer;
-                setFields({ title, category, coverImage, content });
-                setLossy(false);
-                setOffer(null);
-              }}
-            >
-              Restore
-            </button>
-            <button
-              type="button"
-              className={secondaryClass}
-              onClick={() => {
-                if (loadedId.current) removeDraft(loadedId.current);
-                setOffer(null);
-              }}
-            >
-              Discard copy
-            </button>
-          </div>
-        </div>
-      ) : (
-        <div className="flex flex-col gap-4">
-          <input value={fields.title} onChange={(e) => update({ title: e.target.value })} placeholder="Title" aria-label="Title" maxLength={200} className={`${fieldClass} !text-lg font-medium`} />
-          {post && (
-            <p className="-mt-2 break-all text-xs text-muted">
-              /blog/{post.slug} — {post.publishedAt ? "fixed since first publish" : "follows the title until first publish"}
+      {(error || backupFailed || needsLogin) && (
+        <div className="ped-alerts">
+          {error && (
+            <p role="alert" className="adm-notice danger">
+              <span>{error}</span>
             </p>
           )}
-          <label className="flex flex-col gap-1 text-xs text-muted">
-            Category
-            <select value={fields.category} onChange={(e) => update({ category: e.target.value })} className={fieldClass}>
-              <option value="">No category</option>
-              {[...new Set([...CATEGORIES, ...(base.category ? [base.category] : [])])].map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <div className="rounded-2xl bg-bg-raised p-4">
-            <p className="mb-2 text-xs text-muted">Cover image (optional)</p>
-            {fields.coverImage && <img src={fields.coverImage} alt="Cover preview" className="mb-3 max-h-56 w-full rounded-xl object-cover" />}
-            <div className="flex flex-wrap gap-2">
-              <label className={`${secondaryClass} cursor-pointer focus-within:border-accent`}>
-                {coverBusy ? "Uploading…" : fields.coverImage ? "Replace cover" : "Upload cover"}
-                <input
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp,image/gif"
-                  disabled={coverBusy}
-                  className="sr-only"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    e.target.value = "";
-                    if (file) void uploadCover(file);
-                  }}
-                />
-              </label>
-              {fields.coverImage && (
-                <button type="button" className={secondaryClass} onClick={() => update({ coverImage: "" })}>
-                  Remove cover
-                </button>
-              )}
-            </div>
-          </div>
-
-          {lossy && (
-            <p role="alert" className="rounded-xl border border-[var(--pulse)] px-3.5 py-2.5 text-sm text-[var(--pulse)]">
-              This post has formatting the editor cannot keep. It stays as it is unless you edit the text and save.
+          {backupFailed && (
+            <p role="alert" className="adm-notice warn">
+              <span>Brauzer zaxira nusxani saqlay olmayapti (joy to'lgan yoki yopiq). Tez-tez saqlab turing.</span>
             </p>
           )}
-
-          <Suspense fallback={<p className="text-sm text-muted">Loading editor…</p>}>
-            <RichTextEditor key={session} initialContent={fields.content} onReady={handleReady} onChange={handleContent} onBusyChange={setImageBusy} withAuth={withAuth} />
-          </Suspense>
-          <p className="-mt-2 text-xs text-muted">The list excerpt is generated from the start of the text.</p>
-        </div>
-      )}
-
-      {!offer && (
-        <div className="sticky bottom-0 z-10 mt-4 rounded-t-2xl border border-line-soft bg-bg-raised p-3">
-          <div className="flex flex-wrap items-center gap-2">
-            {published ? (
-              <button type="button" disabled={busy || !dirty} onClick={() => save()} className={primaryClass}>
-                {saving ? "Updating…" : "Update"}
-              </button>
-            ) : (
-              <>
-                <button type="button" disabled={busy} onClick={() => save("published")} className={primaryClass}>
-                  {saving === "published" ? "Publishing…" : "Publish"}
-                </button>
-                <button type="button" disabled={busy || (!!post && !dirty)} onClick={() => save("draft")} className={secondaryClass}>
-                  {saving === "draft" ? "Saving…" : "Save draft"}
-                </button>
-              </>
-            )}
-            {published && post && (
-              <a href={`/blog/${post.slug}`} target="_blank" rel="noreferrer" className={`${secondaryClass} no-underline`}>
-                View
-              </a>
-            )}
-            <span aria-live="polite" className="text-xs text-muted">
-              {notice ?? (dirty ? "Unsaved changes" : "")}
-            </span>
-          </div>
-          {error && <p role="alert" className="mt-2 text-sm text-[var(--pulse)]">{error}</p>}
-          {backupFailed && <p role="alert" className="mt-2 text-sm text-[var(--pulse)]">Browser backup is not working (storage full or blocked). Save often.</p>}
           {needsLogin && <LoginPanel onDone={() => finishLogin(true)} onCancel={() => finishLogin(false)} />}
         </div>
       )}
-    </div>
+
+      <div className="ped">
+        <div className="ped-main">
+          {lossy && (
+            <p role="alert" className="adm-notice warn">
+              <span>Bu maqolada muharrir saqlay olmaydigan bezak bor. Matnni o'zgartirib saqlamasangiz, u o'z holicha qoladi.</span>
+            </p>
+          )}
+          <div className="adm-card ped-paper">
+            <textarea
+              className="ped-title"
+              rows={2}
+              value={fields.title}
+              onChange={(e) => update({ title: e.target.value.replace(/\n/g, " ") })}
+              onKeyDown={(e) => e.key === "Enter" && e.preventDefault()}
+              placeholder="Sarlavha"
+              aria-label="Sarlavha"
+              maxLength={200}
+            />
+            <Suspense fallback={<p className="adm-help">Muharrir yuklanmoqda…</p>}>
+              <RichTextEditor key={session} initialContent={fields.content} onReady={handleReady} onChange={handleContent} onBusyChange={setImageBusy} withAuth={withAuth} />
+            </Suspense>
+          </div>
+        </div>
+
+        <aside className="ped-side" aria-label="Maqola sozlamalari">
+          <section className="adm-card flex flex-col gap-2 p-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className={`adm-badge ${published ? "ok" : "warn"}`}>{published ? "Chop etilgan" : post ? "Qoralama" : "Hali saqlanmagan"}</span>
+              {published && (
+                <a href={`/blog/${post.slug}`} target="_blank" rel="noreferrer" className="adm-help underline">
+                  Saytda ko'rish
+                </a>
+              )}
+            </div>
+            <p className="adm-help" aria-live="polite">
+              {notice ?? (dirty ? "Saqlanmagan o'zgarishlar bor" : post ? `Oxirgi saqlash: ${formatDayTime(post.updatedAt)}` : "Yozganlaringiz brauzerda ham saqlanib turadi.")}
+            </p>
+          </section>
+
+          <section className="adm-card flex flex-col gap-3 p-4">
+            <label className="adm-field">
+              Bo'lim
+              <select className="adm-input" value={fields.category} onChange={(e) => update({ category: e.target.value })}>
+                <option value="">Tanlanmagan</option>
+                {[...new Set([...CATEGORIES, ...(base.category ? [base.category] : [])])].map((c) => (
+                  <option key={c} value={c}>
+                    {adminCategoryLabel(c)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {post && (
+              <div className="adm-field">
+                Havola
+                <p className="adm-help break-all font-normal">
+                  /blog/{post.slug}
+                  <br />
+                  {post.publishedAt ? "Chop etilgani uchun o'zgarmaydi." : "Chop etilguncha sarlavhaga qarab o'zgaradi."}
+                </p>
+              </div>
+            )}
+          </section>
+
+          <section className="adm-card flex flex-col gap-3 p-4">
+            <p className="text-[13px] font-medium">Muqova rasmi</p>
+            {fields.coverImage && <img src={fields.coverImage} alt="Muqova" className="aspect-[1.9] w-full rounded-xl object-cover" />}
+            <label
+              className={`ped-drop ${dragging ? "over" : ""}`}
+              onDragOver={(e) => {
+                e.preventDefault();
+                setDragging(true);
+              }}
+              onDragLeave={() => setDragging(false)}
+              onDrop={(e) => {
+                e.preventDefault();
+                setDragging(false);
+                const file = e.dataTransfer.files[0];
+                if (file && !coverBusy) void uploadCover(file);
+              }}
+            >
+              <ImagePlus aria-hidden="true" />
+              {coverBusy ? "Yuklanmoqda…" : fields.coverImage ? "Almashtirish" : "Rasm tanlang yoki shu yerga tashlang"}
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                disabled={coverBusy}
+                className="sr-only"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  e.target.value = "";
+                  if (file) void uploadCover(file);
+                }}
+              />
+            </label>
+            {fields.coverImage && (
+              <button type="button" className="adm-btn" onClick={() => update({ coverImage: "" })}>
+                Muqovani olib tashlash
+              </button>
+            )}
+          </section>
+        </aside>
+      </div>
+
+      {confirming && (
+        <ConfirmDialog
+          title="Maqolani chop etasizmi?"
+          text={`«${fields.title}» saytda hamma uchun ochiladi. Havolasi shundan keyin o'zgarmaydi.`}
+          action="Ha, chop etish"
+          onConfirm={() => {
+            setConfirming(false);
+            void save("published");
+          }}
+          onClose={() => setConfirming(false)}
+        />
+      )}
+      {previewing && <PostPreview fields={fields} onClose={() => setPreviewing(false)} />}
+    </>
   );
 }

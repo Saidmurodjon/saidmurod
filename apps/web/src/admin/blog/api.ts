@@ -49,15 +49,15 @@ export async function request<T>(path: string, method = "GET", body?: unknown): 
   const json: unknown = await res.json().catch(() => null);
   const payload = json as { data?: T; error?: { message?: string } } | null;
   if (!res.ok || payload?.data === undefined) {
-    throw new ApiError(payload?.error?.message ?? `Request failed (${res.status})`, res.status);
+    throw new ApiError(payload?.error?.message ?? `So'rov bajarilmadi (${res.status})`, res.status);
   }
   return payload.data;
 }
 
 // Serverga yubormasdan oldin tekshiradi: 8 MB faylni bekorga yuklamaslik uchun.
 export function imageProblem(file: File) {
-  if (!IMAGE_TYPES.includes(file.type)) return `${file.name}: only JPEG, PNG, WebP or GIF.`;
-  if (file.size > MAX_IMAGE_BYTES) return `${file.name}: must be 8 MB or smaller.`;
+  if (!IMAGE_TYPES.includes(file.type)) return `${file.name}: faqat JPEG, PNG, WebP yoki GIF.`;
+  if (file.size > MAX_IMAGE_BYTES) return `${file.name}: 8 MB dan oshmasligi kerak.`;
   return null;
 }
 

@@ -1,16 +1,17 @@
+// Admin panelga kirish: Google yoki email va parol.
 import { useState, type FormEvent } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { oauthUrl } from "../components/auth/authApi";
 import { ProviderIcon } from "../components/auth/providerIcons";
-import { outlineButton } from "../components/auth/styles";
 import { API_BASE_URL } from "../config";
+import "./ui/admin.css";
 
 export function AdminLogin() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   // The server sends a Google account without admin rights back here.
   const [error, setError] = useState<string | null>(
-    params.get("error") === "not_admin" ? "This Google account is not an admin." : null,
+    params.get("error") === "not_admin" ? "Bu Google akkaunt admin emas." : null,
   );
   const [submitting, setSubmitting] = useState(false);
 
@@ -28,40 +29,43 @@ export function AdminLogin() {
       });
       if (!res.ok) {
         const body = await res.json().catch(() => null);
-        throw new Error(body?.error?.message ?? "Login failed");
+        throw new Error(body?.error?.message ?? "Kirib bo'lmadi");
       }
-      navigate("/admin/portfolio");
+      navigate("/admin/dashboard");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Login failed");
+      setError(err instanceof Error ? err.message : "Kirib bo'lmadi");
     } finally {
       setSubmitting(false);
     }
   }
 
-  const fieldClass =
-    "w-full rounded-2xl border border-line-soft bg-bg-raised px-4 py-3 text-sm text-ink outline-none placeholder:text-muted focus:border-accent";
-
   return (
-    <div className="flex min-h-screen items-center justify-center bg-bg px-5">
-      <form onSubmit={handleSubmit} className="w-full max-w-sm rounded-[20px] bg-bg-raised p-8 shadow-[var(--shadow)]">
-        <h1 className="mb-6 text-xl font-semibold text-ink">Admin</h1>
-        <div className="flex flex-col gap-3">
-          <input name="email" type="email" required placeholder="Email" className={fieldClass} />
-          <input name="password" type="password" required placeholder="Password" className={fieldClass} />
-        </div>
-        <button
-          type="submit"
-          disabled={submitting}
-          className="mt-5 w-full rounded-full bg-accent px-6 py-3 font-medium text-[var(--pill-primary-ink)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {submitting ? "…" : "Sign in"}
-        </button>
-        <a href={oauthUrl("google", "uz", "/admin/portfolio")} className={`${outlineButton} mt-3 w-full`}>
+    <main className="adm items-center justify-center p-4">
+      <form onSubmit={handleSubmit} className="adm-card flex w-full max-w-[360px] flex-col gap-3 p-6">
+        <span className="adm-logo" aria-hidden="true">S</span>
+        <h1 className="text-lg font-medium">Boshqaruv paneli</h1>
+        <a href={oauthUrl("google", "uz", "/admin/dashboard")} className="adm-btn">
           <ProviderIcon provider="google" />
-          Google
+          Google orqali kirish
         </a>
-        {error && <p className="mt-4 text-sm text-[var(--pulse)]">{error}</p>}
+        <p className="adm-help text-center">yoki</p>
+        <label className="adm-field">
+          Email
+          <input name="email" type="email" required autoComplete="username" className="adm-input" />
+        </label>
+        <label className="adm-field">
+          Parol
+          <input name="password" type="password" required autoComplete="current-password" className="adm-input" />
+        </label>
+        <button type="submit" disabled={submitting} className="adm-btn primary mt-1">
+          {submitting ? "Tekshirilmoqda…" : "Kirish"}
+        </button>
+        {error && (
+          <p role="alert" className="adm-notice danger">
+            <span>{error}</span>
+          </p>
+        )}
       </form>
-    </div>
+    </main>
   );
 }
