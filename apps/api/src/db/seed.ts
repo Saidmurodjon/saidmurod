@@ -85,15 +85,15 @@ async function seed() {
           titleUz: "Ilmiy tadqiqotchi",
           titleEn: "Researcher",
           titleRu: "Исследователь",
-          shortDescriptionUz: "Elektr tarmoqlarida kuchlanish nomutanosibligi va transformatorlarning issiqlik holati bo'yicha tadqiqot.",
-          shortDescriptionEn: "Research on voltage unbalance and transformer thermal behaviour in electrical distribution networks.",
-          shortDescriptionRu: "Исследования несимметрии напряжения и теплового состояния трансформаторов в электрических сетях.",
+          shortDescriptionUz: "Elektr ta'minoti, muqobil energiya manbalari va elektr tarmoqlari xavfsizligi bo'yicha tadqiqotlar.",
+          shortDescriptionEn: "Research on power supply, alternative energy sources and the safety of electrical grids.",
+          shortDescriptionRu: "Исследования по электроснабжению, альтернативным источникам энергии и безопасности электросетей.",
           detailIntroUz:
-            "Elektr tarmoqlaridagi kuchlanish nomutanosibligini modellashtiraman va transformatorlarning issiqlik holatini sun'iy intellekt usullari bilan bashorat qilaman.",
+            "Elektr ta'minoti, muqobil energiya manbalari va elektr tarmoqlari xavfsizligini tadqiq qilaman. Nashrlarim kuchlanish nomutanosibligi va transformatorlarning issiqlik holati haqida.",
           detailIntroEn:
-            "I model voltage unbalance in distribution networks and use AI methods to predict how transformers heat up.",
+            "I research power supply, alternative energy sources and the safety of electrical grids. My publications cover voltage unbalance and transformer heating.",
           detailIntroRu:
-            "Моделирую несимметрию напряжения в распределительных сетях и прогнозирую нагрев трансформаторов методами искусственного интеллекта.",
+            "Исследую электроснабжение, альтернативные источники энергии и безопасность электросетей. Мои публикации посвящены несимметрии напряжения и нагреву трансформаторов.",
           ctaLabelUz: "To'liq ilmiy profilni ko'rish",
           ctaLabelEn: "View full research profile",
           ctaLabelRu: "Смотреть полный научный профиль",
@@ -196,9 +196,9 @@ async function seed() {
       .insert(researchProfile)
       .values([
         {
-          introUz: "Elektr taqsimlash tarmoqlarining ishonchliligini o'rganaman: kuchlanish nomutanosibligi, transformatorlarning qizishi va ularni sun'iy intellekt yordamida oldindan aniqlash.",
-          introEn: "I study the reliability of electrical distribution networks: voltage unbalance, transformer heating, and how to predict both with AI.",
-          introRu: "Изучаю надёжность распределительных электросетей: несимметрию напряжения, нагрев трансформаторов и их прогнозирование с помощью ИИ.",
+          introUz: "Elektr ta'minoti, muqobil energiya manbalari, elektr tarmoqlari xavfsizligi va energiya samaradorligini o'rganaman.",
+          introEn: "I study power supply, alternative energy sources, the safety of electrical grids and energy efficiency.",
+          introRu: "Изучаю электроснабжение, альтернативные источники энергии, безопасность электросетей и энергоэффективность.",
         },
       ])
       .onConflictDoNothing();
