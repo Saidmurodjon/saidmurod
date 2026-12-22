@@ -1,50 +1,4 @@
-/* Kirish sahifasi: Tailwind bilan ifodalab bo'lmaydigan qism (doim to'q chap
-   panel ranglari va animatsiyalar). Ranglar globals.css tokenlaridan yasaladi,
-   shu faylda yangi hex yo'q. */
-
-/* Panel ikkala mavzuda ham to'q: kunduzi --ink fon bo'ladi, tunda --bg-raised. */
-.auth-panel {
-  --panel: var(--ink);
-  --panel-ink: var(--bg);
-  --phase-1: color-mix(in oklab, var(--accent) 55%, var(--panel-ink));
-  --phase-2: color-mix(in oklab, var(--pulse) 75%, var(--panel-ink));
-  --phase-3: color-mix(in oklab, var(--panel-ink) 80%, var(--panel));
-  color: var(--panel-ink);
-  background: linear-gradient(
-    155deg,
-    color-mix(in oklab, var(--accent) 55%, var(--panel)) 0%,
-    var(--panel) 48%,
-    color-mix(in oklab, var(--panel) 70%, black) 100%
-  );
-}
-:root[data-theme="dark"] .auth-panel {
-  --panel: var(--bg-raised);
-  --panel-ink: var(--ink);
-  background: linear-gradient(
-    155deg,
-    color-mix(in oklab, var(--accent) 26%, var(--panel)) 0%,
-    var(--panel) 52%,
-    var(--bg) 100%
-  );
-}
-/* Zarrachalar kun mavzusida oq fon uchun to'q ranglangan; to'q panelda ular
-   ko'rinmay qolardi. invert + 180° yorqinlikni teskari qilib, tusni saqlaydi. */
-:root[data-theme="light"] .auth-field {
-  filter: invert(1) hue-rotate(180deg) brightness(1.25);
-}
-/* Matn ostida zarrachalar xiralashadi, o'qishga xalal bermaydi. */
-.auth-shade {
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    color-mix(in oklab, var(--panel) 45%, transparent) 45%,
-    color-mix(in oklab, var(--panel) 82%, transparent) 100%
-  );
-}
-.auth-glass {
-  background: color-mix(in oklab, var(--panel-ink) 9%, transparent);
-  border: 1px solid color-mix(in oklab, var(--panel-ink) 18%, transparent);
-}
+/* Kirish kartasi elementlarining chiqish animatsiyasi. */
 
 /* Karta elementlari birin-ketin pastdan chiqadi. */
 .auth-rise > * {
@@ -55,21 +9,10 @@
 .auth-rise > :nth-child(4) { animation-delay: 135ms; }
 .auth-rise > :nth-child(n + 5) { animation-delay: 180ms; }
 
-.auth-wave-flow { animation: auth-flow 9s linear infinite; }
-.auth-dot { animation: auth-pulse 2s ease-out infinite; }
-
 @keyframes auth-rise {
   from { opacity: 0; transform: translateY(14px); }
 }
-/* Bir to'liq davrga siljiydi (viewBox birligida 300), shuning uchun uloq ko'rinmaydi. */
-@keyframes auth-flow {
-  to { transform: translateX(-300px); }
-}
-@keyframes auth-pulse {
-  from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--phase-2) 65%, transparent); }
-  70%, to { box-shadow: 0 0 0 8px transparent; }
-}
 
 @media (prefers-reduced-motion: reduce) {
-  .auth-rise > *, .auth-wave-flow, .auth-dot { animation: none; }
+  .auth-rise > * { animation: none; }
 }

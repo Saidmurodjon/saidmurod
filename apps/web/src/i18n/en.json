@@ -321,11 +321,6 @@
     "forgotLink": "Forgot your password?",
     "back": "Back to sign in",
     "verified": "Your email is confirmed.",
-    "panel": {
-      "badge": "Three-phase current",
-      "title": "Your account on saidmurod.com",
-      "text": "You can read the site and the blog without an account. If you create one, you can delete it yourself at any time."
-    },
     "tg": {
       "title": "Confirm in Telegram",
       "text": "In the bot, press Start and then “Confirm sign-in”. This page will then continue by itself.",
@@ -461,7 +456,10 @@
       "title": "CV",
       "description": "CV of Saidmurod Hamdam: software development, energy audit, projects, education, certificates and publications. PDF available."
     },
-    "blog": {"title": "Blog", "description": "Saidmurod Hamdam's blog: articles on energy, technology and personal growth (in Uzbek)."},
+    "blog": {
+      "title": "Blog",
+      "description": "Saidmurod Hamdam's blog: articles on energy, technology and personal growth (in Uzbek)."
+    },
     "home": {
       "title": "Saidmurod Hamdam | Full-stack developer and energy auditor",
       "description": "Saidmurod Hamdam: full-stack developer, certified energy auditor and power-engineering researcher based in Uzbekistan."

@@ -321,11 +321,6 @@
     "forgotLink": "Parolni unutdingizmi?",
     "back": "Kirishga qaytish",
     "verified": "Email tasdiqlandi.",
-    "panel": {
-      "badge": "Uch fazali tok",
-      "title": "saidmurod.com saytidagi hisobingiz",
-      "text": "Sayt va blogni hisobsiz ham o'qish mumkin. Hisob ochsangiz, uni istalgan vaqtda o'zingiz o'chira olasiz."
-    },
     "tg": {
       "title": "Telegram'da tasdiqlang",
       "text": "Botda «Start» tugmasini, keyin «Kirishni tasdiqlash» tugmasini bosing. Shundan so'ng bu sahifa o'zi davom etadi.",
@@ -461,7 +456,10 @@
       "title": "CV",
       "description": "Saidmurod Hamdamning CV'si: dasturlash, energiya auditi, loyihalar, ta'lim, sertifikatlar va nashrlar. PDF shaklida yuklab olish mumkin."
     },
-    "blog": {"title": "Blog", "description": "Saidmurod Hamdam blogi: energetika, texnologiya va shaxsiy rivojlanish haqida maqolalar."},
+    "blog": {
+      "title": "Blog",
+      "description": "Saidmurod Hamdam blogi: energetika, texnologiya va shaxsiy rivojlanish haqida maqolalar."
+    },
     "home": {
       "title": "Saidmurod Hamdam | Full-stack dasturchi va energiya auditori",
       "description": "Saidmurod Hamdam: full-stack dasturchi, sertifikatlangan energiya auditori va elektr energetikasi tadqiqotchisi."
