@@ -76,6 +76,13 @@ export interface Publication {
   sortOrder: number;
 }
 
+// What one ORCID sync did; `added` holds the titles of the new papers.
+export interface OrcidSyncResult {
+  found: number;
+  added: string[];
+  updated: number;
+}
+
 // List shape of a blog post: no `content`, since lists never show the full text.
 export interface BlogPostSummary {
   id: number;

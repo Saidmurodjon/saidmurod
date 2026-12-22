@@ -95,6 +95,7 @@
     "title": "Research",
     "intro": "I study the reliability of electrical distribution networks: voltage unbalance, transformer heating, and how to predict both with AI.",
     "profilesLabel": "Profiles",
+    "citations": "Citations: {n}",
     "publicationsLabel": "Publications",
     "blogLabel": "From the blog",
     "blogAll": "All posts",

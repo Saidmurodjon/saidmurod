@@ -25,6 +25,12 @@ WEB_BASE_URL = "https://saidmurod.com"
 # WEB_BASE_URL with localhost addresses.
 API_BASE_URL = "https://api.saidmurod.com"
 BLOG_IMAGES_PUBLIC_URL = "https://img.saidmurod.com"
+# Papers on /research are pulled from this public ORCID profile.
+ORCID_ID = "0009-0001-5136-5830"
+
+# Daily ORCID sync (src/index.ts), 03:00 UTC = 08:00 in Tashkent.
+[triggers]
+crons = ["0 3 * * *"]
 
 # Secrets — never put these here, set them with:
 #   wrangler secret put JWT_SECRET

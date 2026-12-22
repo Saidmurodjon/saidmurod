@@ -1,5 +1,7 @@
 import type { Context } from "hono";
 import { HTTPException } from "hono/http-exception";
+import { env } from "../../config/env";
+import { syncOrcidPublications } from "../../services/orcidSync.service";
 import {
   getAllPublications,
   updatePublication,
@@ -12,6 +14,11 @@ import {
 export async function listAllPublications(c: Context) {
   const items = await getAllPublications();
   return c.json({ data: items });
+}
+
+// The same sync as the daily one, for when the owner doesn't want to wait.
+export async function syncPublications(c: Context) {
+  return c.json({ data: await syncOrcidPublications(env.orcidId) });
 }
 
 export async function postPublication(c: Context) {

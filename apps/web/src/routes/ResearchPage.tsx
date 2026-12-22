@@ -152,11 +152,19 @@ export function ResearchPage() {
           <ol className="flex flex-col gap-5">
             {(items ?? []).map((pub) => (
               <li key={pub.id} className="rounded-2xl bg-bg-raised p-5">
-                <p className="font-medium text-ink">{pub.title}</p>
+                <p className="font-medium text-ink">
+                  {pub.url ? (
+                    <a href={pub.url} target="_blank" rel="noreferrer" className="text-ink no-underline hover:text-accent hover:underline">
+                      {pub.title}
+                    </a>
+                  ) : (
+                    pub.title
+                  )}
+                </p>
                 <p className="mt-1.5 text-sm text-muted">{pub.authors}</p>
                 <p className="mt-1 text-sm text-muted">
-                  {pub.venue} · {pub.year}
-                  {pub.citationCount ? ` · ${pub.citationCount}× cited` : ""}
+                  {[pub.venue, pub.year].filter(Boolean).join(" · ")}
+                  {pub.citationCount ? ` · ${t("research.citations").replace("{n}", String(pub.citationCount))}` : ""}
                 </p>
               </li>
             ))}

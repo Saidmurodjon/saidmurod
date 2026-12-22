@@ -16,5 +16,7 @@ export const env = {
   telegramBotToken: process.env.TELEGRAM_BOT_TOKEN ?? "",
   telegramBotUsername: process.env.TELEGRAM_BOT_USERNAME ?? "",
   telegramWebhookSecret: process.env.TELEGRAM_WEBHOOK_SECRET ?? "",
+  // Whose papers the publications sync pulls (public id, see wrangler.toml).
+  orcidId: process.env.ORCID_ID ?? "",
   isProduction: process.env.NODE_ENV === "production",
 };

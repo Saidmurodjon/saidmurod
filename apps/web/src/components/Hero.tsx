@@ -1,11 +1,13 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { useLocale } from "../i18n/LocaleContext";
+import { usePublications } from "../hooks/usePublications";
 import { useParticleField } from "../hooks/useParticleField";
 import { StatTile } from "./StatTile";
 
 export function Hero() {
   const { t, locale } = useLocale();
+  const { items: publications } = usePublications();
   const heroRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   useParticleField(canvasRef, heroRef);
@@ -42,7 +44,8 @@ export function Hero() {
           <StatTile target={5} suffix="+" label={t("stats.dev")} delay={0} />
           <StatTile target={2} suffix="+" label={t("stats.audit")} delay={0.08} />
           <StatTile target={70} suffix="+" label={t("stats.objects")} delay={0.16} />
-          <StatTile target={3} label={t("stats.publications")} delay={0.24} />
+          {/* API javob bermasa 0 emas, oxirgi ma'lum son ko'rinadi. */}
+          <StatTile target={publications?.length || 3} label={t("stats.publications")} delay={0.24} />
         </div>
       </div>
     </section>

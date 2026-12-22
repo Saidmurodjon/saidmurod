@@ -107,6 +107,8 @@ export const publications = sqliteTable("publications", {
   // routes/admin/publications.routes.ts).
   status: text("status").notNull().default("published"),
   sortOrder: integer("sort_order").notNull().default(0),
+  // The paper's id in ORCID, so the sync recognises it after its title is edited here.
+  orcidPutCode: integer("orcid_put_code").unique(),
 });
 
 // Singleton "about my research" summary shown on /research — always live,

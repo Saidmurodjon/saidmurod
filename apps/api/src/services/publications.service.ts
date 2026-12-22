@@ -1,13 +1,16 @@
-import { eq, asc } from "drizzle-orm";
+import { asc, desc, eq } from "drizzle-orm";
 import { getDb } from "../db/client";
 import { publications } from "../db/schema";
 
+// Papers from the ORCID sync have no manual position, so the year decides first.
+const NEWEST_FIRST = [desc(publications.year), asc(publications.sortOrder), desc(publications.id)];
+
 export async function getPublishedPublications() {
-  return getDb().select().from(publications).where(eq(publications.status, "published")).orderBy(asc(publications.sortOrder));
+  return getDb().select().from(publications).where(eq(publications.status, "published")).orderBy(...NEWEST_FIRST);
 }
 
 export async function getAllPublications() {
-  return getDb().select().from(publications).orderBy(asc(publications.sortOrder));
+  return getDb().select().from(publications).orderBy(...NEWEST_FIRST);
 }
 
 export interface PublicationPatch {

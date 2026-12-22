@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
-import type { EducationStageRecord, ProfileLink, Publication, ResearchProfileRecord } from "@saidmurod/shared";
+import { RefreshCw } from "lucide-react";
+import type { OrcidSyncResult, EducationStageRecord, ProfileLink, Publication, ResearchProfileRecord } from "@saidmurod/shared";
 import { API_BASE_URL } from "../config";
+import { request } from "./blog/api";
 
 type FormLocale = "Uz" | "En" | "Ru";
 const FORM_LOCALES: FormLocale[] = ["Uz", "En", "Ru"];
@@ -723,11 +725,28 @@ function PublicationsSection() {
   const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const [syncing, setSyncing] = useState(false);
+  const [syncNote, setSyncNote] = useState<string | null>(null);
+
   useEffect(() => {
-    fetch(`${API_BASE_URL}/api/admin/publications`, { credentials: "include" })
-      .then((res) => res.json())
-      .then((body: { data: Publication[] }) => setItems(body.data));
+    void request<Publication[]>("/api/admin/publications").then(setItems);
   }, []);
+
+  // Server buni har kuni o'zi ham qiladi; tugma yangi maqolani kutmaslik uchun.
+  async function syncOrcid() {
+    setSyncing(true);
+    setError(null);
+    setSyncNote(null);
+    try {
+      const { found, added, updated } = await request<OrcidSyncResult>("/api/admin/publications/sync", "POST");
+      setItems(await request<Publication[]>("/api/admin/publications"));
+      setSyncNote(`ORCID'da ${found} ta maqola bor. Yangi qo'shildi: ${added.length}, to'ldirildi: ${updated}.`);
+    } catch {
+      setError("ORCID'dan olib bo'lmadi. Birozdan keyin qayta urinib ko'ring.");
+    } finally {
+      setSyncing(false);
+    }
+  }
 
   async function patchItem(id: number, patch: Record<string, unknown>) {
     const res = await fetch(`${API_BASE_URL}/api/admin/publications/${id}`, {
@@ -809,15 +828,19 @@ function PublicationsSection() {
 
   return (
     <div>
-      <div className="mb-3 flex items-center justify-between">
-        <p className="text-sm text-muted">/research sahifasida ko'rinadigan nashrlar.</p>
-        <button
-          type="button"
-          onClick={() => setCreating((v) => !v)}
-          className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-[var(--pill-primary-ink)] hover:opacity-90"
-        >
-          {creating ? "Bekor qilish" : "+ Yangi nashr"}
-        </button>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <p className="max-w-xl text-sm text-muted">
+          Yangi maqolalar har kuni ORCID'dan o'zi qo'shiladi. Saytda ko'rinmasligi kerak bo'lsa, uni o'chirmang, qoralamaga qaytaring: o'chirilgani ertasiga qayta qo'shiladi.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className="adm-btn" disabled={syncing} onClick={() => void syncOrcid()}>
+            <RefreshCw aria-hidden="true" className={syncing ? "animate-spin motion-reduce:animate-none" : ""} />
+            {syncing ? "Olinmoqda…" : "ORCID'dan yangilash"}
+          </button>
+          <button type="button" className="adm-btn primary" onClick={() => setCreating((v) => !v)}>
+            {creating ? "Bekor qilish" : "+ Yangi nashr"}
+          </button>
+        </div>
       </div>
 
       {creating && (
@@ -834,6 +857,7 @@ function PublicationsSection() {
         </div>
       )}
 
+      {syncNote && <p role="status" className="adm-notice mb-3">{syncNote}</p>}
       {error && <p className="mb-3 text-sm text-[var(--pulse)]">{error}</p>}
 
       <div className="flex flex-col gap-3">

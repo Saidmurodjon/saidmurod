@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { zValidator } from "@hono/zod-validator";
 import { z } from "zod";
-import { listAllPublications, postPublication, patchPublication, removePublication } from "../../controllers/admin/publications.controller";
+import { listAllPublications, syncPublications, postPublication, patchPublication, removePublication } from "../../controllers/admin/publications.controller";
 import { requireAdminAuth } from "../../middlewares/requireAdminAuth";
 
 const createSchema = z.object({
@@ -33,5 +33,6 @@ export const adminPublicationsRoutes = new Hono()
   .use("*", requireAdminAuth)
   .get("/", listAllPublications)
   .post("/", zValidator("json", createSchema), postPublication)
+  .post("/sync", syncPublications)
   .patch("/:id", zValidator("json", patchSchema), patchPublication)
   .delete("/:id", removePublication);
