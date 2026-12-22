@@ -75,6 +75,10 @@
 - Yo'nalish kartasi butunlay havola bo'ldi, menyu tugmasi va footer havolalarining bosiladigan maydoni kattalashdi, bog'lanish bo'limiga telefon raqami qo'shildi.
 - Hero zarrachalari matndan uzoqlashtirildi: keng ekranda faqat o'ng tomonda, torroq ekranda xira.
 
+## 2026-12-22 — Claude va Claude Duet konnektori
+
+- API'ga `/mcp` endpointi qo'shildi: Claude blog, loyihalar, nashrlar va profil matnlarini o'qiydi, tahrirlaydi, chop etadi, aloqa xabarlariga email orqali javob beradi. O'chirish vositasi yo'q. Ulash tartibi: [CLAUDE_ULASH.md](./CLAUDE_ULASH.md).
+
 ## Push holati
 
 Barcha yuqoridagi commitlar `main` branch orqali `github.com/Saidmurodjon/saidmurod`ga push qilingan va **production'da jonli**: `https://saidmurod.com` (Cloudflare Pages) + `https://saidmurod-api.saidmurodjon1020.workers.dev` (Cloudflare Workers).

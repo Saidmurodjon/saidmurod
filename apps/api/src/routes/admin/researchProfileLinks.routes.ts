@@ -9,7 +9,7 @@ import {
 } from "../../controllers/admin/researchProfileLinks.controller";
 import { requireAdminAuth } from "../../middlewares/requireAdminAuth";
 
-const createSchema = z.object({
+const createProfileLinkSchema = z.object({
   label: z.string().min(1),
   href: z.string().url(),
   mono: z.string().min(1).max(3),
@@ -19,7 +19,7 @@ const createSchema = z.object({
   sortOrder: z.number().int().default(0),
 });
 
-const patchSchema = z.object({
+export const patchProfileLinkSchema = z.object({
   label: z.string().min(1).optional(),
   href: z.string().url().optional(),
   mono: z.string().min(1).max(3).optional(),
@@ -32,6 +32,6 @@ const patchSchema = z.object({
 export const adminResearchProfileLinksRoutes = new Hono()
   .use("*", requireAdminAuth)
   .get("/", listAllProfileLinks)
-  .post("/", zValidator("json", createSchema), postProfileLink)
-  .patch("/:id", zValidator("json", patchSchema), patchProfileLink)
+  .post("/", zValidator("json", createProfileLinkSchema), postProfileLink)
+  .patch("/:id", zValidator("json", patchProfileLinkSchema), patchProfileLink)
   .delete("/:id", removeProfileLink);

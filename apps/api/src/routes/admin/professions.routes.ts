@@ -14,7 +14,7 @@ const slugField = z
   .min(1)
   .regex(/^[a-z0-9-]+$/, "slug: only lowercase letters, numbers and hyphens");
 
-const createSchema = z.object({
+const createProfessionSchema = z.object({
   slug: slugField,
   icon: z.string().min(1).default("code"),
   ctaPath: z.string().nullable().optional(),
@@ -43,7 +43,7 @@ const createSchema = z.object({
   ctaLabelRu: z.string().nullable().optional(),
 });
 
-const patchSchema = z.object({
+export const patchProfessionSchema = z.object({
   slug: slugField.optional(),
   icon: z.string().min(1).optional(),
   ctaPath: z.string().nullable().optional(),
@@ -75,6 +75,6 @@ const patchSchema = z.object({
 export const adminProfessionsRoutes = new Hono()
   .use("*", requireAdminAuth)
   .get("/", listAllProfessions)
-  .post("/", zValidator("json", createSchema), postProfession)
-  .patch("/:id", zValidator("json", patchSchema), patchProfession)
+  .post("/", zValidator("json", createProfessionSchema), postProfession)
+  .patch("/:id", zValidator("json", patchProfessionSchema), patchProfession)
   .delete("/:id", removeProfession);

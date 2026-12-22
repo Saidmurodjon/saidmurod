@@ -4,7 +4,7 @@ import { z } from "zod";
 import { listAllPublications, syncPublications, postPublication, patchPublication, removePublication } from "../../controllers/admin/publications.controller";
 import { requireAdminAuth } from "../../middlewares/requireAdminAuth";
 
-const createSchema = z.object({
+export const createPublicationSchema = z.object({
   title: z.string().min(1),
   authors: z.string().min(1),
   venue: z.string().min(1),
@@ -18,7 +18,7 @@ const createSchema = z.object({
   sortOrder: z.number().int().default(0),
 });
 
-const patchSchema = z.object({
+export const patchPublicationSchema = z.object({
   title: z.string().min(1).optional(),
   authors: z.string().min(1).optional(),
   venue: z.string().min(1).optional(),
@@ -32,7 +32,7 @@ const patchSchema = z.object({
 export const adminPublicationsRoutes = new Hono()
   .use("*", requireAdminAuth)
   .get("/", listAllPublications)
-  .post("/", zValidator("json", createSchema), postPublication)
+  .post("/", zValidator("json", createPublicationSchema), postPublication)
   .post("/sync", syncPublications)
-  .patch("/:id", zValidator("json", patchSchema), patchPublication)
+  .patch("/:id", zValidator("json", patchPublicationSchema), patchPublication)
   .delete("/:id", removePublication);

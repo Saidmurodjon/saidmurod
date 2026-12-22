@@ -263,6 +263,7 @@ bun run db:migrate:remote
 | [docs/WEBURLS.md](./docs/WEBURLS.md) | Sahifalar va route'lar |
 | [docs/SAHIFALAR.md](./docs/SAHIFALAR.md) | Sahifalar mazmuni |
 | [docs/DIZAYN.md](./docs/DIZAYN.md) | Dizayn tizimi |
+| [docs/CLAUDE_ULASH.md](./docs/CLAUDE_ULASH.md) | Claude va Claude Duet'ni saytga ulash |
 | [docs/CHANGELOG.md](./docs/CHANGELOG.md) | O'zgarishlar tarixi |
 
 Hissa qo'shishdan oldin [CLAUDE.md](./CLAUDE.md)dagi qoidalar bilan tanishib chiqing — xususan, har bir yangi matn uchala tilga birdaniga qo'shiladi, har bir endpoint kirish ma'lumotlarini validatsiya qiladi va `any` turi ishlatilmaydi.

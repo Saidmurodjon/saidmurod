@@ -14,7 +14,7 @@ const slugField = z
   .min(1)
   .regex(/^[a-z0-9-]+$/, "slug: only lowercase letters, numbers and hyphens");
 
-const createSchema = z.object({
+const createEducationStageSchema = z.object({
   slug: slugField,
   labelUz: z.string().min(1),
   labelEn: z.string().min(1),
@@ -28,7 +28,7 @@ const createSchema = z.object({
   sortOrder: z.number().int().default(0),
 });
 
-const patchSchema = z.object({
+export const patchEducationStageSchema = z.object({
   slug: slugField.optional(),
   labelUz: z.string().min(1).optional(),
   labelEn: z.string().min(1).optional(),
@@ -45,6 +45,6 @@ const patchSchema = z.object({
 export const adminEducationStagesRoutes = new Hono()
   .use("*", requireAdminAuth)
   .get("/", listAllEducationStages)
-  .post("/", zValidator("json", createSchema), postEducationStage)
-  .patch("/:id", zValidator("json", patchSchema), patchEducationStage)
+  .post("/", zValidator("json", createEducationStageSchema), postEducationStage)
+  .patch("/:id", zValidator("json", patchEducationStageSchema), patchEducationStage)
   .delete("/:id", removeEducationStage);

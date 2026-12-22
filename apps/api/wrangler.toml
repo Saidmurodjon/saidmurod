@@ -35,6 +35,7 @@ crons = ["0 3 * * *"]
 # Secrets — never put these here, set them with:
 #   wrangler secret put JWT_SECRET
 #   wrangler secret put RESEND_API_KEY
+#   wrangler secret put MCP_TOKEN            key for the Claude connector (docs/CLAUDE_ULASH.md); unset = off
 #
 # Visitor sign-in (/api/auth). Each provider stays off, and its button hidden,
 # until all of its values are set (locally: in .dev.vars). `bun run auth:setup

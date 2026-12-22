@@ -10,7 +10,7 @@ const categorySlug = z
   .regex(/^[a-z0-9-]+$/, "categories: only lowercase letters, numbers and hyphens");
 const categories = z.array(categorySlug).min(1, "categories: at least one is required");
 
-const createSchema = z.object({
+export const createPortfolioItemSchema = z.object({
   slug: z
     .string()
     .min(1)
@@ -27,7 +27,7 @@ const createSchema = z.object({
   sortOrder: z.number().int().default(0),
 });
 
-const patchSchema = z.object({
+export const patchPortfolioItemSchema = z.object({
   title: z.string().min(1).optional(),
   description: z.string().min(1).optional(),
   categories: categories.optional(),
@@ -43,6 +43,6 @@ const patchSchema = z.object({
 export const adminPortfolioRoutes = new Hono()
   .use("*", requireAdminAuth)
   .get("/", listAllPortfolioItems)
-  .post("/", zValidator("json", createSchema), postPortfolioItem)
-  .patch("/:id", zValidator("json", patchSchema), patchPortfolioItem)
+  .post("/", zValidator("json", createPortfolioItemSchema), postPortfolioItem)
+  .patch("/:id", zValidator("json", patchPortfolioItemSchema), patchPortfolioItem)
   .delete("/:id", removePortfolioItem);

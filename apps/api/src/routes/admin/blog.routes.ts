@@ -14,7 +14,7 @@ import { BLOG_IMAGE_EXTENSIONS } from "../../services/blogImage.service";
 
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 
-const createSchema = z.object({
+export const createBlogPostSchema = z.object({
   title: z.string().trim().min(1).max(200),
   content: z.string().min(1),
   coverImage: z.string().url().nullable().optional(),
@@ -22,9 +22,9 @@ const createSchema = z.object({
   status: z.enum(["draft", "published"]).default("draft"),
 });
 
-// Not createSchema.partial(): that keeps the "draft" default, so editing just
+// Not createBlogPostSchema.partial(): that keeps the "draft" default, so editing just
 // the title of a published post would silently unpublish it.
-const patchSchema = createSchema.extend({ status: z.enum(["draft", "published"]) }).partial();
+export const patchBlogPostSchema = createBlogPostSchema.extend({ status: z.enum(["draft", "published"]) }).partial();
 
 const imageSchema = z.object({
   file: z
@@ -38,6 +38,6 @@ export const adminBlogRoutes = new Hono()
   .get("/", listAllBlogPosts)
   .post("/images", zValidator("form", imageSchema), postBlogImage)
   .get("/:id", getAnyBlogPost)
-  .post("/", zValidator("json", createSchema), postBlogPost)
-  .patch("/:id", zValidator("json", patchSchema), patchBlogPost)
+  .post("/", zValidator("json", createBlogPostSchema), postBlogPost)
+  .patch("/:id", zValidator("json", patchBlogPostSchema), patchBlogPost)
   .delete("/:id", removeBlogPost);

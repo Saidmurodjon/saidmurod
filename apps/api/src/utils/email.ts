@@ -2,16 +2,13 @@ import { Resend } from "resend";
 import { env } from "../config/env";
 import type { ContactMessage } from "@saidmurod/shared";
 
-let cachedClient: Resend | null = null;
-
+// Built on each use: it only holds the key, and a cached one would outlive a
+// changed key (in tests it sent other files' mail to the real API).
 function getResendClient(): Resend {
-  if (!cachedClient) {
-    if (!env.resendApiKey) {
-      throw new Error("RESEND_API_KEY is not set");
-    }
-    cachedClient = new Resend(env.resendApiKey);
+  if (!env.resendApiKey) {
+    throw new Error("RESEND_API_KEY is not set");
   }
-  return cachedClient;
+  return new Resend(env.resendApiKey);
 }
 
 // Exported for authEmail.ts: every value placed into mail HTML goes through this.

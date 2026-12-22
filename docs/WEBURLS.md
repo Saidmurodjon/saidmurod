@@ -24,3 +24,6 @@ https://saidmurod.com/:locale/login
 https://saidmurod.com/:locale/reset
 https://saidmurod.com/:locale/account
 https://saidmurod.com/:locale/privacy
+
+Claude konnektori (MCP, faqat kalit bilan, CLAUDE_ULASH.md ga qarang)
+https://api.saidmurod.com/mcp

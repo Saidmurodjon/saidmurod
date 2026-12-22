@@ -6,6 +6,8 @@ export const env = {
   // Own public address, used for OAuth redirect URIs and mail links. Config, not
   // the request's Host header, so a forged header can't redirect sign-in codes.
   apiBaseUrl: process.env.API_BASE_URL ?? "http://localhost:8787",
+  // Key Claude sends to /mcp; empty means the connector is off.
+  mcpToken: process.env.MCP_TOKEN ?? "",
   // Visitor sign-in providers. A provider with a missing value is simply off.
   googleClientId: process.env.GOOGLE_CLIENT_ID ?? "",
   googleClientSecret: process.env.GOOGLE_CLIENT_SECRET ?? "",
