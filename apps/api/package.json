@@ -4,10 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "wrangler dev --var API_BASE_URL:http://localhost:8787 --var WEB_BASE_URL:http://localhost:5173",
     "test": "bun test",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "wrangler d1 migrations apply saidmurod --local",
+    "admin:password": "bun run src/db/adminPasswordSql.ts",
     "db:seed": "bun run src/db/seed.ts",
     "deploy": "wrangler deploy",
     "deploy:dry-run": "wrangler deploy --dry-run",

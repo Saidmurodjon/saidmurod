@@ -3,7 +3,12 @@
 // crypto.subtle is available on both Bun and Workers. Iteration count is
 // stored alongside each hash so it can be raised later without invalidating
 // passwords hashed under the old count.
-const ITERATIONS = 210_000;
+//
+// 100,000 is the most Cloudflare's production runtime accepts: above it,
+// deriveBits throws NotSupportedError. `wrangler dev` and Bun have no such cap,
+// so a higher value passes every local check and breaks login only once deployed.
+// https://github.com/cloudflare/workerd/issues/1346
+const ITERATIONS = 100_000;
 const SALT_BYTES = 16;
 const HASH_BYTES = 32;
 
@@ -43,6 +48,12 @@ export async function verifyPassword(plain: string, hash: string): Promise<boole
   const [, iterationsRaw, saltHex, expected] = parts;
   if (!iterationsRaw || !saltHex || !expected) return false;
   const iterations = Number(iterationsRaw);
+  // A hash made with more iterations can never be checked in production, so it
+  // counts as a wrong password everywhere instead of a 500 only there.
+  if (!Number.isInteger(iterations) || iterations < 1 || iterations > ITERATIONS) {
+    console.error(`Stored password hash uses ${iterationsRaw} PBKDF2 iterations (max ${ITERATIONS}); reset that password`);
+    return false;
+  }
   const salt = fromHex(saltHex);
   const derived = toHex(await deriveBits(plain, salt, iterations));
 

@@ -15,6 +15,20 @@
       "when": 1797907027829,
       "tag": "0001_blog",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797914986498,
+      "tag": "0002_visitor_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797915346627,
+      "tag": "0003_plain_site_copy",
+      "breakpoints": true
     }
   ]
 }

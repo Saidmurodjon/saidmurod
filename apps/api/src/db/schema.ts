@@ -6,7 +6,7 @@
 // Drizzle maps these back to string[] / boolean / Date in JS, so services and
 // the API response shape are unchanged.
 import { sql } from "drizzle-orm";
-import { sqliteTable, text, integer } from "drizzle-orm/sqlite-core";
+import { sqliteTable, text, integer, primaryKey, index } from "drizzle-orm/sqlite-core";
 
 // Replaces Postgres `serial` — an INTEGER PRIMARY KEY is SQLite's rowid alias.
 const id = () => integer("id").primaryKey({ autoIncrement: true });
@@ -204,3 +204,97 @@ export const adminUsers = sqliteTable("admin_users", {
   passwordHash: text("password_hash").notNull(),
   createdAt: createdTimestamp("created_at"),
 });
+
+// Visitor accounts. Deliberately separate from admin_users: a visitor must
+// never be able to turn into an admin through a shared table, id or token.
+export const users = sqliteTable("users", {
+  // Random UUID rather than a rowid, so ids say nothing about how many there are.
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  // Always stored lowercased. Null for Telegram-only accounts (SQLite allows
+  // many NULLs under a unique index).
+  email: text("email").unique(),
+  emailVerified: flag("email_verified").notNull().default(false),
+  // Null when the account only signs in through an external provider.
+  passwordHash: text("password_hash"),
+  picture: text("picture"),
+  // Set by hand to lock an account out; nothing in the UI writes it yet.
+  blockedAt: timestamp("blocked_at"),
+  createdAt: createdTimestamp("created_at"),
+});
+
+// External accounts linked to a visitor; one visitor can have several.
+export const userIdentities = sqliteTable(
+  "user_identities",
+  {
+    provider: text("provider", { enum: ["google", "github", "telegram"] }).notNull(),
+    // The provider's own permanent user id (emails and usernames can change hands).
+    subject: text("subject").notNull(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    createdAt: createdTimestamp("created_at"),
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.provider, table.subject] }),
+    userIdx: index("user_identities_user_idx").on(table.userId),
+  }),
+);
+
+// Signed-in browsers. Only the token's SHA-256 is kept, so a leaked database
+// copy cannot be replayed as a cookie.
+export const userSessions = sqliteTable(
+  "user_sessions",
+  {
+    tokenHash: text("token_hash").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    expiresAt: timestamp("expires_at").notNull(),
+    createdAt: createdTimestamp("created_at"),
+  },
+  (table) => ({ userIdx: index("user_sessions_user_idx").on(table.userId) }),
+);
+
+// Single-use links sent by email (confirm address, reset password). Hashed for
+// the same reason as sessions; the row is deleted when the link is used.
+export const userTokens = sqliteTable(
+  "user_tokens",
+  {
+    tokenHash: text("token_hash").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    purpose: text("purpose", { enum: ["verify", "reset"] }).notNull(),
+    expiresAt: timestamp("expires_at").notNull(),
+    createdAt: createdTimestamp("created_at"),
+  },
+  (table) => ({ userIdx: index("user_tokens_user_idx").on(table.userId) }),
+);
+
+// Telegram sign-ins in progress (about 10 minutes each): the site creates the
+// row, opening the bot claims it, pressing the button there confirms it, and
+// the site's next poll consumes it. The Telegram name is only held here until
+// the account is created.
+export const telegramLogins = sqliteTable("telegram_logins", {
+  nonceHash: text("nonce_hash").primaryKey(),
+  claimedBy: text("claimed_by"),
+  claimedName: text("claimed_name"),
+  confirmedAt: timestamp("confirmed_at"),
+  // Shown in the bot so people can recognise their own request.
+  device: text("device"),
+  place: text("place"),
+  createdAt: createdTimestamp("created_at"),
+});
+
+// Attempt counters. In the database because Worker isolates don't share
+// memory, so an in-memory counter is trivially bypassed.
+export const authThrottle = sqliteTable(
+  "auth_throttle",
+  {
+    key: text("key").primaryKey(),
+    count: integer("count").notNull(),
+    windowStart: timestamp("window_start").notNull(),
+  },
+  (table) => ({ windowIdx: index("auth_throttle_window_idx").on(table.windowStart) }),
+);

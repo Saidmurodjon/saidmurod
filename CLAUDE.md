@@ -50,7 +50,7 @@ Bu loyihada ishlashda amal qilinadigan qoidalar. `saidmurod.com` — vizitka + p
 
 ## Admin panel autentifikatsiyasi (JWT)
 
-- Parol hech qachon ochiq matnda saqlanmaydi — faqat hash qilingan holda (`admin_users.password_hash`). Hash Web Crypto (`crypto.subtle`) PBKDF2-SHA256 bilan olinadi (`utils/password.ts`), `bcrypt` kabi tashqi kutubxona shart emas. `Bun.password` (argon2id) ishlatilmaydi — Cloudflare Workers'da `Bun` global yo'q, production'da har bir login yiqilardi.
+- Parol hech qachon ochiq matnda saqlanmaydi — faqat hash qilingan holda (`admin_users.password_hash`). Hash Web Crypto (`crypto.subtle`) PBKDF2-SHA256 bilan olinadi (`utils/password.ts`), `bcrypt` kabi tashqi kutubxona shart emas. Iteratsiya soni 100 000 dan oshmaydi: Cloudflare production undan kattasini rad etadi, lokal `wrangler dev` esa rad etmaydi, shuning uchun xato faqat deploydan keyin bilinadi. `Bun.password` (argon2id) ishlatilmaydi — Cloudflare Workers'da `Bun` global yo'q, production'da har bir login yiqilardi.
 - JWT `JWT_SECRET` bilan imzolanadi, qisqa amal qilish muddati bilan (masalan 7 kun); token frontend'da **httpOnly, secure, sameSite cookie**da saqlanadi — `localStorage`da emas (XSS orqali o'g'irlanishining oldini olish uchun).
 - Har bir `/api/admin/*` endpoint `requireAdminAuth` middleware'i orqali o'tadi; bu middleware'siz admin route yozilmaydi.
 - `/admin/login`ga login urinishlari uchun rate-limit qo'yiladi (brute-force hujumidan himoya).

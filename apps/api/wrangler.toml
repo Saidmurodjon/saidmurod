@@ -21,11 +21,24 @@ routes = [{ pattern = "api.saidmurod.com", custom_domain = true }]
 [vars]
 CONTACT_NOTIFY_EMAIL = "info@saidmurod.com"
 WEB_BASE_URL = "https://saidmurod.com"
+# Used for OAuth redirect URIs and mail links. `bun run dev` overrides this and
+# WEB_BASE_URL with localhost addresses.
+API_BASE_URL = "https://api.saidmurod.com"
 BLOG_IMAGES_PUBLIC_URL = "https://img.saidmurod.com"
 
 # Secrets — never put these here, set them with:
 #   wrangler secret put JWT_SECRET
 #   wrangler secret put RESEND_API_KEY
+#
+# Visitor sign-in (/api/auth). Each provider stays off, and its button hidden,
+# until all of its values are set (locally: in .dev.vars):
+#   wrangler secret put GOOGLE_CLIENT_ID
+#   wrangler secret put GOOGLE_CLIENT_SECRET     redirect URI: <API_BASE_URL>/api/auth/google/callback
+#   wrangler secret put GITHUB_CLIENT_ID
+#   wrangler secret put GITHUB_CLIENT_SECRET     redirect URI: <API_BASE_URL>/api/auth/github/callback
+#   wrangler secret put TELEGRAM_BOT_TOKEN       from @BotFather
+#   wrangler secret put TELEGRAM_BOT_USERNAME    without the @
+#   wrangler secret put TELEGRAM_WEBHOOK_SECRET  random string, same value as setWebhook's secret_token
 
 # Cloudflare D1 (SQLite) — replaced Neon, whose free tier slept after idle and
 # made the first visitor wait for a cold start. Read in code via

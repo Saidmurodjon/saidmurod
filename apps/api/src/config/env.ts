@@ -3,5 +3,16 @@ export const env = {
   resendApiKey: process.env.RESEND_API_KEY ?? "",
   contactNotifyEmail: process.env.CONTACT_NOTIFY_EMAIL ?? "info@saidmurod.com",
   webBaseUrl: process.env.WEB_BASE_URL ?? "http://localhost:5173",
+  // Own public address, used for OAuth redirect URIs and mail links. Config, not
+  // the request's Host header, so a forged header can't redirect sign-in codes.
+  apiBaseUrl: process.env.API_BASE_URL ?? "http://localhost:8787",
+  // Visitor sign-in providers. A provider with a missing value is simply off.
+  googleClientId: process.env.GOOGLE_CLIENT_ID ?? "",
+  googleClientSecret: process.env.GOOGLE_CLIENT_SECRET ?? "",
+  githubClientId: process.env.GITHUB_CLIENT_ID ?? "",
+  githubClientSecret: process.env.GITHUB_CLIENT_SECRET ?? "",
+  telegramBotToken: process.env.TELEGRAM_BOT_TOKEN ?? "",
+  telegramBotUsername: process.env.TELEGRAM_BOT_USERNAME ?? "",
+  telegramWebhookSecret: process.env.TELEGRAM_WEBHOOK_SECRET ?? "",
   isProduction: process.env.NODE_ENV === "production",
 };

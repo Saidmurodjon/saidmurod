@@ -102,7 +102,7 @@ saidmurod/
 │       │   ├── middlewares/
 │       │   │   ├── errorHandler.ts, cors.ts
 │       │   │   ├── requireAdminAuth.ts             # Cookie'dagi JWT'ni tekshiradi
-│       │   │   └── rateLimit.ts                     # Login uchun (in-memory, Workers'da KV'ga almashtirilishi kerak)
+│       │   │   └── rateLimit.ts                     # Urinishlar chegarasi, D1'dagi auth_throttle jadvalida sanaladi
 │       │   └── utils/
 │       │       ├── jwt.ts, password.ts
 │       │       └── email.ts                        # Resend: sendContactNotification, sendContactReply
@@ -176,6 +176,7 @@ Qoida: **route → controller → service → db** (backend), **sahifa → hook 
 | `blog_subscribers` | `id`, `email` (**unique**), `unsubscribe_token` (**unique**), `unsubscribed_at`, `created_at` | Eski blogdan saqlangan ro'yxat; hozircha forma ham, xat ham yo'q |
 | `contact_messages` | `id`, `name`, `email`, `subject`, `message`, `is_read`, **`reply_text`**, **`replied_at`**, `created_at` | `reply_text`/`replied_at` — admin javobi yuborilgach to'ldiriladi |
 | `admin_users` | `id`, `email`, `password_hash`, `created_at` | 1 ta yozuv: `info@saidmurod.com` |
+| `users`, `user_identities`, `user_sessions`, `user_tokens`, `telegram_logins`, `auth_throttle` | Tashrifchi akkauntlari: profil, ulangan Google/GitHub/Telegram, sessiya va xat havolalari (faqat xeshi), Telegram kirish so'rovlari, urinishlar hisobi | `admin_users` bilan aloqasi yo'q |
 
 Migratsiyalar: `apps/api/drizzle/0000_init_d1.sql` — 2026-09-27da Neon (Postgres)dan D1 (SQLite)ga o'tilganda butun sxema bitta boshlang'ich migratsiya sifatida qayta yaratildi (eski Postgres migratsiyalari `0000`–`0012` git tarixida qoladi). SQLite'da massiv yo'qligi sababli `categories[]`, `tech_stack[]`, `skills_*[]` ustunlari JSON matn sifatida saqlanadi; API javob formati o'zgarmagan. Buyruqlar: `bun run db:generate` / `db:migrate` (lokal) / `db:migrate:remote` (production) / `db:seed` (lokal).
 
@@ -226,9 +227,9 @@ Lokal dev (`wrangler dev`) sirlarni `apps/api/.dev.vars`dan o'qiydi (`.gitignore
 
 - `apps/web` → Cloudflare Pages (build: `bun run build`, chiqish papkasi: `dist`). `/en/contact` kabi ichki sahifalarni Pages o'zi `index.html` bilan ochadi (SPA rejimi, `404.html` yo'q). `public/_redirects`ga `/index.html` manzilli qoida yozilmaydi — sababi o'sha fayl ichida.
 - `apps/api` → Cloudflare Workers (`bun run deploy` / `wrangler deploy`, dry-run uchun `bun run deploy:dry-run`). `wrangler` devDependency va bu ikki script `apps/api/package.json`ga qo'shildi.
-- **Muhim tuzatish**: parol hash'lash avval `Bun.password.hash/.verify` (argon2id) edi — bu Workers runtime'ida (`workerd`) mavjud emas (`Bun` global yo'q), production'da har bir login xatolik bergan bo'lardi. `apps/api/src/utils/password.ts` Web Crypto (`crypto.subtle`, PBKDF2-SHA256, 210 000 iteratsiya) ga o'tkazildi — bu ham Bun'da, ham Workers'da ishlaydi. Format: `pbkdf2$<iteratsiya>$<saltHex>$<hashHex>`. **Eslatma**: eski (agar mavjud bo'lsa) argon2id hash'lar endi mos kelmaydi — production'ga chiqishdan oldin `bun run db:seed` ichidagi/`seedAdmin.ts` orqali admin parolini qayta o'rnatish kerak.
+- **Muhim tuzatish**: parol hash'lash avval `Bun.password.hash/.verify` (argon2id) edi — bu Workers runtime'ida (`workerd`) mavjud emas (`Bun` global yo'q), production'da har bir login xatolik bergan bo'lardi. `apps/api/src/utils/password.ts` Web Crypto (`crypto.subtle`, PBKDF2-SHA256, 100 000 iteratsiya: Cloudflare production bundan kattasini rad etadi) ga o'tkazildi — bu ham Bun'da, ham Workers'da ishlaydi. Format: `pbkdf2$<iteratsiya>$<saltHex>$<hashHex>`. **Eslatma**: eski (agar mavjud bo'lsa) argon2id hash'lar endi mos kelmaydi — production'ga chiqishdan oldin `bun run db:seed` ichidagi/`seedAdmin.ts` orqali admin parolini qayta o'rnatish kerak.
 - `wrangler.toml`ga `compatibility_flags = ["nodejs_compat"]` qo'shildi — bu bo'lmasa `process.env` Workers'da `undefined` bo'lib, birinchi so'rovdayoq server yiqiladi. Shu faylga `[vars]` ostida `CONTACT_NOTIFY_EMAIL` va `WEB_BASE_URL` (maxfiy emas, shuning uchun commit qilinadi) ham qo'shildi — deploy'dan oldin `WEB_BASE_URL`ni haqiqiy domenga tekshirib qo'ying.
 - Maxfiy qiymatlar hali ham `wrangler secret put` orqali qo'lda o'rnatilishi kerak (kod bu ishni avtomatik qila olmaydi — Cloudflare hisobi kerak): `JWT_SECRET`, `RESEND_API_KEY`.
 - CORS (`middlewares/cors.ts`) allaqachon faqat `saidmurod.com`/`blog.saidmurod.com`/`localhost:5173`ga ruxsat beradi — o'zgartirish shart emas.
-- **Hal qilinmagan, bilib turish kerak bo'lgan cheklov**: `rateLimit.ts` hozircha in-memory (`Map`) — Cloudflare Workers'da har bir isolate alohida xotira ishlatgani uchun global rate-limit sifatida ishlamaydi (faqat bitta isolate ichida cheklaydi). Shaxsiy sayt trafigi uchun best-effort sifatida qoldirilgan; qattiqroq himoya kerak bo'lsa, Cloudflare KV yoki Durable Object'ga o'tkazish kerak (buning uchun Cloudflare hisobida KV namespace yaratish kerak).
+- **Rate-limit**: `rateLimit.ts` urinishlarni D1'dagi `auth_throttle` jadvalida bitta atomar upsert bilan sanaydi, shuning uchun chegara barcha Worker isolate'larida umumiy.
 - `bun test` (6/6 o'tdi) va `apps/web`da `bun run build` hamda `apps/api`da `wrangler deploy --dry-run` shu holatda muvaffaqiyatli tekshirildi.

@@ -14,7 +14,8 @@ function getResendClient(): Resend {
   return cachedClient;
 }
 
-function escapeHtml(value: string): string {
+// Exported for authEmail.ts: every value placed into mail HTML goes through this.
+export function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 }
 
@@ -29,6 +30,13 @@ async function assertSent(result: Awaited<ReturnType<Resend["emails"]["send"]>>)
   if (result.error) {
     throw new Error(`Resend failed to send email: ${result.error.message}`);
   }
+}
+
+// Sends one automatic email (no reply expected). Lets authEmail.ts build its
+// own content while the Resend client and the error check stay in this file.
+export async function sendEmail(mail: { to: string; subject: string; html: string; text: string }): Promise<void> {
+  const result = await getResendClient().emails.send({ from: "saidmurod.com <noreply@saidmurod.com>", ...mail });
+  await assertSent(result);
 }
 
 // Best-effort — a contact message is already saved to the DB before this

@@ -10,7 +10,7 @@ const loginSchema = z.object({
   password: z.string().min(1),
 });
 
-const loginRateLimit = rateLimit({ windowMs: 15 * 60 * 1000, max: 10 });
+const loginRateLimit = rateLimit({ name: "adminlogin", windowMinutes: 15, max: 10 });
 
 export const adminAuthRoutes = new Hono()
   .post("/login", loginRateLimit, zValidator("json", loginSchema), login)
