@@ -126,7 +126,7 @@ Sayt faqat brauzerda çiziladi (SPA), Telegram boti JS işlatmaydi. Eski blog bu
   2. Şu javob bergandan keyin Pages sozlamasida `VITE_API_URL` öçiriladi (yoki yangi manzilga almaştiriladi) va Pages qayta deploy qilinadi. U eski manzilda qolsa, koddagi yangi manzildan ustun turadi.
   3. `/admin` ga kirib tekşiriladi. Eski `workers.dev` manzil oçiq qoladi, keyin `workers_dev = false` qilinadi.
 - **Yagona dashboard:** `saidmurod.com/admin/dashboard` da blog körişlari, qoralamalar va eng köp öqilgan postlar ham bor. Eski blog dashboardi (izohlar, foydalanuvçilar, hujjatlar) köçmaydi va blog bilan birga töxtaydi.
-- Pages loyihasining ildiz papkasi `apps/web` bölişi şart, aks holda `functions/` işlamaydi. Deploydan keyin `curl -A TelegramBot` bilan tekşiriladi.
+- Pages loyihasining ildizi repo ildizi (`pages_build_output_dir = apps/web/dist`, 2026-12-22 da tekşirildi), Pages esa `functions/` ni faqat ildizdan qidiradi. Şuning uçun ildizda `functions` → `apps/web/functions` symlink bor, u öçirilsa `/blog` meta teglari va sitemap işlamaydi. Deploydan keyin `curl -A TelegramBot` bilan tekşiriladi.
 
 ### 4.8. Haqiqiy nusxa bilan sinov — bajarildi 2026-12-22 (lokal)
 9 ta post va 6 obunaçi lokal bazaga ikki marta kiritildi, takror yöq. Hamma postda matn, rasm, havola, röyxat va kod soni muharrirda ham bir xil, 11 ta rasmning hammasi oçiladi.
