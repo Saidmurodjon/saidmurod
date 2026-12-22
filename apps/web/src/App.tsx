@@ -9,6 +9,8 @@ import { PortfolioPage } from "./routes/PortfolioPage";
 import { ResearchPage } from "./routes/ResearchPage";
 import { ContactPage } from "./routes/ContactPage";
 import { NotFound } from "./routes/NotFound";
+import { BlogPage } from "./routes/BlogPage";
+import { BlogPostPage } from "./routes/BlogPostPage";
 import { AdminLogin } from "./admin/AdminLogin";
 import { AdminLayout } from "./admin/AdminLayout";
 import { AdminDashboard } from "./admin/AdminDashboard";
@@ -16,6 +18,8 @@ import { AdminPortfolio } from "./admin/AdminPortfolio";
 import { AdminProfessions } from "./admin/AdminProfessions";
 import { AdminResearch } from "./admin/AdminResearch";
 import { AdminMessages } from "./admin/AdminMessages";
+import { AdminBlog } from "./admin/AdminBlog";
+import { AdminBlogEditor } from "./admin/AdminBlogEditor";
 
 function ProfessionPageRoute() {
   const { slug } = useParams<{ slug: string }>();
@@ -39,6 +43,11 @@ export default function App() {
               <Route path="contact" element={<ContactPage />} />
               <Route path="*" element={<NotFound />} />
             </Route>
+
+            {/* Blog tilsiz manzilda: postlar faqat o'zbekcha, shuning uchun
+                bitta postning uchta tildagi nusxasi (dublikat URL) bo'lmasin. */}
+            <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/:slug" element={<BlogPostPage />} />
 
             {/* Catches paths that never match "/:locale" at all (e.g. stale
                 links from the old blog that used to live on this domain,
@@ -84,6 +93,22 @@ export default function App() {
               element={
                 <AdminLayout>
                   <AdminMessages />
+                </AdminLayout>
+              }
+            />
+            <Route
+              path="/admin/blog"
+              element={
+                <AdminLayout>
+                  <AdminBlog />
+                </AdminLayout>
+              }
+            />
+            <Route
+              path="/admin/blog/:id"
+              element={
+                <AdminLayout>
+                  <AdminBlogEditor />
                 </AdminLayout>
               }
             />
