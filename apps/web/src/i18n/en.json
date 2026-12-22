@@ -162,7 +162,37 @@
     "description": "The page you're looking for doesn't exist or has moved.",
     "cta": "Back to homepage"
   },
+  "blog": {
+    "title": "Blog",
+    "lede": "Notes on energy, technology and personal growth.",
+    "search": "Search posts",
+    "category": "Category",
+    "all": "All",
+    "sort": "Sort",
+    "newest": "Newest",
+    "popular": "Most read",
+    "loadMore": "Load more",
+    "loading": "Loading…",
+    "empty": "Nothing found.",
+    "emptyAll": "No posts yet.",
+    "reset": "Clear filters",
+    "error": "Could not load posts. Check your connection.",
+    "retry": "Try again",
+    "views": "{n} views",
+    "minutes": "{n} min read",
+    "share": "Share",
+    "copied": "Link copied",
+    "copyFailed": "Could not copy",
+    "back": "All posts",
+    "more": "More posts",
+    "categories": {
+      "energy": "Energy",
+      "technology": "Technology",
+      "personal": "Personal growth"
+    }
+  },
   "seo": {
+    "blog": {"title": "Blog", "description": "Saidmurod Hamdam's blog: articles on energy, technology and personal growth (in Uzbek)."},
     "home": {
       "title": "Saidmurod Hamdam — Full-stack developer & energy auditor",
       "description": "Portfolio of Saidmurod Hamdam: full-stack developer, certified energy auditor and power-engineering researcher based in Uzbekistan."

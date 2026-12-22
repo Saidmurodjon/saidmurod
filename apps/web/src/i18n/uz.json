@@ -162,7 +162,37 @@
     "description": "Siz qidirayotgan sahifa mavjud emas yoki boshqa manzilga ko'chirilgan.",
     "cta": "Bosh sahifaga qaytish"
   },
+  "blog": {
+    "title": "Blog",
+    "lede": "Energetika, texnologiya va shaxsiy rivojlanish haqida yozuvlarim.",
+    "search": "Yozuvlardan qidirish",
+    "category": "Bo'lim",
+    "all": "Barchasi",
+    "sort": "Saralash",
+    "newest": "Yangi",
+    "popular": "Ko'p o'qilgan",
+    "loadMore": "Yana ko'rsatish",
+    "loading": "Yuklanmoqda…",
+    "empty": "Hech narsa topilmadi.",
+    "emptyAll": "Hozircha yozuvlar yo'q.",
+    "reset": "Filtrlarni tozalash",
+    "error": "Yozuvlarni yuklab bo'lmadi. Internet aloqasini tekshiring.",
+    "retry": "Qayta urinish",
+    "views": "{n} marta o'qilgan",
+    "minutes": "{n} daqiqa o'qish",
+    "share": "Ulashish",
+    "copied": "Havola nusxalandi",
+    "copyFailed": "Nusxalab bo'lmadi",
+    "back": "Barcha yozuvlar",
+    "more": "Boshqa yozuvlar",
+    "categories": {
+      "energy": "Energetika",
+      "technology": "Texnologiya",
+      "personal": "Shaxsiy rivojlanish"
+    }
+  },
   "seo": {
+    "blog": {"title": "Blog", "description": "Saidmurod Hamdam blogi: energetika, texnologiya va shaxsiy rivojlanish haqida maqolalar."},
     "home": {
       "title": "Saidmurod Hamdam — Full-stack dasturchi va energiya auditori",
       "description": "Saidmurod Hamdamning portfoliosi: full-stack dasturchi, sertifikatlangan energiya auditori va elektr energetikasi tadqiqotchisi."

@@ -1,4 +1,142 @@
-// Vaqtinchalik: keyingi commitda to'ldiriladi.
+// /blog/:slug — bitta yozuvni o'qish sahifasi.
+import { useMemo, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { ArrowLeft, Share2 } from "lucide-react";
+import type { BlogPost } from "@saidmurod/shared";
+import { PageShell } from "../components/PageShell";
+import { Seo } from "../components/Seo";
+import { PostCard } from "../components/blog/PostCard";
+import { LoadError } from "../components/blog/LoadError";
+import { categoryLabel, formatPostDate, hasCategory, readingMinutes } from "../components/blog/format";
+import { useBlogPost } from "../hooks/useBlogPost";
+import { useBlogPosts } from "../hooks/useBlogPosts";
+import { useLocale } from "../i18n/LocaleContext";
+import { sanitizeContent } from "../lib/sanitize";
+import { NotFound } from "./NotFound";
+import "../styles/reader.css";
+
+const RELATED_COUNT = 3;
+
+// Telefonda tizimning ulashish oynasi, u yo'q joyda havolani nusxalash.
+function ShareButton({ title }: { title: string }) {
+  const { t } = useLocale();
+  const [notice, setNotice] = useState("");
+
+  async function share() {
+    const url = window.location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title, url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      setNotice(t("blog.copied"));
+    } catch (error) {
+      // Foydalanuvchi oynani yopgani xato emas.
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      setNotice(t("blog.copyFailed"));
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={share}
+      className="inline-flex items-center gap-2 rounded-full border border-line-soft bg-bg-raised px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-accent"
+    >
+      <Share2 aria-hidden="true" className="h-4 w-4 text-accent" />
+      <span aria-live="polite">{notice || t("blog.share")}</span>
+    </button>
+  );
+}
+
+// Matn tozalash har renderda qayta ishlamasligi uchun alohida komponent va memo.
+function Article({ post }: { post: BlogPost }) {
+  const { t, locale } = useLocale();
+  const html = useMemo(() => sanitizeContent(post.content), [post.content]);
+  const { posts } = useBlogPosts(RELATED_COUNT + 1);
+  const related = (posts ?? []).filter((p) => p.slug !== post.slug).slice(0, RELATED_COUNT);
+
+  return (
+    <>
+      <Seo
+        title={post.title}
+        description={post.excerpt}
+        path={`/blog/${post.slug}`}
+        localized={false}
+        type="article"
+        image={post.coverImage ?? undefined}
+      />
+      <article className="animate-fade-up">
+        <header>
+          <h1 className="text-3xl font-medium leading-tight tracking-tight text-ink [overflow-wrap:anywhere] [text-wrap:balance] sm:text-5xl sm:leading-tight">
+            {post.title}
+          </h1>
+          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
+            {hasCategory(post.category) && (
+              <Link
+                to={`/blog?category=${encodeURIComponent(post.category)}`}
+                className="rounded-full bg-[var(--pill-secondary-bg)] px-2.5 py-0.5 text-xs font-medium text-accent no-underline"
+              >
+                {categoryLabel(post.category, t)}
+              </Link>
+            )}
+            {post.publishedAt && <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt, locale)}</time>}
+            <span>{t("blog.minutes").replace("{n}", String(readingMinutes(post.content)))}</span>
+            <span>{t("blog.views").replace("{n}", String(post.views))}</span>
+          </div>
+        </header>
+        {post.coverImage && (
+          <img src={post.coverImage} alt="" className="mt-8 aspect-[1.9] w-full rounded-2xl bg-bg-raised object-cover" />
+        )}
+        <div className="reader mt-8" dangerouslySetInnerHTML={{ __html: html }} />
+        <div className="mt-10">
+          <ShareButton title={post.title} />
+        </div>
+      </article>
+      {related.length > 0 && (
+        <section className="mt-12 border-t border-line-soft pt-9">
+          <h2 className="mb-5 text-xl font-medium text-ink">{t("blog.more")}</h2>
+          <ul className="flex flex-col gap-3">
+            {related.map((p) => (
+              <li key={p.id}>
+                <PostCard post={p} headingLevel={3} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  );
+}
+
+// Uch holat ajratilgan: yo'q yozuv — saytning 404'i, tarmoq xatosi — qayta urinish.
 export function BlogPostPage() {
-  return null;
+  const { slug = "" } = useParams<{ slug: string }>();
+  const { t } = useLocale();
+  const { state, retry } = useBlogPost(slug);
+
+  if (state.status === "notFound") return <NotFound />;
+
+  return (
+    <PageShell>
+      {/* Matn ustuni 68ch bilan bir xil bo'lishi uchun konteyner ro'yxatnikidan torroq. */}
+      <div className="mx-auto max-w-[760px] px-5 py-10 sm:px-8 sm:py-14">
+        <Link to="/blog" className="mb-7 inline-flex items-center gap-1.5 text-sm font-medium text-accent no-underline hover:opacity-75">
+          <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+          {t("blog.back")}
+        </Link>
+        {state.status === "error" && <LoadError onRetry={retry} />}
+        {state.status === "loading" && (
+          <div role="status" aria-label={t("blog.loading")} className="flex animate-pulse flex-col gap-4 motion-reduce:animate-none">
+            <div className="h-10 w-4/5 rounded-lg bg-bg-raised" />
+            <div className="h-4 w-1/3 rounded bg-bg-raised" />
+            <div className="mt-4 h-64 rounded-2xl bg-bg-raised" />
+          </div>
+        )}
+        {/* key: boshqa yozuvga o'tganda "nusxalandi" kabi holatlar qolib ketmasin. */}
+        {state.status === "ready" && <Article key={state.post.slug} post={state.post} />}
+      </div>
+    </PageShell>
+  );
 }

@@ -11,6 +11,7 @@ import { ContactPage } from "./routes/ContactPage";
 import { NotFound } from "./routes/NotFound";
 import { BlogPage } from "./routes/BlogPage";
 import { BlogPostPage } from "./routes/BlogPostPage";
+import { BlogLayout } from "./components/blog/BlogLayout";
 import { AdminLogin } from "./admin/AdminLogin";
 import { AdminLayout } from "./admin/AdminLayout";
 import { AdminDashboard } from "./admin/AdminDashboard";
@@ -46,8 +47,10 @@ export default function App() {
 
             {/* Blog tilsiz manzilda: postlar faqat o'zbekcha, shuning uchun
                 bitta postning uchta tildagi nusxasi (dublikat URL) bo'lmasin. */}
-            <Route path="/blog" element={<BlogPage />} />
-            <Route path="/blog/:slug" element={<BlogPostPage />} />
+            <Route element={<BlogLayout />}>
+              <Route path="/blog" element={<BlogPage />} />
+              <Route path="/blog/:slug" element={<BlogPostPage />} />
+            </Route>
 
             {/* Catches paths that never match "/:locale" at all (e.g. stale
                 links from the old blog that used to live on this domain,

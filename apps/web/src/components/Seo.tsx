@@ -14,6 +14,9 @@ export function Seo({
   path,
   noindex = false,
   titleIncludesSiteName = false,
+  localized = true,
+  type = "website",
+  image,
 }: {
   title: string;
   description: string;
@@ -21,34 +24,45 @@ export function Seo({
   noindex?: boolean;
   /** Set when `title` is already a full page title (e.g. the homepage's "Name — tagline") that shouldn't get " · Name" appended again. */
   titleIncludesSiteName?: boolean;
+  /** false for pages that exist in one language only (blog): no locale prefix, no hreflang. */
+  localized?: boolean;
+  type?: "website" | "article";
+  image?: string;
 }) {
   const { locale } = useLocale();
-  const canonical = `${SITE_URL}/${locale}${path}`;
+  const canonical = localized ? `${SITE_URL}/${locale}${path}` : `${SITE_URL}${path}`;
   const fullTitle = titleIncludesSiteName ? title : `${title} · ${SITE_NAME}`;
 
   return (
     <>
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
-      <link rel="canonical" href={canonical} />
+      {/* 404 sahifada (path="") canonical bosh sahifani ko'rsatib qolmasin. */}
+      {!(noindex && path === "") && <link rel="canonical" href={canonical} />}
       {noindex ? (
         <meta name="robots" content="noindex, nofollow" />
       ) : (
         <>
           <meta name="robots" content="index, follow" />
-          {LOCALES.map((l) => (
-            <link key={l} rel="alternate" hrefLang={l} href={`${SITE_URL}/${l}${path}`} />
-          ))}
-          <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/${DEFAULT_LOCALE}${path}`} />
+          {localized && (
+            <>
+              {LOCALES.map((l) => (
+                <link key={l} rel="alternate" hrefLang={l} href={`${SITE_URL}/${l}${path}`} />
+              ))}
+              <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/${DEFAULT_LOCALE}${path}`} />
+            </>
+          )}
         </>
       )}
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={type} />
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
       <meta property="og:locale" content={locale} />
-      <meta name="twitter:card" content="summary" />
+      {image && <meta property="og:image" content={image} />}
+      <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
+      {image && <meta name="twitter:image" content={image} />}
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
     </>

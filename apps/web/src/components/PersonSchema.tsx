@@ -43,7 +43,6 @@ const PERSON_SCHEMA = {
     "https://orcid.org/0009-0001-5136-5830",
     "https://www.scopus.com/authid/detail.uri?authorId=59227849800",
     "https://www.webofscience.com/wos/author/record/QQC-3251-2026",
-    "https://blog.saidmurod.com",
   ],
 };
 

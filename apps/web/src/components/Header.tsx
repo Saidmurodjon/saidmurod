@@ -5,8 +5,8 @@ import { LocaleDropdown } from "./LocaleDropdown";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
-  const { t, locale } = useLocale();
-  const base = `/${locale}`;
+  const { t, linkLocale } = useLocale();
+  const base = `/${linkLocale}`;
   const routerLocation = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -22,6 +22,7 @@ export function Header() {
     { to: `${base}/portfolio`, label: t("nav.portfolio") },
     { to: `${base}/research`, label: t("nav.research") },
     { to: `${base}/contact`, label: t("nav.contact") },
+    { to: "/blog", label: t("nav.blog") },
   ];
 
   return (
@@ -37,9 +38,6 @@ export function Header() {
                 {link.label}
               </Link>
             ))}
-            <a href="https://blog.saidmurod.com" target="_blank" rel="noreferrer" className="text-sm font-medium text-muted">
-              {t("nav.blog")} ↗
-            </a>
           </nav>
           <div className="hidden items-center gap-2.5 sm:flex">
             <LocaleDropdown />
@@ -123,14 +121,6 @@ export function Header() {
             {link.label}
           </Link>
         ))}
-        <a
-          href="https://blog.saidmurod.com"
-          target="_blank"
-          rel="noreferrer"
-          className="rounded-lg px-2 py-2.5 text-sm font-medium text-muted hover:bg-bg-raised hover:text-ink"
-        >
-          {t("nav.blog")}
-        </a>
       </nav>
     </>
   );

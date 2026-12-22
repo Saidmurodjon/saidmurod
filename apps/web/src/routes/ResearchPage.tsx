@@ -9,6 +9,7 @@ import { useProfileLinks } from "../hooks/useProfileLinks";
 import { useEducationStages } from "../hooks/useEducationStages";
 import { useReveal } from "../hooks/useReveal";
 import { profileLinkIcon } from "../data/profileLinkIcons";
+import { categoryLabel, formatPostDate, hasCategory } from "../components/blog/format";
 
 // Static fallbacks below mirror today's seeded content (see
 // apps/api/src/db/seed.ts) and are only shown while the DB-backed hooks
@@ -33,11 +34,6 @@ const FALLBACK_LINKS = [
     sub: "QQC-3251-2026",
   },
 ];
-
-// Blog sanasini foydalanuvchi tilida ko'rsatish uchun BCP-47 teglari.
-// `locale` bizda "uz"/"en"/"ru" - Intl esa to'liq teg kutadi, aks holda
-// o'zbek uchun oyni ingliz tilida yozib qo'yadi.
-const DATE_LOCALES: Record<string, string> = { uz: "uz-UZ", en: "en-GB", ru: "ru-RU" };
 
 const BLOG_POST_COUNT = 4;
 
@@ -196,18 +192,14 @@ export function ResearchPage() {
                     </span>
                     <span className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">{post.excerpt}</span>
                     <span className="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-muted">
-                      {post.category && (
+                      {hasCategory(post.category) && (
                         <span className="rounded-full bg-[var(--pill-secondary-bg)] px-2.5 py-0.5 font-medium text-accent">
-                          {post.category}
+                          {categoryLabel(post.category, t)}
                         </span>
                       )}
                       {post.publishedAt && (
                         <time dateTime={post.publishedAt} className="font-mono tabular-nums">
-                          {new Date(post.publishedAt).toLocaleDateString(DATE_LOCALES[locale] ?? "en-GB", {
-                            day: "2-digit",
-                            month: "short",
-                            year: "numeric",
-                          })}
+                          {formatPostDate(post.publishedAt, locale)}
                         </time>
                       )}
                     </span>
