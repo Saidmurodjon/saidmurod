@@ -3,12 +3,11 @@
 import type { ReactNode } from "react";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import type { Publication } from "@saidmurod/shared";
+import type { BlogPostSummary, Publication } from "@saidmurod/shared";
 import { useLocale } from "../i18n/LocaleContext";
-import { useBlogPosts } from "../hooks/useBlogPosts";
 import { categoryLabel, formatPostDate, hasCategory } from "./blog/format";
 
-const ITEM_COUNT = 3;
+export const LATEST_COUNT = 3;
 const ROW = "flex items-center gap-3 px-4 py-3.5 sm:px-5 sm:py-4";
 const ROW_LINK = `group ${ROW} no-underline transition-colors hover:bg-[var(--pill-secondary-bg)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent`;
 const ROW_ICON = "h-[18px] w-[18px] shrink-0 text-muted transition-colors group-hover:text-accent";
@@ -41,14 +40,13 @@ function RowText({ title, meta }: { title: string; meta: string }) {
   );
 }
 
-// Nashrlar tashqaridan beriladi: Hero'dagi raqam ham shu ro'yxatdan olinadi va
+// Ro'yxatlar tashqaridan beriladi: Hero'dagi sonlar ham shu javoblardan olinadi va
 // bitta sahifa bir xil so'rovni ikki marta yubormasligi kerak.
 // API ishlamasa yoki ro'yxat bo'sh bo'lsa ustun chizilmaydi, bo'sh sarlavha qolmaydi.
-export function LatestSection({ publications }: { publications: Publication[] | null }) {
+export function LatestSection({ posts, publications }: { posts: BlogPostSummary[] | null; publications: Publication[] | null }) {
   const { t, locale } = useLocale();
-  const { posts, error } = useBlogPosts(ITEM_COUNT);
 
-  const showPosts = !error && posts?.length !== 0;
+  const showPosts = posts?.length !== 0;
   const showPublications = publications?.length !== 0;
   if (!showPosts && !showPublications) return null;
 
@@ -82,7 +80,7 @@ export function LatestSection({ publications }: { publications: Publication[] | 
             allTo={`/${locale}/research`}
             loading={!publications}
           >
-            {publications?.slice(0, ITEM_COUNT).map((pub) => {
+            {publications?.slice(0, LATEST_COUNT).map((pub) => {
               const text = (
                 <RowText
                   title={pub.title}

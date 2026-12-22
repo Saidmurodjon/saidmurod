@@ -7,7 +7,7 @@ import { StatTile } from "./StatTile";
 
 // Zarrachalar matnni o'qishga xalaqit bermasligi kerak: keng ekranda ular faqat matnsiz
 // o'ng tomonda ko'rinadi, torroq ekranda bo'sh joy yo'q, shuning uchun xiralashadi.
-export function Hero({ publicationCount }: { publicationCount?: number }) {
+export function Hero({ postCount, publicationCount }: { postCount?: number; publicationCount?: number }) {
   const { t, locale } = useLocale();
   const heroRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -44,8 +44,8 @@ export function Hero({ publicationCount }: { publicationCount?: number }) {
         <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-12 sm:flex sm:flex-wrap sm:gap-3.5">
           <StatTile target={5} suffix="+" label={t("stats.dev")} delay={0} />
           <StatTile target={2} suffix="+" label={t("stats.audit")} delay={0.08} />
-          <StatTile target={70} suffix="+" label={t("stats.objects")} delay={0.16} />
           {/* API javob bermasa 0 emas, oxirgi ma'lum son ko'rinadi. */}
+          <StatTile target={postCount || 6} label={t("stats.posts")} delay={0.16} />
           <StatTile target={publicationCount || 3} label={t("stats.publications")} delay={0.24} />
         </div>
       </div>

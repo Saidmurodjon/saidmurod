@@ -4,22 +4,24 @@ import { Seo } from "../components/Seo";
 import { PersonSchema } from "../components/PersonSchema";
 import { Hero } from "../components/Hero";
 import { Professions } from "../components/Professions";
-import { LatestSection } from "../components/LatestSection";
+import { LATEST_COUNT, LatestSection } from "../components/LatestSection";
 import { ContactSection } from "../components/ContactSection";
 import { useLocale } from "../i18n/LocaleContext";
+import { useBlogPosts } from "../hooks/useBlogPosts";
 import { usePublications } from "../hooks/usePublications";
 
-// Nashrlar shu yerda bir marta olinadi: Hero raqamini, LatestSection ro'yxatini ko'rsatadi.
+// Yozuv va nashrlar shu yerda bir marta olinadi: Hero sonini, LatestSection ro'yxatini ko'rsatadi.
 export function Home() {
   const { t } = useLocale();
   const { items: publications } = usePublications();
+  const { posts, total, error } = useBlogPosts(LATEST_COUNT);
   return (
     <PageShell>
       <Seo title={t("seo.home.title")} description={t("seo.home.description")} path="" titleIncludesSiteName />
       <PersonSchema />
-      <Hero publicationCount={publications?.length} />
+      <Hero postCount={total} publicationCount={publications?.length} />
       <Professions />
-      <LatestSection publications={publications} />
+      <LatestSection posts={error ? [] : posts} publications={publications} />
       <ContactSection />
     </PageShell>
   );
