@@ -1,6 +1,7 @@
 // Puts the visitor sign-in keys where the Worker reads them:
 //   bun run auth:setup google|github|telegram            -> production secrets
 //   bun run auth:setup google|github --local             -> .dev.vars
+//   bun run auth:setup google|github --both              -> both, typed once
 // Typed input is hidden and only ever sent to the provider that issued the key
 // and to Cloudflare, so a key never lands in the repo, shell history or a chat.
 // Each key is tried against its provider first: a mistyped one would otherwise
@@ -140,18 +141,19 @@ function saveToDevVars(secrets: Secrets) {
 
 async function main() {
   const [provider, flag] = process.argv.slice(2);
-  const local = flag === "--local";
+  const local = flag === "--local" || flag === "--both";
+  const production = flag !== "--local";
   if (!process.stdin.isTTY) throw new Error("Buni oddiy Terminal oynasida ishga tushiring.");
 
   let secrets: Secrets;
-  if (provider === "google") secrets = await readGoogleKeys(local ? LOCAL_API : PROD_API);
-  else if (provider === "github") secrets = await readGithubKeys(local ? LOCAL_API : PROD_API);
+  if (provider === "google") secrets = await readGoogleKeys(production ? PROD_API : LOCAL_API);
+  else if (provider === "github") secrets = await readGithubKeys(production ? PROD_API : LOCAL_API);
   // Telegram can't reach localhost, so a local bot would never answer.
   else if (provider === "telegram" && !local) secrets = await readTelegramKeys();
-  else throw new Error("Ishlatish: bun run auth:setup google|github|telegram [--local, telegramdan tashqari]");
+  else throw new Error("Ishlatish: bun run auth:setup google|github|telegram [--local yoki --both, telegramdan tashqari]");
 
   if (local) saveToDevVars(secrets);
-  else await saveToProduction(secrets);
+  if (production) await saveToProduction(secrets);
   console.log(`Saqlandi: ${Object.keys(secrets).join(", ")}`);
   if (provider === "telegram") await connectWebhook(secrets);
 }
