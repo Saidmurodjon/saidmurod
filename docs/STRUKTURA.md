@@ -192,7 +192,7 @@ Migratsiyalar: `apps/api/drizzle/0000_init_d1.sql` — 2026-09-27da Neon (Postgr
 4. Frontend: `useAdminAuth` hook `/api/admin/auth/me`ni chaqiradi (`credentials:"include"`); `AdminLayout` sessiya yo'q bo'lsa `/admin/login`ga yo'naltiradi.
 5. `POST /api/admin/auth/logout` — cookie'ni o'chiradi.
 
-**CORS eslatma**: `localhost:5173` ↔ `localhost:8787` turli origin, lekin bitta "site" (localhost) — shuning uchun `SameSite=Lax` cookie fetch so'rovlarida ham ishlaydi. Productionda `saidmurod.com` va API subdomeni ham bir xil holatda bo'lishi kerak.
+**CORS eslatma**: `localhost:5173` ↔ `localhost:8787` turli origin, lekin bitta "site" (localhost) — shuning uchun `SameSite=Lax` cookie fetch so'rovlarida ham ishlaydi. Productionda API shu sababli `api.saidmurod.com`da (`wrangler.toml` → `routes`); `workers.dev` manzilida cookie yuborilmaydi.
 
 ## 9. Admin panel imkoniyatlari
 
@@ -225,7 +225,7 @@ Lokal dev (`wrangler dev`) sirlarni `apps/api/.dev.vars`dan o'qiydi (`.gitignore
 
 ## 12. Deploy (kod tomoni tayyor — hisob ulanishi kutilmoqda)
 
-- `apps/web` → Cloudflare Pages (build: `bun run build`, chiqish papkasi: `dist`). `public/_redirects` (`/* /index.html 200`) qo'shildi — bu bo'lmasa, react-router'ning `/en/contact` kabi ichki sahifalarini to'g'ridan-to'g'ri ochish/refresh qilishda 404 chiqadi.
+- `apps/web` → Cloudflare Pages (build: `bun run build`, chiqish papkasi: `dist`). `/en/contact` kabi ichki sahifalarni Pages o'zi `index.html` bilan ochadi (SPA rejimi, `404.html` yo'q). `public/_redirects`ga `/index.html` manzilli qoida yozilmaydi — sababi o'sha fayl ichida.
 - `apps/api` → Cloudflare Workers (`bun run deploy` / `wrangler deploy`, dry-run uchun `bun run deploy:dry-run`). `wrangler` devDependency va bu ikki script `apps/api/package.json`ga qo'shildi.
 - **Muhim tuzatish**: parol hash'lash avval `Bun.password.hash/.verify` (argon2id) edi — bu Workers runtime'ida (`workerd`) mavjud emas (`Bun` global yo'q), production'da har bir login xatolik bergan bo'lardi. `apps/api/src/utils/password.ts` Web Crypto (`crypto.subtle`, PBKDF2-SHA256, 210 000 iteratsiya) ga o'tkazildi — bu ham Bun'da, ham Workers'da ishlaydi. Format: `pbkdf2$<iteratsiya>$<saltHex>$<hashHex>`. **Eslatma**: eski (agar mavjud bo'lsa) argon2id hash'lar endi mos kelmaydi — production'ga chiqishdan oldin `bun run db:seed` ichidagi/`seedAdmin.ts` orqali admin parolini qayta o'rnatish kerak.
 - `wrangler.toml`ga `compatibility_flags = ["nodejs_compat"]` qo'shildi — bu bo'lmasa `process.env` Workers'da `undefined` bo'lib, birinchi so'rovdayoq server yiqiladi. Shu faylga `[vars]` ostida `CONTACT_NOTIFY_EMAIL` va `WEB_BASE_URL` (maxfiy emas, shuning uchun commit qilinadi) ham qo'shildi — deploy'dan oldin `WEB_BASE_URL`ni haqiqiy domenga tekshirib qo'ying.

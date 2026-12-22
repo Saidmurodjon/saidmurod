@@ -10,7 +10,7 @@ export const FALLBACK_IMAGE = `${SITE_URL}/og-blog.png`;
 
 // VITE_API_URL faqat build paytida mavjud, Function'ga yetib kelmaydi — shu
 // sababli production manzili shu yerda; lokal sinovda API_URL bilan almashtiriladi.
-const PRODUCTION_API_URL = "https://saidmurod-api.saidmurodjon1020.workers.dev";
+const PRODUCTION_API_URL = "https://api.saidmurod.com";
 
 export interface Env {
   ASSETS: { fetch: (input: URL) => Promise<Response> };

@@ -121,8 +121,11 @@ Sayt faqat brauzerda çiziladi (SPA), Telegram boti JS işlatmaydi. Eski blog bu
 - `robots.txt` da sitemap manzili tekşiriladi.
 
 ### 4.7. Deploydan oldin hal qilinadi
-- **Admin kirişi jonli saytda (koddan aniqlangan, jonli kiriş sinalmagan):** sayt `saidmurod.com` da, API `workers.dev` da, cookie esa `SameSite=Lax`. Brauzer bunday cookie'ni boşqa saytga yubormaydi, demak kirgandan keyin ham admin API 401 beradi va öz körişlar sanaladi. Yeçim: Worker'ga `api.saidmurod.com` domenini ulaş va Pages'dagi `VITE_API_URL` ni şunga almaştiriş. Şunda `functions/_lib/blog.ts` dagi `PRODUCTION_API_URL` ham özgaradi.
-- Worker'da `NODE_ENV=production` körsatilmagan, şuning uçun cookie `Secure` belgisisiz ketadi.
+- **API manzili `api.saidmurod.com`** (branchda tayyor, jonli emas). Sabab: sayt `saidmurod.com` da, API `workers.dev` da edi, cookie esa `SameSite=Lax`, brauzer uni boşqa saytga yubormaydi (koddan aniqlangan, jonli kiriş sinalmagan). Tartib:
+  1. Worker deploy bölganda `wrangler.toml` dagi `routes` domenni va DNS yozuvini özi yaratadi. Tekşiruv: `curl https://api.saidmurod.com/health`.
+  2. Şu javob bergandan keyin Pages sozlamasida `VITE_API_URL` öçiriladi (yoki yangi manzilga almaştiriladi) va Pages qayta deploy qilinadi. U eski manzilda qolsa, koddagi yangi manzildan ustun turadi.
+  3. `/admin` ga kirib tekşiriladi. Eski `workers.dev` manzil oçiq qoladi, keyin `workers_dev = false` qilinadi.
+- **Yagona dashboard:** `saidmurod.com/admin/dashboard` da blog körişlari, qoralamalar va eng köp öqilgan postlar ham bor. Eski blog dashboardi (izohlar, foydalanuvçilar, hujjatlar) köçmaydi va blog bilan birga töxtaydi.
 - Pages loyihasining ildiz papkasi `apps/web` bölişi şart, aks holda `functions/` işlamaydi. Deploydan keyin `curl -A TelegramBot` bilan tekşiriladi.
 
 ## 5. Köçiriş kuni (tartib bilan)
