@@ -123,7 +123,7 @@ Sayt faqat brauzerda çiziladi (SPA), Telegram boti JS işlatmaydi. Eski blog bu
 ### 4.7. Deploydan oldin hal qilinadi
 - **API manzili `api.saidmurod.com`** (branchda tayyor, jonli emas). Sabab: sayt `saidmurod.com` da, API `workers.dev` da edi, cookie esa `SameSite=Lax`, brauzer uni boşqa saytga yubormaydi (koddan aniqlangan, jonli kiriş sinalmagan). Tartib:
   1. Worker deploy bölganda `wrangler.toml` dagi `routes` domenni va DNS yozuvini özi yaratadi. Tekşiruv: `curl https://api.saidmurod.com/health`.
-  2. Şu javob bergandan keyin Pages sozlamasida `VITE_API_URL` öçiriladi (yoki yangi manzilga almaştiriladi) va Pages qayta deploy qilinadi. U eski manzilda qolsa, koddagi yangi manzildan ustun turadi.
+  2. Şu javob bergandan keyin `fix/api-domain` branchi `main` ga qöşiladi: production build `VITE_API_URL` ni hisobga olmaydi va doim yangi manzilga ulanadi. Undan oldin qöşilsa, sayt yöq domenga ulanib, ma'lumotsiz qoladi.
   3. `/admin` ga kirib tekşiriladi. Eski `workers.dev` manzil oçiq qoladi, keyin `workers_dev = false` qilinadi.
 - **Yagona dashboard:** `saidmurod.com/admin/dashboard` da blog körişlari, qoralamalar va eng köp öqilgan postlar ham bor. Eski blog dashboardi (izohlar, foydalanuvçilar, hujjatlar) köçmaydi va blog bilan birga töxtaydi.
 - Pages loyihasining ildizi repo ildizi (`pages_build_output_dir = apps/web/dist`, 2026-12-22 da tekşirildi), Pages esa `functions/` ni faqat ildizdan qidiradi. Şuning uçun ildizda `functions` → `apps/web/functions` symlink bor, u öçirilsa `/blog` meta teglari va sitemap işlamaydi. Deploydan keyin `curl -A TelegramBot` bilan tekşiriladi.

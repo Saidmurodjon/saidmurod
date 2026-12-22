@@ -1,5 +1,7 @@
-// API manzili. Production'da api.saidmurod.com: saytning o'zi bilan bitta domen
-// bo'lmasa brauzer admin cookie'sini (SameSite=Lax) yubormaydi.
-// VITE_API_URL boshqa manzilda sinash uchun, u berilsa ustun turadi.
-export const API_BASE_URL =
-  import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? "https://api.saidmurod.com" : "http://localhost:8787");
+// API manzili. Production'da doim api.saidmurod.com: saytning o'zi bilan bitta
+// domen bo'lmasa brauzer kirish cookie'sini (SameSite=Lax) yubormaydi. Shu sabab
+// VITE_API_URL faqat lokal ishda hisobga olinadi: Pages sozlamasida eski
+// workers.dev manzili qolgan va u kirishni jimgina buzardi.
+export const API_BASE_URL = import.meta.env.PROD
+  ? "https://api.saidmurod.com"
+  : (import.meta.env.VITE_API_URL ?? "http://localhost:8787");
