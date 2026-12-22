@@ -5,7 +5,6 @@ import { LocaleLayout } from "./i18n/LocaleLayout";
 import { Home } from "./routes/Home";
 import { About } from "./routes/About";
 import { ProfessionPage } from "./routes/ProfessionPage";
-import { PortfolioPage } from "./routes/PortfolioPage";
 import { ResearchPage } from "./routes/ResearchPage";
 import { ContactPage } from "./routes/ContactPage";
 import { NotFound } from "./routes/NotFound";
@@ -39,7 +38,9 @@ export default function App() {
               <Route index element={<Home />} />
               <Route path="about" element={<About />} />
               <Route path="professions/:slug" element={<ProfessionPageRoute />} />
-              <Route path="portfolio" element={<PortfolioPage />} />
+              {/* Portfolio saytdan olindi, lekin eski havolalar (CV, LinkedIn,
+                  Google) 404 ga emas, shu tildagi bosh sahifaga tushsin. */}
+              <Route path="portfolio" element={<Navigate to=".." replace />} />
               <Route path="research" element={<ResearchPage />} />
               <Route path="contact" element={<ContactPage />} />
               <Route path="*" element={<NotFound />} />

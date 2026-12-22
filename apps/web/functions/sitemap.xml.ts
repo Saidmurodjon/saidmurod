@@ -1,13 +1,12 @@
 // /sitemap.xml — statik sahifalar (uch til, hreflang bilan) + /blog + chiqarilgan
 // postlar. Postlar admin paneldan qo'shilgani uchun sitemap build paytida emas,
 // so'rov paytida yasaladi; public/sitemap.xml bo'lsa, u buni to'sib qo'yardi.
-// Professions/portfolio sahifalari avvalgidek kiritilmaydi.
+// Professions sahifalari avvalgidek kiritilmaydi.
 import { SITE_URL, escapeHtml, fetchData, isPost, type Env, type PostSummary } from "./_lib/blog";
 
 const LOCALES = ["en", "uz", "ru"];
 const PAGES: [path: string, priority: string][] = [
   ["", "1.0"],
-  ["/portfolio", "0.8"],
   ["/research", "0.7"],
   ["/about", "0.6"],
   ["/contact", "0.6"],

@@ -136,6 +136,8 @@ Umumiy shablon (barcha 4 sahifada bir xil tuzilma, mazmuni farqlanadi):
 
 ## 4. Portfolio — `/portfolio`
 
+> **2026-12-22: ommaviy saytdan olib tashlandi** (Saidmurod qarori). Bosh sahifa bloki, menyu, `/portfolio` va yo'nalish sahifalaridagi loyihalar yo'q; admin panel, API va baza saqlangan. Quyidagi matn tarix uchun.
+
 | Bo'lim | Mazmuni |
 |---|---|
 | Filtr/tablar | Barchasi / Dasturlash / Energo audit / Ilmiy / Data science |

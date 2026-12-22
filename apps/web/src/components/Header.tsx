@@ -19,7 +19,7 @@ export function Header() {
   const navLinks = [
     { to: base, label: t("nav.home") },
     { to: `${base}#professions`, label: t("nav.professions") },
-    { to: `${base}/portfolio`, label: t("nav.portfolio") },
+    { to: `${base}/about`, label: t("nav.about") },
     { to: `${base}/research`, label: t("nav.research") },
     { to: `${base}/contact`, label: t("nav.contact") },
     { to: "/blog", label: t("nav.blog") },

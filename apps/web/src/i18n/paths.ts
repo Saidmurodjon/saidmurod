@@ -11,7 +11,7 @@ export function withLocale(locale: Locale, path: string): string {
   return `/${locale}${clean ? `/${clean}` : ""}`;
 }
 
-// Swaps the :locale segment of a pathname like "/en/portfolio" -> "/uz/portfolio".
+// Swaps the :locale segment of a pathname like "/en/research" -> "/uz/research".
 export function replaceLocaleInPath(pathname: string, nextLocale: Locale): string {
   const segments = pathname.split("/");
   if (segments.length > 1 && isLocale(segments[1])) {

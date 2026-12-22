@@ -7,7 +7,7 @@ interface UseProfessionsResult {
   loading: boolean;
 }
 
-// Mirrors usePortfolio.ts: calls the real API and lets the caller decide
+// Calls the real API and lets the caller decide
 // what to render while it's null (loading, or the API isn't seeded yet).
 // `locale` picks which language the API resolves title/description/etc to.
 export function useProfessions(locale: Locale): UseProfessionsResult {

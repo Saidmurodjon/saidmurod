@@ -24,17 +24,17 @@ export function Hero() {
             dangerouslySetInnerHTML={{ __html: t("hero.lede") }}
           />
           <div className="mt-2 flex flex-wrap gap-3.5">
-            <a
-              href="#portfolio"
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-[var(--pill-primary-ink)] transition-all duration-[250ms] hover:-translate-y-0.5 hover:scale-[1.02] hover:opacity-90 hover:shadow-[var(--shadow),var(--glow)]"
-            >
-              {t("hero.ctaPortfolio")}
-            </a>
             <Link
               to={`/${locale}/contact`}
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--pill-secondary-border)] bg-[var(--pill-secondary-bg)] px-6 py-3 font-medium text-ink transition-all duration-[250ms] hover:-translate-y-0.5 hover:scale-[1.02] hover:border-accent"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-[var(--pill-primary-ink)] transition-all duration-[250ms] hover:-translate-y-0.5 hover:scale-[1.02] hover:opacity-90 hover:shadow-[var(--shadow),var(--glow)]"
             >
               {t("hero.ctaContact")}
+            </Link>
+            <Link
+              to={`/${locale}/about`}
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--pill-secondary-border)] bg-[var(--pill-secondary-bg)] px-6 py-3 font-medium text-ink transition-all duration-[250ms] hover:-translate-y-0.5 hover:scale-[1.02] hover:border-accent"
+            >
+              {t("nav.about")}
             </Link>
           </div>
         </div>

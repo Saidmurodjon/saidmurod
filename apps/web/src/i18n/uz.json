@@ -2,7 +2,7 @@
   "nav": {
     "home": "Bosh sahifa",
     "professions": "Yo'nalishlar",
-    "portfolio": "Portfolio",
+    "about": "Men haqimda",
     "research": "Ilmiy faoliyat",
     "contact": "Aloqa",
     "blog": "Blog"
@@ -10,7 +10,6 @@
   "hero": {
     "eyebrow": "Energetika · Dasturlash · Tadqiqot · Data Science",
     "lede": "<strong>Full-stack dasturchi</strong> va <strong>energiya auditori</strong> — elektr tarmoqlari barqarorligi bo'yicha tadqiqot olib boraman va ma'lumotlar tahlili yordamida dasturlashni energetika bilan bir tizimda birlashtiraman.",
-    "ctaPortfolio": "Portfolioni ko'rish",
     "ctaContact": "Bog'lanish"
   },
   "stats": {
@@ -21,7 +20,6 @@
   },
   "professions": {
     "title": "Yo'nalishlar",
-    "viewAll": "Barchasini ko'rish",
     "details": "Batafsil",
     "developer": {
       "title": "Full-stack dasturchi",
@@ -56,28 +54,7 @@
     },
     "dataScience": {
       "intro": "Mohir Dev'ning Data Science va Sun'iy Intellekt dasturi orqali tayyorgarlik: Python asoslari, ma'lumotlarga ishlov berish, SQL/PostgreSQL, vizualizatsiya va machine learning.",
-      "skills": "Python|Ma'lumotlar tahlili|SQL / PostgreSQL|Vizualizatsiya|Machine learning|Deep learning asoslari",
-      "projectsNote": "Dasturdagi 5 ta amaliy loyihadan 2 tasi tugallangan va quyida portfolioda ko'rsatilgan; qolganlari jarayonda."
-    }
-  },
-  "portfolio": {
-    "title": "Tanlangan loyihalar",
-    "pageTitle": "Portfolio",
-    "viewAll": "Barcha loyihalar",
-    "filterAll": "Barchasi",
-    "empty": "Bu toifada hali chop etilgan loyiha yo'q.",
-    "skillsTitle": "Yo'nalish bo'yicha ko'nikmalar",
-    "mediaBot": {
-      "title": "media-downloader-bot",
-      "desc": "Instagram va TikTok'dan video yuklab beruvchi Telegram bot."
-    },
-    "restaurant": {
-      "title": "Restoran biznesi tahlili",
-      "desc": "Ma'lumotlarni bazadan olish, tozalash va birlashtirish orqali biznes tahlili."
-    },
-    "energyAuditor": {
-      "title": "Energy Auditor",
-      "desc": "Energo audit hisobotlarini raqamlashtirish va boshqarish tizimi."
+      "skills": "Python|Ma'lumotlar tahlili|SQL / PostgreSQL|Vizualizatsiya|Machine learning|Deep learning asoslari"
     }
   },
   "about": {
@@ -195,15 +172,11 @@
     "blog": {"title": "Blog", "description": "Saidmurod Hamdam blogi: energetika, texnologiya va shaxsiy rivojlanish haqida maqolalar."},
     "home": {
       "title": "Saidmurod Hamdam — Full-stack dasturchi va energiya auditori",
-      "description": "Saidmurod Hamdamning portfoliosi: full-stack dasturchi, sertifikatlangan energiya auditori va elektr energetikasi tadqiqotchisi."
+      "description": "Saidmurod Hamdam: full-stack dasturchi, sertifikatlangan energiya auditori va elektr energetikasi tadqiqotchisi."
     },
     "about": {
       "title": "Men haqimda",
       "description": "Saidmurod Hamdamning tajribasi, ko'nikmalari, ta'limi va sertifikatlari — full-stack dasturchi va energiya auditori."
-    },
-    "portfolio": {
-      "title": "Portfolio",
-      "description": "Saidmurod Hamdamning tanlangan dasturiy, energo audit va data science loyihalari."
     },
     "research": {
       "title": "Ilmiy faoliyat",
@@ -215,7 +188,7 @@
       "description": "Loyiha, hamkorlik yoki energo audit bo'yicha Saidmurod Hamdam bilan bog'laning."
     },
     "professions": {
-      "descriptionSuffix": "— Saidmurod Hamdamning loyihalari, ko'nikmalari va tajribasi."
+      "descriptionSuffix": "— Saidmurod Hamdamning ko'nikmalari va tajribasi."
     }
   }
 }

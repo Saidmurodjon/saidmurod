@@ -2,7 +2,7 @@
 
 # saidmurod.com
 
-**Saidmurod Hamdamning shaxsiy vizitka va portfolio sayti**
+**Saidmurod Hamdamning shaxsiy vizitka sayti**
 
 Ilmiy tadqiqotchi · Energo auditor · Full-stack dasturchi · Data science mutaxassisi
 
@@ -35,7 +35,7 @@ Ilmiy tadqiqotchi · Energo auditor · Full-stack dasturchi · Data science muta
 
 ## Loyiha haqida
 
-`saidmurod.com` — uch tilli (o'zbek, ingliz, rus), kun/tun rejimli professional vizitka sayt. Unda qisqa ma'lumot, ilmiy faoliyat, kasbiy yo'nalishlar va portfolio jamlangan. Blog (faqat o'zbekcha) `/blog` manzilida, postlari shu saytning bazasida; `blog.saidmurod.com`dan ko'chirish tartibi: [docs/BLOG_KOCHIRISH.md](./docs/BLOG_KOCHIRISH.md).
+`saidmurod.com` — uch tilli (o'zbek, ingliz, rus), kun/tun rejimli professional vizitka sayt. Unda qisqa ma'lumot, ilmiy faoliyat va kasbiy yo'nalishlar jamlangan. Blog (faqat o'zbekcha) `/blog` manzilida, postlari shu saytning bazasida; `blog.saidmurod.com`dan ko'chirish tartibi: [docs/BLOG_KOCHIRISH.md](./docs/BLOG_KOCHIRISH.md).
 
 Sayt kontentining deyarli hammasi (yo'nalishlar, portfolio, ilmiy profil, nashrlar, ta'lim bosqichlari) kodga yozilmagan — u ma'lumotlar bazasida saqlanadi va himoyalangan admin panel orqali boshqariladi.
 
@@ -47,7 +47,6 @@ Sayt kontentining deyarli hammasi (yo'nalishlar, portfolio, ilmiy profil, nashrl
 - 🌗 **Kun/tun rejimi** — tizim sozlamasiga (`prefers-color-scheme`) moslashadi, qo'lda ham almashtiriladi
 - 📱 **Moslashuvchan dizayn** — mobil, planshet va desktop uchun mobile-first Tailwind layout
 - 🧭 **Yo'nalishlar** — har bir kasbiy yo'nalish uchun alohida sahifa va ko'nikmalar ro'yxati
-- 🗂️ **Portfolio** — yo'nalish bo'yicha filtrlanadigan loyihalar
 - 🎓 **Ilmiy faoliyat** — Google Scholar, ORCID, Scopus, Web of Science profillari, nashrlar, ta'lim bosqichlari va blogdagi so'nggi postlar
 - 📝 **Blog** — `/blog` ro'yxati va postlar, admin panelda muharrir; Telegram/Facebook kartochkasi va postlarni ham o'z ichiga olgan `sitemap.xml` Pages Functions orqali
 - ✉️ **Aloqa formasi** — xabar DB'ga yoziladi, adminga Resend orqali email bildirishnoma boradi
@@ -90,7 +89,7 @@ Sayt kontentining deyarli hammasi (yo'nalishlar, portfolio, ilmiy profil, nashrl
 Asosiy tamoyillar:
 
 - **Backend'da bir tomonlama qatlamlar**: `routes → controllers → services → db`. Controller'larda biznes-logika yo'q, service'lar Hono'ning `Context`iga bog'liq emas.
-- **Frontend'da** sahifa komponentlari to'g'ridan-to'g'ri `fetch` chaqirmaydi — API bilan faqat `hooks/` (`usePortfolio()` va h.k.) ishlaydi.
+- **Frontend'da** sahifa komponentlari to'g'ridan-to'g'ri `fetch` chaqirmaydi — API bilan faqat `hooks/` (`useProfessions()` va h.k.) ishlaydi.
 - **Bir xil javob formati**: muvaffaqiyatda `{ data }`, xatoda `{ error: { message, code } }`. Xatolar markazlashgan `errorHandler` (`app.onError`) orqali ushlanadi.
 - **Lazy DB ulanishi**: `getDb()` D1 binding'ini birinchi haqiqiy so'rovda o'qiydi, shuning uchun DB sozlanmagan bo'lsa ham `/api/health` kabi endpointlar ishlab turadi.
 - **Nega D1**: avval ishlatilgan Neon'ning bepul tarifi bo'sh turganda uxlab qolardi va birinchi tashrif buyuruvchi bir necha soniya kutardi. D1 esa Worker'ga to'g'ridan-to'g'ri ulanadi: na "uyg'onish", na tashqi tarmoq so'rovi bor.
@@ -108,7 +107,7 @@ saidmurod/
 │   │       ├── routes/      # Ommaviy sahifalar
 │   │       ├── admin/       # Admin panel sahifalari
 │   │       ├── components/  # Qayta ishlatiladigan UI komponentlar
-│   │       ├── hooks/       # API bilan ishlash (usePortfolio, useProfession, ...)
+│   │       ├── hooks/       # API bilan ishlash (useProfessions, useProfession, ...)
 │   │       ├── i18n/        # uz.json, en.json, ru.json + locale context
 │   │       ├── theme/       # Kun/tun rejimi
 │   │       └── styles/      # Rang tokenlari va Tailwind @theme

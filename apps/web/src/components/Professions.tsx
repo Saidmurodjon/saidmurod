@@ -43,8 +43,8 @@ function ProfessionCard({
 
 const iconProps = { viewBox: "0 0 24 24", className: "h-[19px] w-[19px] stroke-accent fill-none", strokeWidth: 1.7 };
 
-// Static content shown until /api/professions has published rows (same
-// fallback pattern Portfolio.tsx uses with FALLBACK_ITEMS).
+// Static content shown until /api/professions has published rows so
+// the section never renders empty.
 const FALLBACK_KEYS = ["developer", "energyAudit", "researcher", "dataScience"] as const;
 const FALLBACK_ICON: Record<(typeof FALLBACK_KEYS)[number], string> = {
   developer: "code",
@@ -86,12 +86,7 @@ export function Professions() {
   return (
     <section id="professions" className="py-14 sm:py-20 md:py-24">
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
-        <div className="mb-9 flex flex-wrap items-baseline justify-between gap-4">
-          <h2 className="text-2xl font-medium sm:text-[2.2rem]">{t("professions.title")}</h2>
-          <a href="#portfolio" className="text-sm font-medium text-accent no-underline">
-            {t("professions.viewAll")} →
-          </a>
-        </div>
+        <h2 className="mb-9 text-2xl font-medium sm:text-[2.2rem]">{t("professions.title")}</h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item) => (
             <ProfessionCard

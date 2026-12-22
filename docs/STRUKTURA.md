@@ -5,7 +5,7 @@
 
 ## 0. Loyiha qisqacha
 
-`saidmurod.com` — Saidmurod Hamdamning shaxsiy **vizitka + portfolio** sayti (uz/en/ru). Blog (faqat o'zbekcha) shu saytda, `/blog` manzilida (ko'chirish: [BLOG_KOCHIRISH.md](./BLOG_KOCHIRISH.md)). Sayt bir nechta "yo'nalish/professiya" (masalan **Full-stack dasturchi**, **Energo auditor**, **Ilmiy tadqiqotchi**, **Data science mutaxassisi**) taqdim etadi — bular endi kodga qattiq yozilmagan, `professions` jadvali orqali `/admin/professions`dan to'liq boshqariladi (qo'shish/tahrirlash/o'chirish, jumladan batafsil sahifa matni).
+`saidmurod.com` — Saidmurod Hamdamning shaxsiy **vizitka** sayti (uz/en/ru). Blog (faqat o'zbekcha) shu saytda, `/blog` manzilida (ko'chirish: [BLOG_KOCHIRISH.md](./BLOG_KOCHIRISH.md)). Sayt bir nechta "yo'nalish/professiya" (masalan **Full-stack dasturchi**, **Energo auditor**, **Ilmiy tadqiqotchi**, **Data science mutaxassisi**) taqdim etadi — bular endi kodga qattiq yozilmagan, `professions` jadvali orqali `/admin/professions`dan to'liq boshqariladi (qo'shish/tahrirlash/o'chirish, jumladan batafsil sahifa matni).
 
 ## 1. Stack (haqiqiy o'rnatilgan versiyalar)
 
@@ -34,7 +34,6 @@ saidmurod/
 │   │   │   │   ├── Home.tsx
 │   │   │   │   ├── About.tsx
 │   │   │   │   ├── ProfessionPage.tsx          # Umumiy komponent, `slug` prop → /api/professions/:slug (DB bo'lmasa 4 ta asl professiya uchun statik fallback)
-│   │   │   │   ├── PortfolioPage.tsx           # Kategoriya filtri bilan to'liq portfolio
 │   │   │   │   ├── ResearchPage.tsx            # /api/research-profile, /api/research-links, /api/education-stages, /api/publications (barchasi DB'dan, statik fallback bilan)
 │   │   │   │   └── ContactPage.tsx             # Ishlaydigan forma (→ /api/contact) + statik email/telefon/ijtimoiy kartalar (qasddan DB'dan emas — pastga qarang)
 │   │   │   ├── admin/                        # Himoyalangan, i18n'siz, public nav'da yo'q
@@ -50,11 +49,11 @@ saidmurod/
 │   │   │   │   ├── Header.tsx, Footer.tsx, PageShell.tsx  # Footer'ning Contact/Social ustunlari statik (qasddan — pastga qarang), Research ustuni hamon /api/research-links'dan
 │   │   │   │   ├── LocaleDropdown.tsx, ThemeToggle.tsx
 │   │   │   │   ├── Hero.tsx, CodeTypewriter.tsx, StatTile.tsx
-│   │   │   │   ├── Professions.tsx, Portfolio.tsx, ContactSection.tsx  # ContactSection'dagi tezkor havolalar ham statik
+│   │   │   │   ├── Professions.tsx, ContactSection.tsx  # ContactSection'dagi tezkor havolalar ham statik
 │   │   │   ├── hooks/
 │   │   │   │   ├── useParticleField.ts         # Hero'dagi signal-to'lqin canvas animatsiyasi
 │   │   │   │   ├── useReveal.ts, useCountUp.ts
-│   │   │   │   ├── usePortfolio.ts, usePublications.ts
+│   │   │   │   ├── usePublications.ts
 │   │   │   │   ├── useProfessions.ts, useProfession.ts   # /api/professions (ro'yxat) va /api/professions/:slug (bitta)
 │   │   │   │   ├── useResearchProfile.ts, useProfileLinks.ts, useEducationStages.ts
 │   │   │   ├── i18n/
@@ -137,10 +136,10 @@ Qoida: **route → controller → service → db** (backend), **sahifa → hook 
 | Yo'l | Sahifa | Holat |
 |---|---|---|
 | `/` | → `/en`ga redirect | ✅ |
-| `/{locale}/` | Bosh sahifa (Hero, statistika, 4 yo'nalish, tanlangan portfolio, aloqa teaser) | ✅ |
+| `/{locale}/` | Bosh sahifa (Hero, statistika, 4 yo'nalish, aloqa teaser) | ✅ |
 | `/{locale}/about` | Men haqimda (bio, ko'nikmalar, yo'l, ta'lim, sertifikatlar) | ✅ |
 | `/{locale}/professions/:slug` | Har bir yo'nalish (umumiy komponent, `/api/professions/:slug`dan) | ✅ |
-| `/{locale}/portfolio` | To'liq portfolio, `/api/professions`dan olingan dinamik kategoriya filtri | ✅ (real D1 ma'lumoti bilan) |
+| `/{locale}/portfolio` | Olib tashlangan (2026-12-22), shu tildagi bosh sahifaga yo'naltiradi. Admin va `/api/portfolio` saqlangan | ✅ |
 | `/{locale}/research` | Ilmiy profil (intro/tashkilot/qiziqish/statistika), profil havolalari, ta'lim bosqichlari, nashrlar — barchasi DB'dan, `/admin/research` orqali boshqariladi | ✅ |
 | `/{locale}/contact` | Ishlaydigan forma → DB + Resend | ✅ |
 | `/blog` | Blog ro'yxati: kategoriya filtri, qidiruv (tilsiz, o'zbekcha) | ✅ |

@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { PageShell } from "../components/PageShell";
 import { Seo } from "../components/Seo";
 import { useLocale } from "../i18n/LocaleContext";
-import { usePortfolio } from "../hooks/usePortfolio";
 import { useProfession } from "../hooks/useProfession";
 import { professionIconPath } from "../data/professionIcons";
 import { NotFound } from "./NotFound";
@@ -22,14 +21,6 @@ const STATIC_FALLBACK_KEY: Record<string, ProfessionKey> = {
 
 function StaticFallback({ professionKey, slug }: { professionKey: ProfessionKey; slug: string }) {
   const { t, locale } = useLocale();
-  const { items } = usePortfolio();
-  const category: Record<ProfessionKey, string> = {
-    developer: "developer",
-    energyAudit: "energy-audit",
-    researcher: "researcher",
-    dataScience: "data-science",
-  };
-  const filtered = items?.filter((item) => item.categories.includes(category[professionKey])) ?? [];
   const icon: Record<ProfessionKey, string> = { developer: "code", energyAudit: "bolt", researcher: "book", dataScience: "chart" };
 
   const skillsKey = professionKey === "energyAudit" ? "services" : "skills";
@@ -64,12 +55,6 @@ function StaticFallback({ professionKey, slug }: { professionKey: ProfessionKey;
         <p className="mt-6 max-w-2xl rounded-2xl bg-bg-raised p-4 text-sm leading-relaxed text-muted">{t("professionPages.energyAudit.note")}</p>
       )}
 
-      {professionKey === "dataScience" && (
-        <p className="mt-6 max-w-2xl rounded-2xl bg-bg-raised p-4 text-sm leading-relaxed text-muted">
-          {t("professionPages.dataScience.projectsNote")}
-        </p>
-      )}
-
       {professionKey === "researcher" && (
         <Link
           to={`/${locale}/research`}
@@ -79,26 +64,6 @@ function StaticFallback({ professionKey, slug }: { professionKey: ProfessionKey;
         </Link>
       )}
 
-      {filtered.length > 0 && (
-        <div className="mt-12 border-t border-line-soft pt-9">
-          <h2 className="mb-5 text-xl font-medium">{t("portfolio.title")}</h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {filtered.map((item) => (
-              <div key={item.id} className="rounded-2xl bg-bg-raised p-5">
-                <h3 className="font-semibold text-ink">{item.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted">{item.description}</p>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {item.techStack.map((tag) => (
-                    <span key={tag} className="rounded-full bg-bg px-2.5 py-1 font-mono text-xs text-muted">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   );
 }
@@ -106,7 +71,6 @@ function StaticFallback({ professionKey, slug }: { professionKey: ProfessionKey;
 export function ProfessionPage({ slug }: { slug: string }) {
   const { t, locale } = useLocale();
   const { profession, loading } = useProfession(slug, locale);
-  const { items } = usePortfolio();
 
   if (!profession) {
     const fallbackKey = STATIC_FALLBACK_KEY[slug];
@@ -122,8 +86,6 @@ export function ProfessionPage({ slug }: { slug: string }) {
     }
     return <PageShell>{null}</PageShell>;
   }
-
-  const filtered = items?.filter((item) => item.categories.includes(profession.slug)) ?? [];
 
   return (
     <PageShell>
@@ -164,26 +126,6 @@ export function ProfessionPage({ slug }: { slug: string }) {
           </Link>
         )}
 
-        {filtered.length > 0 && (
-          <div className="mt-12 border-t border-line-soft pt-9">
-            <h2 className="mb-5 text-xl font-medium">{t("portfolio.title")}</h2>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {filtered.map((item) => (
-                <div key={item.id} className="rounded-2xl bg-bg-raised p-5">
-                  <h3 className="font-semibold text-ink">{item.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{item.description}</p>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {item.techStack.map((tag) => (
-                      <span key={tag} className="rounded-full bg-bg px-2.5 py-1 font-mono text-xs text-muted">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
     </PageShell>
   );

@@ -2,7 +2,7 @@
   "nav": {
     "home": "Home",
     "professions": "Expertise",
-    "portfolio": "Portfolio",
+    "about": "About",
     "research": "Research",
     "contact": "Contact",
     "blog": "Blog"
@@ -10,7 +10,6 @@
   "hero": {
     "eyebrow": "Power Engineering · Software · Research · Data Science",
     "lede": "<strong>Full-stack developer</strong> and <strong>energy auditor</strong> — I research power-grid stability and bring code and energy together in a single system.",
-    "ctaPortfolio": "View portfolio",
     "ctaContact": "Get in touch"
   },
   "stats": {
@@ -21,7 +20,6 @@
   },
   "professions": {
     "title": "Disciplines",
-    "viewAll": "View all",
     "details": "Details",
     "developer": {
       "title": "Full-stack developer",
@@ -56,28 +54,7 @@
     },
     "dataScience": {
       "intro": "Trained through Mohir Dev's Data Science & AI programme: Python fundamentals, data wrangling, SQL/PostgreSQL, visualisation, and machine learning.",
-      "skills": "Python|Data analysis|SQL / PostgreSQL|Data visualisation|Machine learning|Deep learning basics",
-      "projectsNote": "2 of 5 practice projects from the programme are complete and shown in the portfolio below; the rest are in progress."
-    }
-  },
-  "portfolio": {
-    "title": "Selected projects",
-    "pageTitle": "Portfolio",
-    "viewAll": "All projects",
-    "filterAll": "All",
-    "empty": "No published projects in this category yet.",
-    "skillsTitle": "Skills by discipline",
-    "mediaBot": {
-      "title": "media-downloader-bot",
-      "desc": "A Telegram bot that downloads videos from Instagram and TikTok."
-    },
-    "restaurant": {
-      "title": "Restaurant business analysis",
-      "desc": "Business analysis built by extracting, cleaning and merging data from a database."
-    },
-    "energyAuditor": {
-      "title": "Energy Auditor",
-      "desc": "A system for digitising and managing energy-audit reports."
+      "skills": "Python|Data analysis|SQL / PostgreSQL|Data visualisation|Machine learning|Deep learning basics"
     }
   },
   "about": {
@@ -195,15 +172,11 @@
     "blog": {"title": "Blog", "description": "Saidmurod Hamdam's blog: articles on energy, technology and personal growth (in Uzbek)."},
     "home": {
       "title": "Saidmurod Hamdam — Full-stack developer & energy auditor",
-      "description": "Portfolio of Saidmurod Hamdam: full-stack developer, certified energy auditor and power-engineering researcher based in Uzbekistan."
+      "description": "Saidmurod Hamdam: full-stack developer, certified energy auditor and power-engineering researcher based in Uzbekistan."
     },
     "about": {
       "title": "About",
       "description": "Background, skills, education and certificates of Saidmurod Hamdam — full-stack developer and energy auditor."
-    },
-    "portfolio": {
-      "title": "Portfolio",
-      "description": "Selected software, energy-audit and data-science projects by Saidmurod Hamdam."
     },
     "research": {
       "title": "Research",
@@ -215,7 +188,7 @@
       "description": "Get in touch with Saidmurod Hamdam for development projects, collaboration or energy-audit questions."
     },
     "professions": {
-      "descriptionSuffix": "— projects, skills and experience of Saidmurod Hamdam."
+      "descriptionSuffix": "— skills and experience of Saidmurod Hamdam."
     }
   }
 }
