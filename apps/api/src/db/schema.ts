@@ -154,6 +154,38 @@ export const educationStages = sqliteTable("education_stages", {
   sortOrder: integer("sort_order").notNull().default(0),
 });
 
+// Blog posts, moved here from the separate blog.saidmurod.com app (its own D1
+// database) so one site and one admin panel own them. Uzbek-only, hence no
+// per-locale columns. `content` is editor HTML and is sanitized in the browser
+// at render time — never output it unsanitized.
+export const blogPosts = sqliteTable("blog_posts", {
+  id: id(),
+  slug: text("slug").notNull().unique(),
+  title: text("title").notNull(),
+  excerpt: text("excerpt").notNull().default(""),
+  content: text("content").notNull(),
+  // Null when the post has no cover; link previews then use a site-wide image.
+  coverImage: text("cover_image"),
+  category: text("category"),
+  status: text("status").notNull().default("draft"),
+  views: integer("views").notNull().default(0),
+  // Null until first published, so drafts never carry a misleading date.
+  publishedAt: timestamp("published_at"),
+  createdAt: createdTimestamp("created_at"),
+  updatedAt: createdTimestamp("updated_at"),
+});
+
+// The old blog's subscriber list, kept for later: nothing reads or mails it
+// yet. The token and `unsubscribedAt` are preserved so that anyone who opted
+// out is never mailed again if the newsletter returns.
+export const blogSubscribers = sqliteTable("blog_subscribers", {
+  id: id(),
+  email: text("email").notNull().unique(),
+  unsubscribeToken: text("unsubscribe_token").notNull().unique(),
+  unsubscribedAt: timestamp("unsubscribed_at"),
+  createdAt: createdTimestamp("created_at"),
+});
+
 export const contactMessages = sqliteTable("contact_messages", {
   id: id(),
   name: text("name").notNull(),
