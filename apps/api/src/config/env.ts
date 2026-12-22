@@ -9,6 +9,8 @@ export const env = {
   // Visitor sign-in providers. A provider with a missing value is simply off.
   googleClientId: process.env.GOOGLE_CLIENT_ID ?? "",
   googleClientSecret: process.env.GOOGLE_CLIENT_SECRET ?? "",
+  // The Google account that may open the admin panel; empty means none.
+  adminGoogleEmail: process.env.ADMIN_GOOGLE_EMAIL ?? "",
   githubClientId: process.env.GITHUB_CLIENT_ID ?? "",
   githubClientSecret: process.env.GITHUB_CLIENT_SECRET ?? "",
   telegramBotToken: process.env.TELEGRAM_BOT_TOKEN ?? "",

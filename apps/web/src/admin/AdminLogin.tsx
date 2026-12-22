@@ -1,10 +1,17 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { oauthUrl } from "../components/auth/authApi";
+import { ProviderIcon } from "../components/auth/providerIcons";
+import { outlineButton } from "../components/auth/styles";
 import { API_BASE_URL } from "../config";
 
 export function AdminLogin() {
   const navigate = useNavigate();
-  const [error, setError] = useState<string | null>(null);
+  const [params] = useSearchParams();
+  // The server sends a Google account without admin rights back here.
+  const [error, setError] = useState<string | null>(
+    params.get("error") === "not_admin" ? "This Google account is not an admin." : null,
+  );
   const [submitting, setSubmitting] = useState(false);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -49,6 +56,10 @@ export function AdminLogin() {
         >
           {submitting ? "…" : "Sign in"}
         </button>
+        <a href={oauthUrl("google", "uz", "/admin/portfolio")} className={`${outlineButton} mt-3 w-full`}>
+          <ProviderIcon provider="google" />
+          Google
+        </a>
         {error && <p className="mt-4 text-sm text-[var(--pulse)]">{error}</p>}
       </form>
     </div>

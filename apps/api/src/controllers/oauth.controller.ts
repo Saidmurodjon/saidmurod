@@ -7,10 +7,12 @@ import { z } from "zod";
 import type { AuthLocale, OAuthProvider } from "@saidmurod/shared";
 import { env } from "../config/env";
 import { loginWithExternalAccount } from "../services/identity.service";
+import { isAdminGoogleEmail } from "../utils/adminGoogle";
 import { fetchGithubProfile, githubAuthUrl } from "../utils/githubOAuth";
 import { fetchGoogleProfile, googleAuthUrl, type OAuthClient } from "../utils/googleOAuth";
 import { safeNext } from "../utils/redirect";
 import { randomToken } from "../utils/token";
+import { startAdminSession } from "./admin/adminSession";
 import { startUserSession } from "./userSession";
 
 const COOKIE_PATH = "/api/auth";
@@ -91,6 +93,12 @@ export function finishOAuth(provider: OAuthProvider) {
     const result = await loginWithExternalAccount({ provider, ...profile });
     if (result.blocked) return c.redirect(loginErrorUrl(flow.locale, "blocked"));
     await startUserSession(c, result.userId);
+
+    const isAdmin = isAdminGoogleEmail(provider, profile.email, env.adminGoogleEmail);
+    // 0: this admin is named by config and has no row in admin_users.
+    if (isAdmin) await startAdminSession(c, 0, profile.email);
+    else if (flow.next.startsWith("/admin")) return c.redirect(`${env.webBaseUrl}/admin/login?error=not_admin`);
+
     // Checked again although the cookie is ours: cookies can be edited.
     return c.redirect(env.webBaseUrl + safeNext(flow.next, `/${flow.locale}/account`));
   };
