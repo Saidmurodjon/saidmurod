@@ -70,6 +70,7 @@
 
 - "Blogdan" va "Nashrlar" ro'yxatlari qo'shildi (`LatestSection.tsx`), har birida oxirgi 3 ta yozuv. API ishlamasa yoki ro'yxat bo'sh bo'lsa ustun ko'rinmaydi.
 - Hero'dagi "70+ audit qilingan obyekt" o'rniga blogdagi maqolalar soni qo'yildi, son API'dan olinadi.
+- Hero matnidagi tadqiqot jumlasi PhD mavzusiga moslandi (quyosh elektr stansiyalari uskunalarining texnik holati).
 - Hero'ga energetika sohasidagi tajriba (2016-yildan beri, 10+ yil) qo'shildi.
 - Yo'nalish kartasi butunlay havola bo'ldi, menyu tugmasi va footer havolalarining bosiladigan maydoni kattalashdi, bog'lanish bo'limiga telefon raqami qo'shildi.
 - Hero zarrachalari matndan uzoqlashtirildi: keng ekranda faqat o'ng tomonda, torroq ekranda xira.
