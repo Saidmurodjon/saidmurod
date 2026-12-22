@@ -41,8 +41,10 @@ export function Hero({ postCount, publicationCount }: { postCount?: number; publ
             </Link>
           </div>
         </div>
-        <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-12 sm:flex sm:flex-wrap sm:gap-3.5">
-          <StatTile target={5} suffix="+" label={t("stats.dev")} delay={0} />
+        <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-12 sm:gap-3.5 lg:flex">
+          {/* Telefon va planshetda ikki ustunni egallaydi: besh katakdan biri yolg'iz qolib ketmasin. */}
+          <StatTile target={10} suffix="+" label={t("stats.energy")} className="col-span-2" />
+          <StatTile target={5} suffix="+" label={t("stats.dev")} delay={0.04} />
           <StatTile target={2} suffix="+" label={t("stats.audit")} delay={0.08} />
           {/* API javob bermasa 0 emas, oxirgi ma'lum son ko'rinadi. */}
           <StatTile target={postCount || 6} label={t("stats.posts")} delay={0.16} />

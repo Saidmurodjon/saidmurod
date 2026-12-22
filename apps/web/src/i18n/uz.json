@@ -14,6 +14,7 @@
     "ctaContact": "Bog'lanish"
   },
   "stats": {
+    "energy": "yil energetika sohasida, 2016-yildan beri",
     "dev": "yil dasturlash tajribasi",
     "audit": "yil energo audit tajribasi",
     "posts": "blogdagi maqola",
