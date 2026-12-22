@@ -1,33 +1,35 @@
 /* Blog yozuvi matni tipografiyasi. Hammasi `.reader` ichida, ranglar
    globals.css palitrasidan — kun/tun rejimi o'z-o'zidan ishlaydi. */
 .reader {
-  max-width: 68ch;
   color: var(--ink);
-  font-size: 1.0625rem;
-  line-height: 1.75;
+  font-size: 1rem;
+  line-height: 1.65;
   overflow-wrap: break-word;
 }
 .reader > :first-child { margin-top: 0; }
-.reader p, .reader ul, .reader ol, .reader pre, .reader blockquote, .reader figure, .reader table { margin: 0.9em 0 0; }
-/* Abzats va ro'yxat matni ikki chetga tekislanadi; kod, jadval va sarlavhalar chapda qoladi. */
-.reader p, .reader li, .reader blockquote { text-align: justify; hyphens: auto; }
+.reader p, .reader ul, .reader ol, .reader pre, .reader blockquote, .reader figure, .reader table { margin: 0.75em 0 0; }
+/* Abzats va ro'yxat matni ikki chetga tekislanadi; kod, jadval va sarlavhalar chapda qoladi.
+   Bo'g'in ko'chirilmaydi (sayt egasining talabi). */
+.reader p, .reader li, .reader blockquote { text-align: justify; hyphens: none; }
+/* Rasmdan keyingi to'liq kursiv abzats uning izohi. */
+.reader img + p:has(> em:only-child), .reader p:has(> img) + p:has(> em:only-child) { margin-top: 0; text-align: center; font-size: 0.875em; color: var(--muted); }
 .reader h1, .reader h2, .reader h3, .reader h4 { font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; }
-.reader h1, .reader h2 { font-size: 1.45em; margin: 1.6em 0 0; }
-.reader h3, .reader h4 { font-size: 1.18em; margin: 1.4em 0 0; }
+.reader h1, .reader h2 { font-size: 1.35em; margin: 1.25em 0 0; }
+.reader h3, .reader h4 { font-size: 1.12em; margin: 1.1em 0 0; }
 .reader strong { font-weight: 650; }
 .reader em { font-style: italic; }
 .reader a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .reader a:hover { text-decoration-thickness: 2px; }
 .reader ul { list-style: disc; padding-left: 1.4em; }
 .reader ol { list-style: decimal; padding-left: 1.4em; }
-.reader li + li { margin-top: 0.4em; }
+.reader li + li { margin-top: 0.25em; }
 .reader li > p { margin: 0; }
 .reader li::marker { color: var(--muted); }
 .reader blockquote { border-left: 3px solid var(--accent); padding-left: 1em; color: var(--muted); font-style: italic; }
-.reader img, .reader video { display: block; max-width: 100%; height: auto; margin: 1.5em auto; border-radius: 12px; }
+.reader img, .reader video { display: block; max-width: 100%; height: auto; margin: 1em auto; border-radius: 12px; }
 .reader pre { overflow-x: auto; padding: 1em; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--bg-raised); line-height: 1.6; }
 .reader code { font-family: var(--font-mono, monospace); font-size: 0.875em; background: var(--bg-raised); border-radius: 4px; padding: 0.15em 0.35em; }
 .reader pre code { background: none; padding: 0; }
-.reader hr { border: 0; border-top: 1px solid var(--line-soft); margin: 2em 0; }
+.reader hr { border: 0; border-top: 1px solid var(--line-soft); margin: 1.25em 0; }
 .reader table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.9em; }
 .reader th, .reader td { border-bottom: 1px solid var(--line-soft); padding: 8px 10px; text-align: left; }

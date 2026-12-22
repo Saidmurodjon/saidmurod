@@ -33,7 +33,7 @@ function ProfessionCard({
         {icon}
       </div>
       <h3 className="text-base font-medium text-ink">{title}</h3>
-      <p className="col-span-2 grow hyphens-auto text-[0.9rem] sm:text-justify leading-relaxed text-muted">{desc}</p>
+      <p className="col-span-2 grow text-[0.9rem] sm:text-justify leading-relaxed text-muted">{desc}</p>
       <Link to={to} className="col-span-2 text-[0.85rem] font-medium text-accent no-underline">
         {detailsLabel} →
       </Link>

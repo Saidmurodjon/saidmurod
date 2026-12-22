@@ -68,35 +68,38 @@ function Article({ post }: { post: BlogPost }) {
         image={post.coverImage ?? undefined}
       />
       <article className="animate-fade-up">
-        <header>
-          <h1 className="text-3xl font-medium leading-tight tracking-tight text-ink [overflow-wrap:anywhere] [text-wrap:balance] sm:text-5xl sm:leading-tight">
-            {post.title}
-          </h1>
-          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
-            {hasCategory(post.category) && (
-              <Link
-                to={`/blog?category=${encodeURIComponent(post.category)}`}
-                className="rounded-full bg-[var(--pill-secondary-bg)] px-2.5 py-0.5 text-xs font-medium text-accent no-underline"
-              >
-                {categoryLabel(post.category, t)}
-              </Link>
-            )}
-            {post.publishedAt && <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt, locale)}</time>}
-            <span>{t("blog.minutes").replace("{n}", String(readingMinutes(post.content)))}</span>
-            <span>{t("blog.views").replace("{n}", String(post.views))}</span>
+        {/* Muqova sarlavha yonida: matn birinchi ekrandayoq boshlanadi. Telefonda ustma-ust. */}
+        <header className={post.coverImage ? "grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_320px] sm:gap-7" : undefined}>
+          <div className="min-w-0">
+            <h1 className="text-[1.6rem] font-medium leading-tight tracking-tight text-ink [overflow-wrap:anywhere] [text-wrap:balance] sm:text-[2rem]">
+              {post.title}
+            </h1>
+            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-muted">
+              {hasCategory(post.category) && (
+                <Link
+                  to={`/blog?category=${encodeURIComponent(post.category)}`}
+                  className="rounded-full bg-[var(--pill-secondary-bg)] px-2.5 py-0.5 text-xs font-medium text-accent no-underline"
+                >
+                  {categoryLabel(post.category, t)}
+                </Link>
+              )}
+              {post.publishedAt && <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt, locale)}</time>}
+              <span>{t("blog.minutes").replace("{n}", String(readingMinutes(post.content)))}</span>
+              <span>{t("blog.views").replace("{n}", String(post.views))}</span>
+            </div>
           </div>
+          {post.coverImage && (
+            <img src={post.coverImage} alt="" className="aspect-[1.9] w-full rounded-xl bg-bg-raised object-cover" />
+          )}
         </header>
-        {post.coverImage && (
-          <img src={post.coverImage} alt="" className="mt-8 aspect-[1.9] w-full rounded-2xl bg-bg-raised object-cover" />
-        )}
-        <div className="reader mt-8" dangerouslySetInnerHTML={{ __html: html }} />
-        <div className="mt-10">
+        <div className="reader mt-6" dangerouslySetInnerHTML={{ __html: html }} />
+        <div className="mt-7">
           <ShareButton title={post.title} />
         </div>
       </article>
       {related.length > 0 && (
-        <section className="mt-12 border-t border-line-soft pt-9">
-          <h2 className="mb-5 text-xl font-medium text-ink">{t("blog.more")}</h2>
+        <section className="mt-8 border-t border-line-soft pt-6">
+          <h2 className="mb-4 text-lg font-medium text-ink">{t("blog.more")}</h2>
           <ul className="flex flex-col gap-3">
             {related.map((p) => (
               <li key={p.id}>
@@ -120,9 +123,9 @@ export function BlogPostPage() {
 
   return (
     <PageShell>
-      {/* Matn ustuni 68ch bilan bir xil bo'lishi uchun konteyner ro'yxatnikidan torroq. */}
-      <div className="mx-auto max-w-[760px] px-5 py-10 sm:px-8 sm:py-14">
-        <Link to="/blog" className="mb-7 inline-flex items-center gap-1.5 text-sm font-medium text-accent no-underline hover:opacity-75">
+      {/* Matn 760px: justify'da so'z orasi ochilmasligi uchun qator yetarlicha uzun, o'qishga esa hali qulay. */}
+      <div className="mx-auto max-w-[824px] px-5 py-6 sm:px-8 sm:py-8">
+        <Link to="/blog" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent no-underline hover:opacity-75">
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />
           {t("blog.back")}
         </Link>
