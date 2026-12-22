@@ -119,10 +119,12 @@ async function connectWebhook(secrets: Secrets) {
   else console.log(`Bot hali ulanmadi: ${reply.description}. Sayt yangilangach shu buyruqni qayta bering.`);
 }
 
-// One bulk upload, so the Worker is redeployed once and never runs with half a
-// provider. The values go through stdin: arguments are visible in `ps`.
+// `versions secret` adds the keys to a new version without deploying it; the next
+// deploy picks them up. Plain `secret bulk` is refused (code 10215) whenever a
+// branch build is newer than the live version. The values go through stdin:
+// arguments are visible in `ps`.
 async function saveToProduction(secrets: Secrets) {
-  const upload = Bun.spawn(["bunx", "wrangler", "secret", "bulk"], {
+  const upload = Bun.spawn(["bunx", "wrangler", "versions", "secret", "bulk"], {
     cwd: API_DIR,
     stdin: new Blob([JSON.stringify(secrets)]),
     stdout: "inherit",
