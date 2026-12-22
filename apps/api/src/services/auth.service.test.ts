@@ -411,6 +411,21 @@ describe("HTTP contract", () => {
     expect(await me.json()).toEqual({ data: { user: null } });
   });
 
+  test("the visitor list is for admins only and never carries the password hash", async () => {
+    await db.insert(adminUsers).values({ email: "boss@example.com", passwordHash: await hashPassword("admin password") });
+    const visitor = cookieOf(await post("/auth/register", ali));
+    await loginWithExternalAccount({ ...google, email: "vali@example.com", name: "Vali" });
+    expect((await app.request("/api/admin/users", { headers: { cookie: visitor } })).status).toBe(401);
+
+    const admin = cookieOf(await post("/admin/auth/login", { email: "boss@example.com", password: "admin password" }));
+    const text = await (await app.request("/api/admin/users", { headers: { cookie: admin } })).text();
+    expect(text).not.toContain("passwordHash");
+    const { data } = JSON.parse(text) as { data: { email: string; providers: string[]; blocked: boolean }[] };
+    const methods = Object.fromEntries(data.map((u) => [u.email, u.providers]));
+    expect(methods).toEqual({ [ali.email]: ["password"], "vali@example.com": ["google"] });
+    expect(data.every((u) => !u.blocked)).toBe(true);
+  });
+
   test("admin login is limited in the database", async () => {
     const attempt = () => post("/admin/auth/login", { email: "a@example.com", password: "x" });
     for (let i = 0; i < 10; i++) expect((await attempt()).status).toBe(401);

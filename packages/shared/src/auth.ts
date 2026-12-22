@@ -49,3 +49,8 @@ export interface TelegramLoginStart {
 }
 
 export type TelegramLoginPoll = { status: "pending" } | { status: "ok"; user: AuthUser };
+
+// A visitor account as the admin panel lists it.
+export interface AdminUserRecord extends AuthUser {
+  blocked: boolean;
+}
