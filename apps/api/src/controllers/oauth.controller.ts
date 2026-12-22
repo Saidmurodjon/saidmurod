@@ -96,8 +96,11 @@ export function finishOAuth(provider: OAuthProvider) {
 
     const isAdmin = isAdminGoogleEmail(provider, profile.email, env.adminGoogleEmail);
     // 0: this admin is named by config and has no row in admin_users.
-    if (isAdmin) await startAdminSession(c, 0, profile.email);
-    else if (flow.next.startsWith("/admin")) return c.redirect(`${env.webBaseUrl}/admin/login?error=not_admin`);
+    if (isAdmin) {
+      await startAdminSession(c, 0, profile.email);
+      // Signing in from the public page would otherwise leave the owner on the visitor's account page.
+      if (flow.next === `/${flow.locale}/account`) return c.redirect(`${env.webBaseUrl}/admin/dashboard`);
+    } else if (flow.next.startsWith("/admin")) return c.redirect(`${env.webBaseUrl}/admin/login?error=not_admin`);
 
     // Checked again although the cookie is ours: cookies can be edited.
     return c.redirect(env.webBaseUrl + safeNext(flow.next, `/${flow.locale}/account`));

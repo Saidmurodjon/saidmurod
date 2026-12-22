@@ -271,13 +271,12 @@
       "password": "Email and password"
     },
     "signOut": "Sign out",
-    "signOutText": "You will be signed out in this browser only. Other devices stay signed in.",
     "delete": "Delete account",
-    "deleteText": "Your name, email, sign-in methods and all sessions will be deleted. This cannot be undone.",
+    "admin": "Admin panel",
     "deleted": "Your account has been deleted.",
     "deleteDialog": {
       "title": "Delete your account?",
-      "text": "The account and its data will be deleted permanently and cannot be restored.",
+      "text": "Your name, email, sign-in methods and all sessions will be deleted permanently and cannot be restored.",
       "confirm": "Delete",
       "cancel": "Cancel"
     }

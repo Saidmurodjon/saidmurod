@@ -271,13 +271,12 @@
       "password": "Email va parol"
     },
     "signOut": "Hisobdan chiqish",
-    "signOutText": "Faqat shu brauzerdan chiqasiz, boshqa qurilmalarda kirgan holda qolasiz.",
     "delete": "Hisobni o'chirish",
-    "deleteText": "Ism, email, kirish usullari va barcha seanslar o'chiriladi. Buni ortga qaytarib bo'lmaydi.",
+    "admin": "Boshqaruv paneli",
     "deleted": "Hisobingiz o'chirildi.",
     "deleteDialog": {
       "title": "Hisob o'chirilsinmi?",
-      "text": "Hisob va unga bog'liq ma'lumotlar butunlay o'chadi, ularni tiklab bo'lmaydi.",
+      "text": "Ism, email, kirish usullari va barcha seanslar butunlay o'chadi, ularni tiklab bo'lmaydi.",
       "confirm": "O'chirish",
       "cancel": "Bekor qilish"
     }
