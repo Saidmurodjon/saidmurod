@@ -57,7 +57,7 @@ export function Header() {
               aria-label="Toggle menu"
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((v) => !v)}
-              className="flex h-8 w-8 items-center justify-center border-none bg-transparent p-0 xl:hidden"
+              className="-my-1.5 -mr-3 flex h-11 w-11 items-center justify-center border-none bg-transparent p-0 xl:hidden"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -88,8 +88,8 @@ export function Header() {
       {/* inert: yopiq menyudagi havolalar klaviatura bilan yurganda fokus olmasin. */}
       <nav
         inert={!menuOpen}
-        className={`fixed inset-y-0 right-0 z-40 flex w-72 max-w-[80%] flex-col gap-0.5 overflow-y-auto bg-bg px-5 py-3 shadow-[var(--shadow)] transition-transform duration-300 xl:hidden ${
-          menuOpen ? "translate-x-0" : "pointer-events-none translate-x-full"
+        className={`fixed inset-y-0 right-0 z-40 flex w-72 max-w-[80%] flex-col gap-0.5 overflow-y-auto bg-bg px-5 py-3 transition-transform duration-300 xl:hidden ${
+          menuOpen ? "translate-x-0 shadow-[var(--shadow)]" : "pointer-events-none translate-x-full"
         }`}
       >
         <div className="mb-2 flex items-center gap-2.5 border-b border-line-soft pb-2">
@@ -99,7 +99,7 @@ export function Header() {
             type="button"
             aria-label="Close menu"
             onClick={() => setMenuOpen(false)}
-            className="ml-auto flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-bg-raised"
+            className="ml-auto flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-bg-raised"
           >
             <X aria-hidden="true" className="h-5 w-5" />
           </button>
@@ -109,7 +109,7 @@ export function Header() {
           <Link
             key={link.to}
             to={link.to}
-            className="rounded-lg px-2 py-2.5 text-sm font-medium text-muted hover:bg-bg-raised hover:text-ink"
+            className="flex min-h-11 items-center rounded-lg px-2 py-2.5 text-sm font-medium text-muted hover:bg-bg-raised hover:text-ink"
           >
             {link.label}
           </Link>

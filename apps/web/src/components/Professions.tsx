@@ -1,10 +1,13 @@
+// Bosh sahifadagi yo'nalishlar kartalari.
 import type { ReactNode } from "react";
+import { ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLocale } from "../i18n/LocaleContext";
 import { useReveal } from "../hooks/useReveal";
 import { useProfessions } from "../hooks/useProfessions";
 import { professionIconPath } from "../data/professionIcons";
 
+// Butun karta havola: telefonda kichik "Batafsil" yozuvini mo'ljallab bosish noqulay edi.
 function ProfessionCard({
   icon,
   title,
@@ -20,12 +23,13 @@ function ProfessionCard({
   to: string;
   delay: number;
 }) {
-  const { ref, visible } = useReveal<HTMLDivElement>();
+  const { ref, visible } = useReveal<HTMLAnchorElement>();
   return (
-    <div
+    <Link
+      to={to}
       ref={ref}
       style={{ transitionDelay: `${delay}s` }}
-      className={`group grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2.5 rounded-[20px] bg-bg-raised p-4 sm:flex sm:flex-col sm:items-stretch sm:gap-4 sm:p-6 transition-all duration-[400ms] hover:-translate-y-1.5 hover:shadow-[var(--shadow)] ${
+      className={`group grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-2 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[20px] bg-bg-raised p-4 sm:flex sm:flex-col sm:items-stretch sm:gap-4 sm:p-6 transition-all duration-[400ms] hover:-translate-y-1.5 hover:shadow-[var(--shadow)] ${
         visible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
       }`}
     >
@@ -33,11 +37,10 @@ function ProfessionCard({
         {icon}
       </div>
       <h3 className="text-base font-medium text-ink">{title}</h3>
-      <p className="col-span-2 grow text-[0.9rem] sm:text-justify leading-relaxed text-muted">{desc}</p>
-      <Link to={to} className="col-span-2 text-[0.85rem] font-medium text-accent no-underline">
-        {detailsLabel} →
-      </Link>
-    </div>
+      <ChevronRight aria-hidden="true" className="h-[18px] w-[18px] text-muted sm:hidden" />
+      <p className="col-span-3 grow text-[0.9rem] sm:text-justify leading-relaxed text-muted">{desc}</p>
+      <span className="hidden text-[0.85rem] font-medium text-accent sm:block">{detailsLabel} →</span>
+    </Link>
   );
 }
 
@@ -84,9 +87,9 @@ export function Professions() {
         }));
 
   return (
-    <section id="professions" className="py-9 sm:py-20 md:py-24">
+    <section id="professions" className="scroll-mt-14 py-7 sm:py-12">
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
-        <h2 className="mb-5 text-2xl sm:mb-9 font-medium sm:text-[2.2rem]">{t("professions.title")}</h2>
+        <h2 className="mb-4 text-2xl sm:mb-7 font-medium sm:text-[2.2rem]">{t("professions.title")}</h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {items.map((item) => (
             <ProfessionCard

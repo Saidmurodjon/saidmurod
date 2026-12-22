@@ -47,7 +47,7 @@ export function LocaleDropdown({ align = "right" }: { align?: "left" | "right" }
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-ink transition-colors hover:bg-bg-raised"
+        className="relative flex items-center gap-1.5 rounded-full px-3 py-1.5 after:absolute after:-inset-y-1.5 after:inset-x-0 font-medium text-ink transition-colors hover:bg-bg-raised"
       >
         <span>{locale.toUpperCase()}</span>
         <svg

@@ -9,7 +9,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label="Toggle color theme"
-      className="relative h-[1.9rem] w-[1.9rem] cursor-pointer border-none bg-transparent p-0"
+      className="relative h-[1.9rem] w-[1.9rem] cursor-pointer border-none bg-transparent p-0 after:absolute after:-inset-[7px]"
     >
       <svg
         viewBox="0 0 24 24"

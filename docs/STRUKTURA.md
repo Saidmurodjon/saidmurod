@@ -49,7 +49,7 @@ saidmurod/
 │   │   │   │   ├── Header.tsx, Footer.tsx, PageShell.tsx  # Footer'ning Contact/Social ustunlari statik (qasddan — pastga qarang), Research ustuni hamon /api/research-links'dan
 │   │   │   │   ├── LocaleDropdown.tsx, ThemeToggle.tsx
 │   │   │   │   ├── Hero.tsx, CodeTypewriter.tsx, StatTile.tsx
-│   │   │   │   ├── Professions.tsx, ContactSection.tsx  # ContactSection'dagi tezkor havolalar ham statik
+│   │   │   │   ├── Professions.tsx, LatestSection.tsx, ContactSection.tsx  # ContactSection'dagi tezkor havolalar ham statik
 │   │   │   ├── hooks/
 │   │   │   │   ├── useParticleField.ts         # Hero'dagi signal-to'lqin canvas animatsiyasi
 │   │   │   │   ├── useReveal.ts, useCountUp.ts

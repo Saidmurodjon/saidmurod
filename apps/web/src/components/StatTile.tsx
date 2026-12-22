@@ -12,7 +12,7 @@ export function StatTile({ target, suffix = "", label, delay = 0 }: { target: nu
         countRef.current = node;
       }}
       style={{ transitionDelay: `${delay}s` }}
-      className={`min-w-0 flex-1 rounded-2xl bg-bg-raised px-4 py-3 sm:min-w-40 sm:px-5 sm:py-4 transition-all duration-[350ms] hover:-translate-y-1 hover:shadow-[var(--shadow)] ${
+      className={`min-w-0 flex-1 rounded-2xl bg-bg-raised px-4 py-2.5 sm:min-w-40 sm:px-5 sm:py-4 transition-all duration-[350ms] hover:-translate-y-1 hover:shadow-[var(--shadow)] ${
         visible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
       }`}
     >

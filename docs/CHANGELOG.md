@@ -66,6 +66,12 @@
 - Bosh sahifadagi loyihalar bloki, `/portfolio` sahifasi, menyudagi havola va yo'nalish sahifalaridagi loyihalar olib tashlandi. `/portfolio` ga kelgan eski havolalar bosh sahifaga yo'naltiriladi. Admin panel, API va bazadagi yozuvlar o'z joyida.
 - Menyuda bo'shagan joyga hech qayerdan havola bo'lmagan `/about` (Men haqimda) qo'yildi.
 
+## 2026-12-22 — Bosh sahifa telefon uchun qulaylashtirildi
+
+- "Blogdan" va "Nashrlar" ro'yxatlari qo'shildi (`LatestSection.tsx`), har birida oxirgi 3 ta yozuv. API ishlamasa yoki ro'yxat bo'sh bo'lsa ustun ko'rinmaydi.
+- Yo'nalish kartasi butunlay havola bo'ldi, menyu tugmasi va footer havolalarining bosiladigan maydoni kattalashdi, bog'lanish bo'limiga telefon raqami qo'shildi.
+- Hero zarrachalari matndan uzoqlashtirildi: keng ekranda faqat o'ng tomonda, torroq ekranda xira.
+
 ## Push holati
 
 Barcha yuqoridagi commitlar `main` branch orqali `github.com/Saidmurodjon/saidmurod`ga push qilingan va **production'da jonli**: `https://saidmurod.com` (Cloudflare Pages) + `https://saidmurod-api.saidmurodjon1020.workers.dev` (Cloudflare Workers).
