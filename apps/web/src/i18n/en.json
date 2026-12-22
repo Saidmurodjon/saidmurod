@@ -170,125 +170,12 @@
     }
   },
   "cv": {
+    "title": "CV",
     "download": "Download PDF",
-    "aboutDownload": "Download CV",
-    "name": "Saidmurod Hamdam",
-    "role": "Full-stack developer, certified energy auditor, power-engineering researcher",
-    "fullName": "Full name: Xamdamov Saidmurodjon Elmurod o'g'li (Saidmurodjon Khamdamov)",
-    "summary": {
-      "title": "Summary",
-      "text": "Full-stack developer with 5+ years of experience and 70+ personal and client projects: web applications, Telegram bots and mobile apps. Certified energy auditor for buildings and industry with 2+ years of practice and 70+ audited facilities in Uzbekistan. Researches voltage unbalance and transformer thermal behaviour in distribution networks. PhD in progress."
-    },
-    "experience": {
-      "title": "Experience",
-      "dev": {
-        "title": "Software development",
-        "period": "5+ years",
-        "note": "Personal and client projects",
-        "scope": "Built 70+ projects: web applications, Telegram bots and mobile apps.",
-        "stack": "Front ends in React and TypeScript, back ends in Node.js with PostgreSQL and MongoDB, mobile apps in Flutter.",
-        "clients": "Projects include back ends for government services and hackathon entries."
-      },
-      "audit": {
-        "title": "Energy audit",
-        "period": "2+ years",
-        "note": "Buildings and industrial facilities, Uzbekistan",
-        "scope": "Audited 70+ buildings and industrial facilities.",
-        "work": "Energy inspection, thermography, energy-balance calculation, audit reports and energy-saving recommendations.",
-        "confidential": "Most of the facilities are strategic sites, so their names and locations are confidential."
-      }
-    },
-    "projects": {
-      "title": "Selected projects",
-      "yres": {
-        "title": "YRES, building energy audit platform",
-        "text": "Web platform that replaces the large Excel workbook used for building energy audits. Includes a calculation engine based on EN ISO 13790, building and audit records, models for lighting, HVAC and solar PV, energy-saving measures and PDF reports with financial analysis."
-      },
-      "monitoring": {
-        "title": "Smart Monitoring, hydropower equipment monitoring",
-        "text": "Real-time monitoring of turbines, generators and transformers at hydropower plants. Calculates efficiency indicators, warns when readings are abnormal, and shows live charts and a map of facilities."
-      },
-      "hisobkit": {
-        "title": "HisobKit, personal finance app",
-        "text": "Mobile app that works fully offline and keeps data in an encrypted local database. Supports biometric lock, accounts in several currencies, budgets, debt tracking, and PDF and Excel reports."
-      },
-      "bot": {
-        "title": "media-downloader-bot, Telegram bot",
-        "text": "Downloads video and audio from YouTube, Instagram and TikTok. Has a job queue for downloads, usage statistics, broadcast messages and admin roles."
-      },
-      "hackathon": {
-        "title": "Patient management system, 1st place at a health-tech hackathon",
-        "text": "Web application with separate views for doctors and administrators, patient registration and patient records."
-      }
-    },
-    "education": {
-      "title": "Education",
-      "phd": {
-        "title": "PhD research, specialty 05.05.01",
-        "period": "in progress",
-        "note": "Power engineering"
-      },
-      "master": {
-        "title": "Master's degree, Power Supply",
-        "period": "2023–2025",
-        "note": "TIIAME National Research University, Tashkent"
-      },
-      "bachelor": {
-        "title": "Bachelor's degree, Power Engineering (hydropower)",
-        "period": "2019–2023",
-        "note": "Fergana Polytechnic Institute (now FDTU), Fergana"
-      }
-    },
-    "certificates": {
-      "title": "Certificates",
-      "buildings": {
-        "title": "Energy auditor, buildings, No. EAB-250001264",
-        "date": "2025",
-        "note": "National Agency for Energy Efficiency and Uzenergoinspeksiya"
-      },
-      "industry": {
-        "title": "Energy auditor, industry, No. EAS-250000060",
-        "date": "2025",
-        "note": "National Agency for Energy Efficiency and Uzenergoinspeksiya"
-      },
-      "advanced": {
-        "title": "Energy Expert Advanced Course",
-        "date": "August 2025",
-        "note": "Ajou University in Tashkent"
-      },
-      "basic": {
-        "title": "Energy Expert Basic Course",
-        "date": "July 2025",
-        "note": "Ajou University in Tashkent"
-      }
-    },
-    "research": {
-      "title": "Research and publications",
-      "text": "Research topics are modelling of distribution networks, voltage unbalance and prediction of transformer thermal state."
-    },
-    "skills": {
-      "title": "Skills",
-      "dev": {
-        "label": "Development",
-        "items": "JavaScript, TypeScript, React, Node.js, Express, Hono, Python, Dart/Flutter, Tailwind CSS, REST API, Telegram Bot API"
-      },
-      "databases": {
-        "label": "Databases",
-        "items": "PostgreSQL, MySQL, MongoDB"
-      },
-      "energy": {
-        "label": "Energy audit",
-        "items": "inspection reports, thermography, energy-balance calculation, energy-saving recommendations"
-      },
-      "power": {
-        "label": "Power engineering",
-        "items": "distribution network modelling, voltage unbalance analysis"
-      },
-      "data": {
-        "label": "Data analysis",
-        "items": "Python, Pandas, SQL, data cleaning and visualisation"
-      }
-    }
+    "open": "Open PDF",
+    "empty": "The CV has not been uploaded yet.",
+    "failed": "The CV could not be loaded. Try refreshing the page.",
+    "aboutDownload": "Download CV"
   },
   "auth": {
     "title": "Sign in",
@@ -454,7 +341,7 @@
     },
     "cv": {
       "title": "CV",
-      "description": "CV of Saidmurod Hamdam: software development, energy audit, projects, education, certificates and publications. PDF available."
+      "description": "CV of Saidmurod Hamdam in PDF."
     },
     "blog": {
       "title": "Blog",

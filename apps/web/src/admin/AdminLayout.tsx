@@ -1,7 +1,7 @@
 // Admin sahifalarining umumiy qobig'i: sessiya tekshiruvi, yon menyu va yuqori panel.
 import { useState, type ReactNode } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
-import { Newspaper } from "lucide-react";
+import { FileText, Newspaper } from "lucide-react";
 import { useAdminAuth } from "./useAdminAuth";
 
 const SIDEBAR_STORAGE_KEY = "saidmurod:admin-sidebar-collapsed";
@@ -62,6 +62,11 @@ const NAV = [
     to: "/admin/blog",
     label: "Blog",
     icon: <Newspaper {...iconProps} />,
+  },
+  {
+    to: "/admin/cv",
+    label: "CV",
+    icon: <FileText {...iconProps} />,
   },
   {
     to: "/admin/messages",

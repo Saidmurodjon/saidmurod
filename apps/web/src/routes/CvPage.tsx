@@ -1,32 +1,50 @@
-// /:locale/cv — rezyume sahifasi. PDF shu sahifani chop etish orqali olinadi
-// (`bun run cv:pdf`), shuning uchun tugma tayyor faylni beradi: brauzerning
-// "chop etish" oynasi har qurilmada boshqacha natija berardi.
-import { Download } from "lucide-react";
+// /:locale/cv — admin paneldan yuklangan CV (PDF): ko'rish va yuklab olish.
+import { Download, ExternalLink } from "lucide-react";
 import { PageShell } from "../components/PageShell";
 import { Seo } from "../components/Seo";
-import { CvDocument } from "../components/cv/CvDocument";
-import { cvPdfPath } from "../components/cv/cvData";
+import { cvFileUrl, useCv } from "../hooks/useCv";
 import { useLocale } from "../i18n/LocaleContext";
 
-/** CV sahifasi: yuklab olish tugmasi va hujjat. */
+const button = "inline-flex items-center gap-2 rounded-full px-6 py-3 font-medium no-underline transition-opacity hover:opacity-90";
+
+/** PDF sahifa ichida faqat md dan ko'rsatiladi: telefon brauzerlari uni iframe'da ochmaydi yoki bitta betini chizadi. */
 export function CvPage() {
-  const { t, locale } = useLocale();
+  const { t } = useLocale();
+  const { cv, failed } = useCv();
 
   return (
     <PageShell>
       <Seo title={t("seo.cv.title")} description={t("seo.cv.description")} path="/cv" />
-      <div className="cv-page">
-        <div className="mb-6 flex justify-end print:hidden">
-          <a
-            href={cvPdfPath(locale)}
-            download
-            className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-[var(--pill-primary-ink)] no-underline transition-opacity hover:opacity-90"
-          >
-            <Download aria-hidden="true" className="h-4 w-4" />
-            {t("cv.download")}
-          </a>
+      <div className="mx-auto max-w-[1100px] px-5 py-12 sm:px-8 sm:py-16">
+        <div className="flex flex-wrap items-center justify-between gap-5">
+          <h1 className="text-4xl font-semibold tracking-tight text-ink">{t("cv.title")}</h1>
+          {cv && (
+            <div className="flex flex-wrap gap-3">
+              <a href={cvFileUrl(cv, true)} className={`${button} bg-accent text-[var(--pill-primary-ink)]`}>
+                <Download aria-hidden="true" className="h-4 w-4" />
+                {t("cv.download")}
+              </a>
+              <a
+                href={cvFileUrl(cv)}
+                target="_blank"
+                rel="noreferrer"
+                className={`${button} border border-line-soft text-ink md:hidden`}
+              >
+                <ExternalLink aria-hidden="true" className="h-4 w-4" />
+                {t("cv.open")}
+              </a>
+            </div>
+          )}
         </div>
-        <CvDocument />
+        {cv && (
+          <iframe
+            src={cvFileUrl(cv)}
+            title={t("cv.title")}
+            loading="lazy"
+            className="mt-8 hidden h-[85vh] w-full rounded-2xl border border-line-soft md:block"
+          />
+        )}
+        {(failed || cv === null) && <p className="mt-6 text-muted">{t(failed ? "cv.failed" : "cv.empty")}</p>}
       </div>
     </PageShell>
   );

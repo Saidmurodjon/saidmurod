@@ -7,6 +7,7 @@ import { researchProfileRoutes } from "./researchProfile.routes";
 import { researchProfileLinksRoutes } from "./researchProfileLinks.routes";
 import { educationStagesRoutes } from "./educationStages.routes";
 import { blogRoutes } from "./blog.routes";
+import { cvRoutes } from "./cv.routes";
 import { authRoutes } from "./auth.routes";
 import { telegramRoutes } from "./telegram.routes";
 import { adminRoutes } from "./admin";
@@ -21,6 +22,7 @@ export const routes = new Hono()
   .route("/research-links", researchProfileLinksRoutes)
   .route("/education-stages", educationStagesRoutes)
   .route("/blog", blogRoutes)
+  .route("/cv", cvRoutes)
   .route("/auth", authRoutes)
   .route("/telegram", telegramRoutes)
   .route("/admin", adminRoutes);

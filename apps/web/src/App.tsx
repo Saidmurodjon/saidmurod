@@ -24,6 +24,7 @@ import { AdminPortfolio } from "./admin/AdminPortfolio";
 import { AdminProfessions } from "./admin/AdminProfessions";
 import { AdminResearch } from "./admin/AdminResearch";
 import { AdminMessages } from "./admin/AdminMessages";
+import { AdminCv } from "./admin/AdminCv";
 import { AdminBlog } from "./admin/AdminBlog";
 import { AdminBlogEditor } from "./admin/AdminBlogEditor";
 
@@ -109,6 +110,14 @@ export default function App() {
                 element={
                   <AdminLayout>
                     <AdminMessages />
+                  </AdminLayout>
+                }
+              />
+              <Route
+                path="/admin/cv"
+                element={
+                  <AdminLayout>
+                    <AdminCv />
                   </AdminLayout>
                 }
               />

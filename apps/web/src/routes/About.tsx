@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import { Download } from "lucide-react";
-import { cvPdfPath } from "../components/cv/cvData";
 import { PageShell } from "../components/PageShell";
 import { Seo } from "../components/Seo";
 import { useLocale } from "../i18n/LocaleContext";
+import { cvFileUrl, useCv } from "../hooks/useCv";
 import { useEducationStages } from "../hooks/useEducationStages";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -17,6 +17,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 export function About() {
   const { t, locale } = useLocale();
+  const { cv } = useCv();
   const { stages } = useEducationStages(locale);
   const educationItems =
     stages && stages.length > 0
@@ -32,14 +33,17 @@ export function About() {
         <p className="prose-justify mt-3 text-sm text-muted">{t("about.fullName")}</p>
         <p className="mt-6 prose-justify max-w-2xl text-lg leading-relaxed text-muted">{t("about.bio")}</p>
         {/* Bosh sahifadagi ikkinchi darajali tugma ko'rinishi: bu sahifada asosiy narsa matn, yuklash emas. */}
-        <a
-          href={cvPdfPath(locale)}
-          download
-          className="mb-10 mt-6 inline-flex items-center gap-2 rounded-full border border-[var(--pill-secondary-border)] bg-[var(--pill-secondary-bg)] px-6 py-3 font-medium text-ink no-underline transition-colors hover:border-accent"
-        >
-          <Download aria-hidden="true" className="h-4 w-4" />
-          {t("cv.aboutDownload")}
-        </a>
+        <div className="mb-10 mt-6">
+          {cv && (
+            <a
+              href={cvFileUrl(cv, true)}
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--pill-secondary-border)] bg-[var(--pill-secondary-bg)] px-6 py-3 font-medium text-ink no-underline transition-colors hover:border-accent"
+            >
+              <Download aria-hidden="true" className="h-4 w-4" />
+              {t("cv.aboutDownload")}
+            </a>
+          )}
+        </div>
 
         <Section title={t("about.skills.title")}>
           <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
