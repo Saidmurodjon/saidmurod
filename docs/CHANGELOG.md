@@ -80,6 +80,15 @@
 - API'ga `/mcp` endpointi qo'shildi: Claude blog, loyihalar, nashrlar va profil matnlarini o'qiydi, tahrirlaydi, chop etadi, aloqa xabarlariga email orqali javob beradi. O'chirish vositasi yo'q. Ulash tartibi: [CLAUDE_ULASH.md](./CLAUDE_ULASH.md).
 - Konnektor blog uchun rasm ham yuklaydi: havoladan nusxalab yoki faylni vaqtinchalik yuklash havolasiga yuborib.
 
+## 2026-12-23 — Sayt tekshiruvidan keyingi tuzatishlar
+
+- `/uz`, `/en`, `/ru` sahifalari botlarga o'z tilidagi sarlavha, canonical, hreflang va ulashish rasmini beradi (`og-{uz,en,ru}.png`). Avval hammasi inglizcha bosh sahifa bo'lib ko'rinardi. Yo'q manzil haqiqiy 404 qaytaradi.
+- Sitemap'ga yo'nalish sahifalari qo'shildi.
+- Blog posti ochilganda footer sakrashi yo'qoldi (CLS 0,34 dan 0 ga).
+- `/` endi doim inglizchaga emas, saqlangan yoki brauzer tiliga olib boradi.
+- Telefonda va yo'nalish kartalarida matn chapga tekislanadi, kengroq ekranda ikki chetga tekislash qoldi. Uchta karta qatorni to'liq egallaydi.
+- Yo'nalish sahifalariga bog'lanish tugmasi, energiya auditoriga sertifikatlar qo'shildi. Admin yashirgan yo'nalish endi zaxira matn bilan ochilmaydi.
+
 ## Push holati
 
 Barcha yuqoridagi commitlar `main` branch orqali `github.com/Saidmurodjon/saidmurod`ga push qilingan va **production'da jonli**: `https://saidmurod.com` (Cloudflare Pages) + `https://saidmurod-api.saidmurodjon1020.workers.dev` (Cloudflare Workers).

@@ -104,10 +104,16 @@ body {
 }
 
 /* Oqib o'qiladigan matn (abzats) ikki chetga tekislanadi, bo'g'in ko'chirilmaydi
-   (sayt egasining talabi). Sarlavha, tugma va qisqa yorliqlarga qo'yilmaydi. */
+   (sayt egasining talabi). Sarlavha, tugma va qisqa yorliqlarga qo'yilmaydi.
+   Telefonda va tor kartalarda chapga: qatorda 3-4 so'z qolib, orasi ochilib ketardi. */
 .prose-justify {
-  text-align: justify;
   hyphens: none;
+}
+
+@media (width >= 40rem) {
+  .prose-justify {
+    text-align: justify;
+  }
 }
 
 @keyframes fadeUp {

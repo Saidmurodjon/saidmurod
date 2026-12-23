@@ -1,3 +1,4 @@
+// /:locale/professions/:slug: bitta yo'nalish haqida batafsil sahifa.
 import { Link } from "react-router-dom";
 import { PageShell } from "../components/PageShell";
 import { Seo } from "../components/Seo";
@@ -18,6 +19,34 @@ const STATIC_FALLBACK_KEY: Record<string, ProfessionKey> = {
   researcher: "researcher",
   "data-science": "dataScience",
 };
+
+// Yo'nalish matnidan keyingi qism: auditorda malakani tasdiqlovchi sertifikatlar,
+// hammasida bog'lanish tugmasi, aks holda sahifa o'quvchini hech qayerga olib bormasdi.
+function ProfessionFooter({ slug }: { slug: string }) {
+  const { t, locale } = useLocale();
+  return (
+    <>
+      {slug === "energy-audit" && (
+        <section className="mt-10 border-t border-line-soft pt-8">
+          <h2 className="mb-4 text-xl font-medium text-ink">{t("about.certificates.title")}</h2>
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {["eab", "eas", "basic", "advanced"].map((key) => (
+              <li key={key} className="rounded-2xl bg-bg-raised p-4 text-sm leading-relaxed text-muted">
+                {t(`about.certificates.${key}`)}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <Link
+        to={`/${locale}/contact`}
+        className="mt-8 inline-flex items-center gap-2 rounded-full border border-[var(--pill-secondary-border)] bg-[var(--pill-secondary-bg)] px-6 py-3 font-medium text-ink no-underline transition-colors hover:border-accent"
+      >
+        {t("hero.ctaContact")}
+      </Link>
+    </>
+  );
+}
 
 function StaticFallback({ professionKey, slug }: { professionKey: ProfessionKey; slug: string }) {
   const { t, locale } = useLocale();
@@ -58,23 +87,24 @@ function StaticFallback({ professionKey, slug }: { professionKey: ProfessionKey;
       {professionKey === "researcher" && (
         <Link
           to={`/${locale}/research`}
-          className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-[var(--pill-primary-ink)] transition-all duration-[250ms] hover:-translate-y-0.5 hover:scale-[1.02] hover:opacity-90"
+          className="mr-3 mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-[var(--pill-primary-ink)] transition-all duration-[250ms] hover:-translate-y-0.5 hover:scale-[1.02] hover:opacity-90"
         >
           {t("professionPages.researcher.cta")} →
         </Link>
       )}
 
+      <ProfessionFooter slug={slug} />
     </div>
   );
 }
 
 export function ProfessionPage({ slug }: { slug: string }) {
-  const { t, locale } = useLocale();
-  const { profession, loading } = useProfession(slug, locale);
+  const { locale } = useLocale();
+  const { profession, loading, notFound } = useProfession(slug, locale);
 
   if (!profession) {
     const fallbackKey = STATIC_FALLBACK_KEY[slug];
-    if (!loading && fallbackKey) {
+    if (!loading && !notFound && fallbackKey) {
       return (
         <PageShell>
           <StaticFallback professionKey={fallbackKey} slug={slug} />
@@ -84,7 +114,7 @@ export function ProfessionPage({ slug }: { slug: string }) {
     if (!loading) {
       return <NotFound />;
     }
-    return <PageShell>{null}</PageShell>;
+    return <PageShell pending>{null}</PageShell>;
   }
 
   return (
@@ -92,7 +122,7 @@ export function ProfessionPage({ slug }: { slug: string }) {
       <div className="mx-auto max-w-[860px] px-5 py-9 sm:px-8 sm:py-20">
         <Seo
           title={profession.title}
-          description={`${profession.title}. ${t("seo.professions.descriptionSuffix")}`}
+          description={profession.shortDescription}
           path={`/professions/${profession.slug}`}
         />
         <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-bg-raised shadow-[var(--shadow)]">
@@ -120,12 +150,13 @@ export function ProfessionPage({ slug }: { slug: string }) {
         {profession.ctaLabel && profession.ctaPath && (
           <Link
             to={profession.ctaPath.startsWith("/") ? `/${locale}${profession.ctaPath}` : profession.ctaPath}
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-[var(--pill-primary-ink)] transition-all duration-[250ms] hover:-translate-y-0.5 hover:scale-[1.02] hover:opacity-90"
+            className="mr-3 mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-[var(--pill-primary-ink)] transition-all duration-[250ms] hover:-translate-y-0.5 hover:scale-[1.02] hover:opacity-90"
           >
             {profession.ctaLabel} →
           </Link>
         )}
 
+        <ProfessionFooter slug={profession.slug} />
       </div>
     </PageShell>
   );

@@ -38,7 +38,7 @@ function ProfessionCard({
       </div>
       <h3 className="text-base font-medium text-ink">{title}</h3>
       <ChevronRight aria-hidden="true" className="h-[18px] w-[18px] text-muted sm:hidden" />
-      <p className="col-span-3 grow text-[0.9rem] sm:text-justify leading-relaxed text-muted">{desc}</p>
+      <p className="col-span-3 grow text-[0.9rem] leading-relaxed text-muted">{desc}</p>
       <span className="hidden text-[0.85rem] font-medium text-accent sm:block">{detailsLabel} →</span>
     </Link>
   );
@@ -90,7 +90,7 @@ export function Professions() {
     <section id="professions" className="scroll-mt-14 py-7 sm:py-12">
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
         <h2 className="mb-4 text-2xl sm:mb-7 font-medium sm:text-[2.2rem]">{t("professions.title")}</h2>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+        <div className={`grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 ${items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
           {items.map((item) => (
             <ProfessionCard
               key={item.key}

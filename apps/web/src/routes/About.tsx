@@ -1,3 +1,4 @@
+// /:locale/about: tajriba, ko'nikmalar, ta'lim va sertifikatlar.
 import type { ReactNode } from "react";
 import { Download } from "lucide-react";
 import { PageShell } from "../components/PageShell";
@@ -57,7 +58,7 @@ export function About() {
 
         <Section title={t("about.timeline.title")}>
           <ol className="flex flex-col gap-4 border-l border-line-soft pl-5">
-            {["item1", "item2", "item3", "item4"].map((key) => (
+            {["item1", "item2", "item4", "item3"].map((key) => (
               <li key={key} className="relative text-sm leading-relaxed text-muted before:absolute before:-left-[1.42rem] before:top-1.5 before:h-2 before:w-2 before:rounded-full before:bg-accent">
                 {t(`about.timeline.${key}`)}
               </li>

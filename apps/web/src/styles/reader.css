@@ -10,7 +10,10 @@
 .reader p, .reader ul, .reader ol, .reader pre, .reader blockquote, .reader figure, .reader table { margin: 0.75em 0 0; }
 /* Abzats va ro'yxat matni ikki chetga tekislanadi; kod, jadval va sarlavhalar chapda qoladi.
    Bo'g'in ko'chirilmaydi (sayt egasining talabi). */
-.reader p, .reader li, .reader blockquote { text-align: justify; hyphens: none; }
+.reader p, .reader li, .reader blockquote { hyphens: none; }
+@media (width >= 40rem) {
+  .reader p, .reader li, .reader blockquote { text-align: justify; }
+}
 /* Rasmdan keyingi to'liq kursiv abzats uning izohi. */
 .reader img + p:has(> em:only-child), .reader p:has(> img) + p:has(> em:only-child) { margin-top: 0; text-align: center; font-size: 0.875em; color: var(--muted); }
 .reader h1, .reader h2, .reader h3, .reader h4 { font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; }
