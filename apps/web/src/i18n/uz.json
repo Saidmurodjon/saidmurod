@@ -73,23 +73,28 @@
     },
     "timeline": {
       "title": "Yo'l",
-      "item1": "2023: Farg'ona politexnika instituti (hozirgi FDTU), energetika bo'yicha bakalavr",
-      "item2": "2023–2026: 70 dan ortiq shaxsiy va mijoz loyihasida full-stack dasturlash",
-      "item3": "2025: TIIAME Milliy tadqiqot universiteti, elektr ta'minoti bo'yicha magistr; energo audit sertifikatlari",
-      "item4": "2024–2025: elektr tarmoqlaridagi assimetriya va transformatorlarning issiqlik modeli haqida ilk ilmiy maqolalar"
+      "item1": "2019–2023: Farg'ona politexnika instituti (hozirgi FDTU), energetika bo'yicha bakalavr",
+      "item2": "2021-yil fevraldan: full-stack dasturchi, Coders jamoasi (Farg'ona). Shu vaqtdan beri 70 dan ortiq shaxsiy va mijoz loyihasi",
+      "item3": "2023–2025: TIIAME Milliy tadqiqot universiteti, elektr ta'minoti bo'yicha magistr",
+      "item4": "2024–2026: elektr tarmoqlaridagi assimetriya, transformatorlarning issiqlik holati va diagnostikasi haqida ilmiy maqolalar",
+      "item5": "2025-yil yanvar – 2026-yil oktyabr: Energetika muammolari instituti, AKT mutaxassisi",
+      "item6": "2026-yil aprel va iyun: energiya auditori sertifikatlari (bino-inshootlar va sanoat)",
+      "item7": "2026-yil oktyabrdan: O'zbekiston Fanlar akademiyasi Energetika muammolari instituti, ilmiy tadqiqotchi va PhD izlanuvchisi"
     },
     "education": {
       "title": "Ta'lim",
       "bachelor": "Bakalavr. Farg'ona politexnika instituti (hozirgi FDTU), «Energetika (gidroenergetika)», muhandis-energetik, 2023-yil 1-iyul, Farg'ona",
       "master": "Magistr. «TIIAME» Milliy tadqiqot universiteti, «Elektr ta'minoti (tarmoqlar bo'yicha)», muhandis-energetik, 2025-yil 20-iyun, Toshkent",
-      "phd": "PhD izlanuvchisi, 05.05.01 ixtisosligi (davom etmoqda)"
+      "phd": "PhD izlanuvchisi. O'zbekiston Fanlar akademiyasi Energetika muammolari instituti, «Energetika tizimlari va majmualari» (05.05.01), Toshkent. 2028-yilda yakunlash rejalashtirilgan"
     },
     "certificates": {
       "title": "Sertifikatlar",
-      "eab": "Energiya auditori sertifikati (bino-inshootlar), №EAB-250001264, 44 ball. Energiya samaradorligi milliy agentligi va O'zenergoinspeksiya",
-      "eas": "Energiya auditori sertifikati (sanoat), №EAS-250000060, 40 ball. O'sha tashkilotlar bergan",
+      "eab": "Energiya auditori sertifikati (bino-inshootlar), №EAB-250001264, 44 ball. Energiya samaradorligi milliy agentligi va O'zenergoinspeksiya. 2026-yil aprel, 2029-yil aprelgacha amal qiladi",
+      "eas": "Energiya auditori sertifikati (sanoat), №EAS-250000060, 40 ball. O'sha tashkilotlar bergan. 2026-yil iyun, 2029-yil iyungacha amal qiladi",
       "basic": "Energy Expert Basic Course, Ajou University in Tashkent / Energy Expert Training Center, 2025-yil iyul",
-      "advanced": "Energy Expert Advanced Course, Ajou University in Tashkent / Energy Expert Training Center, 2025-yil avgust"
+      "advanced": "Energy Expert Advanced Course, Ajou University in Tashkent / Energy Expert Training Center, 2025-yil avgust",
+      "initiative": "«35 000 tashabbus» milliy yoshlar tashabbusi sertifikati, №TSH-2026-000038. Oliy ta'lim, fan va innovatsiyalar vazirligi, 2026-yil iyul",
+      "englishForScience": "English for Science. Innovatsion rivojlanish agentligi, Jahon bankining MUNIS loyihasi, 2024-yil"
     }
   },
   "research": {
