@@ -96,7 +96,7 @@ Altivda React 19 da işlayotgan tayyor kod bor, noldan yozilmaydi, moslab olinad
 ### 4.3. Sayt (apps/web) — bajarildi 2026-12-22 (lokal)
 - `/blog` (ro'yxat, kategoriya filtri, qidiruv, "Köp öqilgan" saralaşi) va `/blog/:slug` (post) sahifalari, `useBlogPosts` / `useBlogPost` hook'lari.
 - Header'dagi `Blog ↗` taşqi havola içki `/blog` ga aylanadi (ikki joy, Header.tsx 40 va 127 qatorlar).
-- `ResearchPage.tsx` dagi `BLOG_URL`, `PersonSchema.tsx` dagi `sameAs`, `cors.ts` dagi `blog.saidmurod.com` yangilanadi.
+- `ResearchPage.tsx` dagi `BLOG_URL`, `functions/_lib/person.ts` dagi `sameAs`, `cors.ts` dagi `blog.saidmurod.com` yangilanadi.
 - `_redirects` ga `/blog` va `/blog/*` qöşiladi. Diqqat: undagi `/* /index.html 404` qoidasi prodda işlamayapti, yöq sahifa ham 200 qaytaradi (tekşirildi: `saidmurod.com/yoq-sahifa`). Yöq postga 404 ni Pages Function beradi (4.4).
 - Post matni uslubi, namuna `~/Desktop/blog/ui/src/styles/reader.css` (sarlavha, royxat, iqtibos, rasm) kun va tun rejimida.
 - Portfoliodagi `blog-platform` yozuvi `demoUrl` si `blog.saidmurod.com`, admin paneldan yangilanadi.

@@ -348,28 +348,28 @@
       "description": "What saidmurod.com stores, why it is needed and how to delete your account."
     },
     "cv": {
-      "title": "CV",
-      "description": "CV of Saidmurod Hamdam in PDF."
+      "title": "CV: experience, education and certificates",
+      "description": "CV of Saidmurod Hamdam: work experience, education, certificates and publications. Available to download as a PDF."
     },
     "blog": {
-      "title": "Blog",
+      "title": "Blog: energy, technology, personal growth",
       "description": "Saidmurod Hamdam's blog: articles on energy, technology and personal growth (in Uzbek)."
     },
     "home": {
       "title": "Saidmurod Hamdam | Full-stack developer and energy auditor",
-      "description": "Saidmurod Hamdam: full-stack developer, certified energy auditor and power-engineering researcher based in Uzbekistan."
+      "description": "Saidmurod Hamdam: full-stack developer, certified energy auditor and power-engineering researcher based in Uzbekistan. Services, publications and blog."
     },
     "about": {
-      "title": "About",
+      "title": "About: experience, education, certificates",
       "description": "Experience, skills, education and certificates of Saidmurod Hamdam, full-stack developer and energy auditor."
     },
     "research": {
-      "title": "Research",
-      "description": "Research profile and publications on voltage stability and transformer thermal behaviour in electrical distribution networks.",
+      "title": "Research and publications",
+      "description": "Research profile and publications of Saidmurod Hamdam on power supply reliability, renewable energy and the security of electrical grids.",
       "descriptionSuffix": "Research profile, publications and education of Saidmurod Hamdam."
     },
     "contact": {
-      "title": "Contact",
+      "title": "Contact: development and energy audits",
       "description": "Get in touch with Saidmurod Hamdam for development projects, collaboration or energy-audit questions."
     },
     "professions": {

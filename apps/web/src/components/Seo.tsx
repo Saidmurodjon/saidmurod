@@ -4,6 +4,8 @@ import { LOCALES } from "../i18n/paths";
 const SITE_URL = "https://saidmurod.com";
 const SITE_NAME = "Saidmurod Hamdam";
 const DEFAULT_LOCALE = "en";
+// functions/_lib/blog.ts bilan bir xil: Open Graph til_DAVLAT ko'rinishini talab qiladi.
+const OG_LOCALE = { uz: "uz_UZ", en: "en_US", ru: "ru_RU" };
 
 // React 19 hoists <title>/<meta>/<link> rendered anywhere in the tree into
 // <head> automatically, so a plain component (no head-management library)
@@ -45,7 +47,7 @@ export function Seo({
         <meta name="robots" content="noindex, nofollow" />
       ) : (
         <>
-          <meta name="robots" content="index, follow" />
+          <meta name="robots" content="index, follow, max-image-preview:large" />
           {localized && (
             <>
               {LOCALES.map((l) => (
@@ -58,14 +60,14 @@ export function Seo({
       )}
       <meta property="og:type" content={type} />
       <meta property="og:site_name" content={SITE_NAME} />
-      <meta property="og:title" content={fullTitle} />
+      <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
-      <meta property="og:locale" content={locale} />
+      <meta property="og:locale" content={OG_LOCALE[locale]} />
       <meta property="og:image" content={ogImage} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:image" content={ogImage} />
-      <meta name="twitter:title" content={fullTitle} />
+      <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
     </>
   );

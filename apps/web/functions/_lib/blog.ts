@@ -105,7 +105,7 @@ function renderTags(meta: Meta): string {
   return [
     `<title>${escapeHtml(fullTitle)}</title>`,
     tag("name", "description", meta.description),
-    tag("name", "robots", meta.noindex ? "noindex, nofollow" : "index, follow"),
+    tag("name", "robots", meta.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large"),
     meta.noindex ? "" : `<link rel="canonical" href="${escapeHtml(url)}">`,
     tag("property", "og:type", meta.type),
     tag("property", "og:site_name", SITE_NAME),
@@ -169,13 +169,20 @@ export async function renderPage(request: Request, env: Env, meta: Meta, status 
 }
 
 /**
- * API javob bermaganda o'zgarishsiz sahifa: React keyin o'zi qayta urinadi.
+ * API javob bermaganda umumiy sahifa (faqat canonical'siz): React keyin o'zi qayta urinadi.
  * Keshlanmaydi, aks holda uzilish tugagach ham umumiy teglar qolib ketardi.
  */
 export async function renderPlainPage(request: Request, env: Env): Promise<Response> {
   const shell = await fetchShell(request, env);
   const headers = new Headers(shell.headers);
   headers.delete("etag");
+  headers.delete("content-length");
   headers.set("cache-control", "no-store");
-  return new Response(shell.body, { status: shell.status, headers });
+  // Statik canonical /en ga qaraydi: qolsa, uzilish paytida kelgan bot bu sahifani
+  // bosh sahifaning nusxasi deb hisoblardi. To'g'risini React qo'yadi.
+  const remove = { element: (element: Element) => void element.remove() };
+  return new HTMLRewriter()
+    .on('link[rel="canonical"]', remove)
+    .on('meta[property="og:url"]', remove)
+    .transform(new Response(shell.body, { status: shell.status, headers }));
 }

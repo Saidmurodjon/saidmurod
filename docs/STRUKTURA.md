@@ -67,6 +67,7 @@ saidmurod/
 │   │   │   ├── blog/index.ts, blog/[slug].ts # /blog va /blog/:slug meta teglari, yo'q postga 404
 │   │   │   ├── {uz,en,ru}/[[path]].ts        # til sahifalari meta teglari, yo'q manzilga 404 (_lib/page.ts)
 │   │   │   ├── sitemap.xml.ts                # statik sahifalar, yo'nalishlar, chiqarilgan postlar
+│   │   │   ├── _lib/person.ts                # JSON-LD: sayt egasi, WebSite, ProfilePage
 │   │   │   └── _lib/blog.ts                  # umumiy qism; API_URL bilan API manzili almashtiriladi
 │   │   ├── index.html, vite.config.ts, package.json
 │   │

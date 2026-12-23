@@ -348,28 +348,28 @@
       "description": "saidmurod.com qaysi ma'lumotlarni saqlaydi, ular nima uchun kerak va hisobni qanday o'chirish mumkin."
     },
     "cv": {
-      "title": "CV",
-      "description": "Saidmurod Hamdamning CV'si, PDF shaklida."
+      "title": "CV: tajriba, ta'lim va sertifikatlar",
+      "description": "Saidmurod Hamdamning CV'si: ish tajribasi, ta'limi, sertifikatlari va ilmiy nashrlari. PDF shaklida yuklab olish mumkin."
     },
     "blog": {
-      "title": "Blog",
-      "description": "Saidmurod Hamdam blogi: energetika, texnologiya va shaxsiy rivojlanish haqida maqolalar."
+      "title": "Blog: energetika, texnologiya, shaxsiy rivojlanish",
+      "description": "Saidmurod Hamdam blogi: energiya tejash, energetika, texnologiya va shaxsiy rivojlanish haqida maqolalar."
     },
     "home": {
       "title": "Saidmurod Hamdam | Full-stack dasturchi va energiya auditori",
-      "description": "Saidmurod Hamdam: full-stack dasturchi, sertifikatlangan energiya auditori va elektr energetikasi tadqiqotchisi."
+      "description": "Saidmurod Hamdam: full-stack dasturchi, sertifikatlangan energiya auditori va elektr energetikasi tadqiqotchisi, O'zbekiston. Xizmatlar, nashrlar va blog."
     },
     "about": {
-      "title": "Men haqimda",
+      "title": "Men haqimda: tajriba, ta'lim, sertifikatlar",
       "description": "Full-stack dasturchi va energiya auditori Saidmurod Hamdamning tajribasi, ko'nikmalari, ta'limi va sertifikatlari."
     },
     "research": {
-      "title": "Ilmiy faoliyat",
-      "description": "Elektr tarmoqlaridagi kuchlanish barqarorligi va transformatorlarning issiqlik holati bo'yicha ilmiy profil va nashrlar.",
+      "title": "Ilmiy faoliyat va nashrlar",
+      "description": "Saidmurod Hamdamning ilmiy profili va nashrlari: elektr ta'minoti ishonchliligi, qayta tiklanuvchi energiya va elektr tarmoqlari xavfsizligi.",
       "descriptionSuffix": "Saidmurod Hamdamning ilmiy profili, nashrlari va ta'limi."
     },
     "contact": {
-      "title": "Bog'lanish",
+      "title": "Bog'lanish: dasturlash va energo audit",
       "description": "Loyiha, hamkorlik yoki energo audit bo'yicha Saidmurod Hamdam bilan bog'laning."
     },
     "professions": {

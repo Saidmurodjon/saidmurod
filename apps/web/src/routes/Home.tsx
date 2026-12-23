@@ -1,7 +1,6 @@
 // Bosh sahifa: tanishtiruv, yo'nalishlar, so'nggi yozuv va nashrlar, bog'lanish.
 import { PageShell } from "../components/PageShell";
 import { Seo } from "../components/Seo";
-import { PersonSchema } from "../components/PersonSchema";
 import { Hero } from "../components/Hero";
 import { Professions } from "../components/Professions";
 import { LATEST_COUNT, LatestSection } from "../components/LatestSection";
@@ -18,7 +17,6 @@ export function Home() {
   return (
     <PageShell>
       <Seo title={t("seo.home.title")} description={t("seo.home.description")} path="" titleIncludesSiteName />
-      <PersonSchema />
       <Hero postCount={total} publicationCount={publications?.length} />
       <Professions />
       <LatestSection posts={error ? [] : posts} publications={publications} />

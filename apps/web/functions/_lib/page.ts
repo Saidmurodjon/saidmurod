@@ -6,6 +6,7 @@ import en from "../../src/i18n/en.json";
 import ru from "../../src/i18n/ru.json";
 import uz from "../../src/i18n/uz.json";
 import { SITE_URL, fetchData, renderPage, renderPlainPage, type Env, type Locale } from "./blog";
+import { homeSchema, profileSchema } from "./person";
 
 type Dictionary = typeof en;
 
@@ -15,12 +16,13 @@ interface PageText {
   title: string;
   description: string;
   noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
 }
 
 // Kalit: til prefiksisiz yo'l. Sarlavhalar src/routes'dagi <Seo> bilan bir xil bo'lishi kerak.
 const PAGES: Record<string, (t: Dictionary) => PageText> = {
-  "": (t) => t.seo.home,
-  about: (t) => t.seo.about,
+  "": (t) => ({ ...t.seo.home, jsonLd: homeSchema() }),
+  about: (t) => ({ ...t.seo.about, jsonLd: profileSchema() }),
   research: (t) => t.seo.research,
   cv: (t) => t.seo.cv,
   contact: (t) => t.seo.contact,

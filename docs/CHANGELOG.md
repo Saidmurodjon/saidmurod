@@ -91,6 +91,7 @@
 - CV sahifasi brauzerning PDF oynasi o'rniga varaqlarni o'zi chizadi (`pdfjs-dist`, faqat shu sahifada yuklanadi): varaqlar qog'ozdagidek alohida turadi, havolalar va matn belgilash ishlaydi. Yuklab olinadigan PDF o'zgarmaydi.
 - "Men haqimda" CV bilan moslandi: "Yo'l" 2019-yildan boshlanadi, dasturlash 2021-yil fevraldan, sertifikatlarga berilgan sana va amal qilish muddati yozildi, yana ikkita sertifikat qo'shildi. Bazada PhD bosqichi to'ldirildi va 2026-yilgi maqola qo'shildi.
 - Energetika tajribasi 2019-yildan (7+ yil), energo audit 2024-yildan hisoblanadi (Saidmurod qarori, avval 2016-yildan 10+ yil edi).
+- SEO teglari: shaxs haqidagi JSON-LD endi server HTML'ida (avval faqat JS ishlagach chiqardi), unga `WebSite` va `ProfilePage` qo'shildi. Sahifa sarlavha va tavsiflari uch tilda to'ldirildi. API uzilganda post va yo'nalish sahifalari canonical sifatida `/en` ni ko'rsatmaydi.
 
 ## Push holati
 

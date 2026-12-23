@@ -3,7 +3,6 @@
 // qaytishi uchun kerak (SPA o'zi har doim 200 beradi).
 import {
   FALLBACK_IMAGE,
-  SITE_NAME,
   SITE_URL,
   fetchData,
   isPost,
@@ -11,6 +10,7 @@ import {
   renderPlainPage,
   type Env,
 } from "../_lib/blog";
+import { PERSON } from "../_lib/person";
 
 /** Postni API'dan olib, uning teglari bilan index.html qaytaradi. */
 export const onRequestGet: PagesFunction<Env, "slug"> = async ({ request, env, params }) => {
@@ -31,7 +31,8 @@ export const onRequestGet: PagesFunction<Env, "slug"> = async ({ request, env, p
 
   const path = `/blog/${encodeURIComponent(post.slug)}`;
   const description = post.excerpt || post.title;
-  const author = { "@type": "Person", name: SITE_NAME, url: SITE_URL };
+  // To'liq Person emas: @id bosh sahifadagi yozuvga bog'laydi, telefon va email takrorlanmaydi.
+  const author = { "@type": "Person", "@id": PERSON["@id"], name: PERSON.name, url: PERSON.url };
   return renderPage(request, env, {
     title: post.title,
     description,
