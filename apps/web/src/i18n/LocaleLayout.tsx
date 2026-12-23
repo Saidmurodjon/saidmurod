@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Outlet, useParams } from "react-router-dom";
+import { Outlet, useLocation, useNavigationType, useParams } from "react-router-dom";
 import { isLocale } from "./paths";
 import { useLocale } from "./LocaleContext";
 import { NotFound } from "../routes/NotFound";
@@ -10,6 +10,19 @@ import { NotFound } from "../routes/NotFound";
 export function LocaleLayout() {
   const { locale: paramLocale } = useParams();
   const { locale, setLocale } = useLocale();
+  const { pathname, hash, key } = useLocation();
+  const navigationType = useNavigationType();
+
+  // The router changes the URL without moving the page, so a new page would open
+  // mid-scroll and "#section" links would do nothing. Back/forward (POP) is left to
+  // the browser, which restores the previous position.
+  useEffect(() => {
+    if (navigationType === "POP") return;
+    const section = hash ? document.getElementById(hash.slice(1)) : null;
+    if (section) section.scrollIntoView();
+    else window.scrollTo(0, 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, hash, key]);
 
   useEffect(() => {
     if (isLocale(paramLocale) && paramLocale !== locale) {

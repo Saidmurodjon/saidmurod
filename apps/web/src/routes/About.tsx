@@ -8,9 +8,9 @@ import { useLocale } from "../i18n/LocaleContext";
 import { useCv } from "../hooks/useCv";
 import { useEducationStages } from "../hooks/useEducationStages";
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
   return (
-    <div className="border-t border-line-soft py-7 first:border-t-0 sm:py-10 first:pt-0">
+    <div id={id} className="scroll-mt-14 border-t border-line-soft py-7 first:border-t-0 sm:py-10 first:pt-0">
       <h2 className="mb-4 text-xl sm:mb-5 font-medium">{title}</h2>
       {children}
     </div>
@@ -57,7 +57,7 @@ export function About() {
           </ul>
         </Section>
 
-        <Section title={t("about.timeline.title")}>
+        <Section id="timeline" title={t("about.timeline.title")}>
           <ol className="flex flex-col gap-4 border-l border-line-soft pl-5">
             {["item1", "item2", "item3", "item4", "item5", "item6", "item7", "item8"].map((key) => (
               <li key={key} className="relative text-sm leading-relaxed text-muted before:absolute before:-left-[1.42rem] before:top-1.5 before:h-2 before:w-2 before:rounded-full before:bg-accent">

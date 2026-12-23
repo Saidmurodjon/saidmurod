@@ -53,12 +53,12 @@ export function Hero({ postCount, publicationCount }: { postCount?: number; publ
         </div>
         <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-12 sm:gap-3.5 lg:flex">
           {/* Telefon va planshetda ikki ustunni egallaydi: besh katakdan biri yolg'iz qolib ketmasin. */}
-          <StatTile target={7} suffix="+" label={t("stats.energy")} className="col-span-2" />
-          <StatTile target={5} suffix="+" label={t("stats.dev")} delay={0.04} />
-          <StatTile target={2} suffix="+" label={t("stats.audit")} delay={0.08} />
+          <StatTile to={`/${locale}/about#timeline`} target={7} suffix="+" label={t("stats.energy")} className="col-span-2" />
+          <StatTile to={`/${locale}/professions/developer`} target={5} suffix="+" label={t("stats.dev")} delay={0.04} />
+          <StatTile to={`/${locale}/professions/energy-audit`} target={2} suffix="+" label={t("stats.audit")} delay={0.08} />
           {/* API javob bermasa 0 emas, oxirgi ma'lum son ko'rinadi. */}
-          <StatTile target={postCount || 6} label={t("stats.posts")} delay={0.16} />
-          <StatTile target={publicationCount || 3} label={t("stats.publications")} delay={0.24} />
+          <StatTile to="/blog" target={postCount || 6} label={t("stats.posts")} delay={0.16} />
+          <StatTile to={`/${locale}/research#publications`} target={publicationCount || 3} label={t("stats.publications")} delay={0.24} />
         </div>
       </div>
     </section>

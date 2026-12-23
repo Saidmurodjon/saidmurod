@@ -147,7 +147,9 @@ export function ResearchPage() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-line-soft pt-9">
+        {/* Ro'yxat kelguncha bo'lim ekran bo'yi joy egallaydi: sahifa kalta bo'lsa
+            #publications havolasi bu yergacha siljita olmay, yarim yo'lda qolardi. */}
+        <div id="publications" className={`mt-12 scroll-mt-14 border-t border-line-soft pt-9 ${items ? "" : "min-h-dvh"}`}>
           <h2 className="mb-5 text-xl font-medium">{t("research.publicationsLabel")}</h2>
           <ol className="flex flex-col gap-5">
             {(items ?? []).map((pub) => (
