@@ -78,6 +78,7 @@
 ## 2026-12-22 — Claude va Claude Duet konnektori
 
 - API'ga `/mcp` endpointi qo'shildi: Claude blog, loyihalar, nashrlar va profil matnlarini o'qiydi, tahrirlaydi, chop etadi, aloqa xabarlariga email orqali javob beradi. O'chirish vositasi yo'q. Ulash tartibi: [CLAUDE_ULASH.md](./CLAUDE_ULASH.md).
+- Konnektor blog uchun rasm ham yuklaydi: havoladan nusxalab yoki faylni vaqtinchalik yuklash havolasiga yuborib.
 
 ## Push holati
 

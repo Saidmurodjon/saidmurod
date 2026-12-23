@@ -10,9 +10,7 @@ import {
   removeBlogPost,
 } from "../../controllers/admin/blog.controller";
 import { requireAdminAuth } from "../../middlewares/requireAdminAuth";
-import { BLOG_IMAGE_EXTENSIONS } from "../../services/blogImage.service";
-
-const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+import { BLOG_IMAGE_EXTENSIONS, MAX_IMAGE_BYTES } from "../../services/blogImage.service";
 
 export const createBlogPostSchema = z.object({
   title: z.string().trim().min(1).max(200),

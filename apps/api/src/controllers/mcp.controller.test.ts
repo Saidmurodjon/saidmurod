@@ -13,11 +13,15 @@ function makeDb() {
 }
 
 let db = makeDb();
+const stored = new Map<string, string | undefined>();
+const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0, 0]);
 mock.module("../db/client", () => ({ getDb: () => db }));
 mock.module("cloudflare:workers", () => ({ env: {} }));
 
+const { env: workerEnv } = await import("cloudflare:workers");
 const { env } = await import("../config/env");
 const { app } = await import("../app");
+const { signAdminToken } = await import("../utils/jwt");
 const realFetch = globalThis.fetch;
 
 function rpc(method: string, params: unknown = {}, authorization = "Bearer test-key") {
@@ -41,7 +45,12 @@ async function call(name: string, args: unknown = {}) {
 
 beforeEach(() => {
   db = makeDb();
-  Object.assign(env, { mcpToken: "test-key", resendApiKey: "re_test" });
+  Object.assign(env, { mcpToken: "test-key", resendApiKey: "re_test", apiBaseUrl: "https://api.test", jwtSecret: "jwt-secret" });
+  stored.clear();
+  Object.assign(workerEnv, {
+    BLOG_IMAGES_PUBLIC_URL: "https://img.test",
+    BLOG_IMAGES: { put: async (key: string, _body: unknown, options?: R2PutOptions) => stored.set(key, (options?.httpMetadata as R2HTTPMetadata).contentType) },
+  });
 });
 afterEach(() => {
   globalThis.fetch = realFetch;
@@ -100,5 +109,37 @@ describe("/mcp", () => {
     expect((await call("reply_to_message", { id: 1, message: "Javob" })).isError).toBe(true);
     expect(sent.map((mail) => mail.to)).toEqual(["ali@example.com", "ali@example.com"]);
     expect((await call("list_messages", { onlyUnanswered: true })).data).toHaveLength(0);
+  });
+
+  test("copies a web image, but nothing that only claims to be one", async () => {
+    globalThis.fetch = (async () => new Response(PNG)) as unknown as typeof fetch;
+    const { data } = await call("import_image", { url: "https://example.com/a" });
+    expect(data.url).toMatch(/^https:\/\/img\.test\/posts\/[\w-]+\.png$/);
+    expect([...stored.values()]).toEqual(["image/png"]);
+
+    globalThis.fetch = (async () => new Response("<svg/>", { headers: { "content-type": "image/png" } })) as unknown as typeof fetch;
+    expect((await call("import_image", { url: "https://example.com/a" })).isError).toBe(true);
+    expect((await call("import_image", { url: "http://example.com/a" })).isError).toBe(true);
+    expect(stored.size).toBe(1);
+  });
+
+  test("an upload link takes images only, up to the size limit, and can't be forged", async () => {
+    const { data } = await call("create_image_upload");
+    const path = new URL(data.uploadUrl).pathname;
+    const put = (to: string, body: BodyInit) => app.request(to, { method: "PUT", body });
+
+    const res = await put(path, PNG);
+    expect(res.status).toBe(201);
+    expect(((await res.json()) as { data: { url: string } }).data.url).toEndWith(".png");
+    expect((await put(path, "text")).status).toBe(400);
+    const tooBig = new Uint8Array(8 * 1024 * 1024 + 1);
+    tooBig.set(PNG);
+    expect((await put(path, tooBig)).status).toBe(400);
+    expect((await put(`${path}x`, PNG)).status).toBe(401);
+    // An admin session token is signed with another secret and is no upload link.
+    expect((await put(`/mcp/images/${await signAdminToken(1, "a@b.uz")}`, PNG)).status).toBe(401);
+    env.mcpToken = "rotated";
+    expect((await put(path, PNG)).status).toBe(401);
+    expect(stored.size).toBe(1);
   });
 });

@@ -5,6 +5,7 @@
 import type { Context } from "hono";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
+import { HTTPException } from "hono/http-exception";
 import { z } from "zod";
 import { env } from "../config/env";
 import { createBlogPostSchema, patchBlogPostSchema } from "../routes/admin/blog.routes";
@@ -17,6 +18,7 @@ import { patchResearchProfileSchema } from "../routes/admin/researchProfile.rout
 import { patchProfileLinkSchema } from "../routes/admin/researchProfileLinks.routes";
 import { getAllContactMessages, getContactMessageById, replyToMessage } from "../services/admin/contact.service";
 import { createBlogPost, getAllBlogPosts, getBlogPostById, updateBlogPost } from "../services/blog.service";
+import { createImageUploadLink, importImageFromUrl, isImageUploadToken, saveImageStream } from "../services/blogImage.service";
 import { getAllEducationStages, updateEducationStage } from "../services/educationStages.service";
 import { syncOrcidPublications } from "../services/orcidSync.service";
 import { createPortfolioItem, getAllPortfolioItems, updatePortfolioItem } from "../services/portfolio.service";
@@ -24,6 +26,8 @@ import { getAllProfessions, updateProfession } from "../services/professions.ser
 import { createPublication, getAllPublications, updatePublication } from "../services/publications.service";
 import { getResearchProfileAdmin, updateResearchProfile } from "../services/researchProfile.service";
 import { getAllProfileLinks, updateProfileLink } from "../services/researchProfileLinks.service";
+
+const NOT_AN_IMAGE = "Not a JPEG, PNG, WebP or GIF image of at most 8 MB";
 
 const id = z.number().int().positive();
 
@@ -75,6 +79,32 @@ function buildServer(): McpServer {
       annotations: UPDATE,
     },
     async ({ id, ...patch }) => result(found(await updateBlogPost(id, patch))),
+  );
+
+  server.registerTool(
+    "import_image",
+    {
+      title: "Copy an image from the web",
+      description:
+        "Copies a public image (JPEG, PNG, WebP or GIF, up to 8 MB) to the site's storage and returns its new url, for use as a post's coverImage or in an <img src alt> tag in its content.",
+      inputSchema: { url: z.string().url().startsWith("https://") },
+      annotations: { ...CREATE, openWorldHint: true },
+    },
+    async ({ url }) => {
+      const image = await importImageFromUrl(url);
+      if (!image) throw new Error(NOT_AN_IMAGE);
+      return result(image);
+    },
+  );
+  server.registerTool(
+    "create_image_upload",
+    {
+      title: "Get a link for uploading image files",
+      description:
+        "For image files that are not on the web. Returns a temporary uploadUrl. Send each file as the raw body of its own PUT request, e.g. curl -T cover.png \"<uploadUrl>\"; the answer holds the image's public address in data.url. The same link works for several files until it expires.",
+      annotations: CREATE,
+    },
+    async () => result(await createImageUploadLink()),
   );
 
   server.registerTool(
@@ -234,4 +264,14 @@ export async function handleMcp(c: Context) {
   const transport = new WebStandardStreamableHTTPServerTransport({ enableJsonResponse: true });
   await buildServer().connect(transport);
   return transport.handleRequest(c.req.raw);
+}
+
+// Receives a file sent to the address from create_image_upload.
+export async function putImage(c: Context) {
+  if (!(await isImageUploadToken(c.req.param("token") ?? ""))) {
+    throw new HTTPException(401, { message: "This upload link is invalid or has expired" });
+  }
+  const image = await saveImageStream(c.req.raw.body);
+  if (!image) throw new HTTPException(400, { message: NOT_AN_IMAGE });
+  return c.json({ data: image }, 201);
 }

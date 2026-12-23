@@ -8,10 +8,11 @@ Sayt `https://api.saidmurod.com/mcp` manzilida MCP server beradi. U Claude akkau
 |---|---|---|
 | Blog, loyihalar, nashrlar | ha, qoralamalar bilan | yaratish, tahrirlash, chop etish, chop etishni bekor qilish |
 | Yo'nalishlar, ta'lim, ilmiy kirish matni, profil havolalari | ha | tahrirlash |
+| Rasmlar (JPEG, PNG, WebP, GIF, 8 MB gacha) | | internetdagi rasmni nusxalash (`import_image`), faylni 30 daqiqalik havolaga yuklash (`create_image_upload`) |
 | Aloqa xabarlari | ha | email javob, har bir xabarga bir marta |
 | ORCID | | sinxronlashni hozir ishga tushirish |
 
-Ataylab berilmagan: yozuvlarni o'chirish, CV fayli, rasm yuklash, tashrif buyuruvchilar akkauntlari.
+Ataylab berilmagan: yozuvlarni o'chirish, CV fayli, tashrif buyuruvchilar akkauntlari.
 
 ## Yoqish
 
@@ -24,7 +25,8 @@ Ataylab berilmagan: yozuvlarni o'chirish, CV fayli, rasm yuklash, tashrif buyuru
 
 2. [claude.ai/customize/connectors](https://claude.ai/customize/connectors) sahifasida maxsus (custom) konnektor qo'shish:
    - URL: `https://api.saidmurod.com/mcp`
-   - Kirish usuli: so'rov header'i (request header), nomi `Authorization`, qiymati `Bearer <kalit>`. `Bearer ` so'zi ham yoziladi.
+   - Sign-in method: `API key`, Send as: `Authorization: Bearer`.
+   - API key maydoniga faqat kalitning o'zi qo'yiladi, `Bearer` so'zisiz: uni Claude o'zi qo'shadi.
 3. Claude'da «saytimdagi blog postlar ro'yxatini ko'rsat» deb tekshirish, keyin xuddi shuni Duet'da so'rash.
 
 Claude Code uchun:
