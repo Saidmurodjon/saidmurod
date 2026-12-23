@@ -1,0 +1,7 @@
+# www.saidmurod.com -> saidmurod.com. Pages _redirects domen bo'yicha yo'naltira olmaydi,
+# shuning uchun alohida Worker. custom_domain DNS yozuvi va sertifikatni o'zi yaratadi.
+name = "saidmurod-www-redirect"
+main = "index.js"
+compatibility_date = "2026-07-01"
+workers_dev = false
+routes = [{ pattern = "www.saidmurod.com", custom_domain = true }]
