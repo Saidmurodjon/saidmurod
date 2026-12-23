@@ -110,6 +110,10 @@
 - CV fayli ommaviy domeni yo'q `saidmurod-private` R2 omborida (`PRIVATE_FILES`) saqlanadi. Avval `img.saidmurod.com/cv/cv.pdf` manzilida hammaga ochiq edi.
 - Menyu ostidagi chiziq olib tashlandi.
 
+## 2026-12-23 — Qish va Yangi yil bezagi
+
+- Dekabr-fevralda hero zarrachalari qor bo'lib yog'adi. 15-dekabrdan 14-yanvargacha hero'da tabrik chiqadi. Sanalar `apps/web/src/lib/season.ts` da, bezak har qishda o'zi yoqilib o'chadi.
+
 ## Push holati
 
 Barcha yuqoridagi commitlar `main` branch orqali `github.com/Saidmurodjon/saidmurod`ga push qilingan va **production'da jonli**: `https://saidmurod.com` (Cloudflare Pages) + `https://api.saidmurod.com` (Cloudflare Workers).

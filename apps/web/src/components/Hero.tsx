@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { useLocale } from "../i18n/LocaleContext";
 import { useParticleField } from "../hooks/useParticleField";
 import { StatTile } from "./StatTile";
+import { holidayPhase, isWinter } from "../lib/season";
 
 // Zarrachalar matnni o'qishga xalaqit bermasligi kerak: keng ekranda ular faqat matnsiz
 // o'ng tomonda ko'rinadi, torroq ekranda bo'sh joy yo'q, shuning uchun xiralashadi.
@@ -11,14 +12,23 @@ export function Hero({ postCount, publicationCount }: { postCount?: number; publ
   const { t, locale } = useLocale();
   const heroRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  useParticleField(canvasRef, heroRef);
+  const now = new Date();
+  const phase = holidayPhase(now);
+  useParticleField(canvasRef, heroRef, isWinter(now));
 
   return (
     <section id="hero" ref={heroRef} className="relative overflow-hidden py-7 sm:py-16 lg:py-20">
       <canvas ref={canvasRef} className="pointer-events-none absolute -inset-x-[2%] -inset-y-[6%] h-[112%] w-[104%] opacity-25 will-change-transform lg:opacity-100 lg:mask-l-from-28% lg:mask-l-to-42%" />
       <div className="relative z-10 mx-auto max-w-[1160px] px-5 sm:px-8">
         <div className="flex max-w-xl flex-col gap-3.5 sm:gap-6">
-          <p className="text-xs font-medium text-muted sm:text-[0.85rem] sm:tracking-wide">{t("hero.eyebrow")}</p>
+          <p className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-medium text-muted sm:text-[0.85rem] sm:tracking-wide">
+            {t("hero.eyebrow")}
+            {phase && (
+              <span className="text-pulse">
+                {phase === "eve" ? t("hero.holidayEve") : t("hero.holidayNewYear").replace("{year}", String(now.getFullYear()))}
+              </span>
+            )}
+          </p>
           <h1 className="text-balance text-4xl font-medium leading-[1.08] tracking-tight text-ink sm:text-5xl md:text-6xl">
             Saidmurod Hamdam
           </h1>

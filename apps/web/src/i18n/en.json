@@ -11,6 +11,8 @@
   },
   "hero": {
     "eyebrow": "Power Engineering · Software · Research · Data Science",
+    "holidayEve": "Happy holidays",
+    "holidayNewYear": "Happy New Year {year}!",
     "lede": "I work in <strong>energy</strong> and <strong>software</strong>. My fields are power supply, renewable energy, grid security, energy auditing and digital technology.",
     "ctaContact": "Get in touch"
   },

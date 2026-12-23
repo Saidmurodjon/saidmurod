@@ -27,7 +27,15 @@ interface Particle {
 // accent, --particle-2 = pulse) and heavily weighted toward accent: an
 // earlier four-colour version read as festive confetti and competed with
 // the hero copy for attention.
-export function useParticleField(canvasRef: RefObject<HTMLCanvasElement | null>, heroRef: RefObject<HTMLElement | null>) {
+//
+// `snow` (winter only, see lib/season.ts) reuses the same field: particles
+// fall instead of drifting, near ones are drawn as six-armed flakes, and the
+// constellation lines are dropped because linked dots don't read as snow.
+export function useParticleField(
+  canvasRef: RefObject<HTMLCanvasElement | null>,
+  heroRef: RefObject<HTMLElement | null>,
+  snow: boolean,
+) {
   useEffect(() => {
     if (!canvasRef.current || !heroRef.current) return;
     // Re-read as non-null: nested closures below don't retain the narrowing
@@ -64,10 +72,10 @@ export function useParticleField(canvasRef: RefObject<HTMLCanvasElement | null>,
           homeX: Math.random() * w,
           homeY: Math.random() * h,
           driftVx: Math.cos(angle) * speed,
-          driftVy: Math.sin(angle) * speed,
+          driftVy: snow ? lerp(0.25, 0.7, z) * dpr : Math.sin(angle) * speed,
           orbitR: lerp(8, 30, z) * dpr,
           orbitAngle: Math.random() * Math.PI * 2,
-          orbitSpeed: lerp(0.35, 0.8, z) * (Math.random() < 0.5 ? -1 : 1),
+          orbitSpeed: lerp(0.35, 0.8, z) * (snow ? 0.6 : 1) * (Math.random() < 0.5 ? -1 : 1),
           z,
           r: lerp(1, 3, z) * dpr,
           // ~1 in 5 particles picks up the warm pulse tone; the rest stay on
@@ -135,6 +143,25 @@ export function useParticleField(canvasRef: RefObject<HTMLCanvasElement | null>,
       });
     }
 
+    // Six arms, each with one pair of side branches: more detail blurs at this size.
+    function drawFlake(x: number, y: number, size: number, rotation: number, color: string) {
+      ctx!.translate(x, y);
+      ctx!.rotate(rotation);
+      ctx!.strokeStyle = color;
+      ctx!.lineWidth = dpr;
+      ctx!.lineCap = "round";
+      ctx!.beginPath();
+      for (let arm = 0; arm < 6; arm++) {
+        ctx!.rotate(Math.PI / 3);
+        ctx!.moveTo(0, 0);
+        ctx!.lineTo(size, 0);
+        ctx!.moveTo(size * 0.85, -size * 0.28);
+        ctx!.lineTo(size * 0.55, 0);
+        ctx!.lineTo(size * 0.85, size * 0.28);
+      }
+      ctx!.stroke();
+    }
+
     let rafId = 0;
     let lastTs = 0;
     function draw(ts: number) {
@@ -150,7 +177,7 @@ export function useParticleField(canvasRef: RefObject<HTMLCanvasElement | null>,
         y: p.homeY + Math.sin(p.orbitAngle) * p.orbitR + p.offsetY,
       }));
 
-      for (let i = 0; i < particles.length; i++) {
+      for (let i = 0; !snow && i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const a = particles[i]!;
           const b = particles[j]!;
@@ -175,7 +202,9 @@ export function useParticleField(canvasRef: RefObject<HTMLCanvasElement | null>,
         const { x, y } = pos[i]!;
         const rgb = hues[p.hue]!;
         const baseAlpha = lerp(0.35, 0.85, p.z);
-        const alpha = Math.min(1, baseAlpha + p.activation * 0.35);
+        // Falling flakes would be cut in half at the canvas edge, so they melt before it.
+        const melt = snow ? Math.max(0, Math.min(1, (h - y) / (70 * dpr))) : 1;
+        const alpha = Math.min(1, baseAlpha + p.activation * 0.35) * melt;
         const radius = p.r * (1 + p.activation * 0.7);
         ctx!.save();
         if (p.activation > 0.05) {
@@ -183,9 +212,13 @@ export function useParticleField(canvasRef: RefObject<HTMLCanvasElement | null>,
           ctx!.shadowBlur = p.activation * 12 * dpr;
         }
         ctx!.fillStyle = `rgba(${rgb}, ${alpha})`;
-        ctx!.beginPath();
-        ctx!.arc(x, y, radius, 0, Math.PI * 2);
-        ctx!.fill();
+        if (snow && p.z > 0.55) {
+          drawFlake(x, y, radius * 2.6, p.orbitAngle * 0.4, `rgba(${rgb}, ${alpha})`);
+        } else {
+          ctx!.beginPath();
+          ctx!.arc(x, y, radius, 0, Math.PI * 2);
+          ctx!.fill();
+        }
         ctx!.restore();
       });
 

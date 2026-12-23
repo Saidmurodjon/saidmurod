@@ -11,6 +11,8 @@
   },
   "hero": {
     "eyebrow": "Energetika · Dasturlash · Tadqiqot · Data Science",
+    "holidayEve": "Yangi yil muborak",
+    "holidayNewYear": "Yangi yilingiz bilan, {year}!",
     "lede": "Men <strong>energetika</strong> va <strong>dasturlash</strong> sohasida ishlayman. Elektr ta'minoti, qayta tiklanuvchi energiya, tarmoq xavfsizligi, energiya auditi va raqamli texnologiyalar bilan shug'ullanaman.",
     "ctaContact": "Bog'lanish"
   },
