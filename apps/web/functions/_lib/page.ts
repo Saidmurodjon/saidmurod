@@ -59,8 +59,8 @@ async function findPage(env: Env, locale: Locale, segments: string[]): Promise<P
 export function localePage(locale: Locale): PagesFunction<Env, "path"> {
   return async ({ request, env, params }) => {
     const segments = Array.isArray(params.path) ? params.path.filter(Boolean) : [];
-    // Portfolio saytdan olingan, eski havolalar shu tildagi bosh sahifaga boradi (App.tsx bilan bir xil).
-    if (segments.join("/") === "portfolio") return Response.redirect(new URL(`/${locale}`, request.url).href, 302);
+    // Loyihalar ALTIV saytida, eski havolalar o'sha ro'yxatga boradi (src/config.ts dagi PORTFOLIO_URL bilan bir xil).
+    if (segments.join("/") === "portfolio") return Response.redirect("https://altiv.uz/projects", 302);
 
     const page = await findPage(env, locale, segments);
     if (page === undefined) return renderPlainPage(request, env);

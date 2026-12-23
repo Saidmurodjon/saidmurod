@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import { PORTFOLIO_URL } from "../config";
 import { useLocale } from "../i18n/LocaleContext";
 import { LocaleDropdown } from "./LocaleDropdown";
 import { ThemeToggle } from "./ThemeToggle";
@@ -22,6 +23,7 @@ export function Header() {
     { to: base, label: t("nav.home") },
     { to: `${base}#professions`, label: t("nav.professions") },
     { to: `${base}/about`, label: t("nav.about") },
+    { to: PORTFOLIO_URL, label: t("nav.portfolio"), external: true },
     { to: `${base}/research`, label: t("nav.research") },
     { to: `${base}/cv`, label: t("nav.cv") },
     { to: `${base}/contact`, label: t("nav.contact") },
@@ -35,11 +37,12 @@ export function Header() {
           <Link to={base} className="whitespace-nowrap text-base font-semibold text-ink no-underline">
             Saidmurod Hamdam
           </Link>
-          {/* xl gacha menyu yig'iladi: ruscha 7 ta havola torroq ekranga bir qatorda sig'maydi. */}
-          <nav className="hidden items-center gap-6 whitespace-nowrap xl:flex">
+          {/* xl gacha menyu yig'iladi: ruscha 8 ta havola torroq ekranga bir qatorda sig'maydi. */}
+          <nav className="hidden items-center gap-4.5 whitespace-nowrap xl:flex">
             {navLinks.map((link) => (
-              <Link key={link.to} to={link.to} className="text-sm font-medium text-muted hover:text-ink">
+              <Link key={link.to} to={link.to} target={link.external ? "_blank" : undefined} className="inline-flex items-center gap-0.5 text-sm font-medium text-muted hover:text-ink">
                 {link.label}
+                {link.external && <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />}
               </Link>
             ))}
           </nav>
@@ -109,9 +112,11 @@ export function Header() {
           <Link
             key={link.to}
             to={link.to}
-            className="flex min-h-11 items-center rounded-lg px-2 py-2.5 text-sm font-medium text-muted hover:bg-bg-raised hover:text-ink"
+            target={link.external ? "_blank" : undefined}
+            className="flex min-h-11 items-center gap-1 rounded-lg px-2 py-2.5 text-sm font-medium text-muted hover:bg-bg-raised hover:text-ink"
           >
             {link.label}
+            {link.external && <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />}
           </Link>
         ))}
       </nav>

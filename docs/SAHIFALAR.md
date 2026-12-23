@@ -136,7 +136,7 @@ Umumiy shablon (barcha 4 sahifada bir xil tuzilma, mazmuni farqlanadi):
 
 ## 4. Portfolio — `/portfolio`
 
-> **2026-12-22: ommaviy saytdan olib tashlandi** (Saidmurod qarori). Bosh sahifa bloki, menyu, `/portfolio` va yo'nalish sahifalaridagi loyihalar yo'q; admin panel, API va baza saqlangan. Quyidagi matn tarix uchun.
+> **2026-12-22: ommaviy saytdan olib tashlandi** (Saidmurod qarori). Bosh sahifa bloki, menyu, `/portfolio` va yo'nalish sahifalaridagi loyihalar yo'q; admin panel, API va baza saqlangan. Menyudagi va dasturchi sahifasidagi "Portfolio" havolasi hamda eski `/:locale/portfolio` manzili https://altiv.uz/projects ga olib boradi (2026-12-23). Quyidagi matn tarix uchun.
 
 | Bo'lim | Mazmuni |
 |---|---|

@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useParams } from "react-router-dom";
+import { PORTFOLIO_URL } from "./config";
 import { ThemeProvider } from "./theme/ThemeContext";
 import { LocaleProvider, preferredLocale } from "./i18n/LocaleContext";
 import { LocaleLayout } from "./i18n/LocaleLayout";
@@ -40,6 +42,13 @@ function RootRedirect() {
   return <Navigate to={`/${preferredLocale()}`} replace />;
 }
 
+// <Navigate> faqat sayt ichida ishlaydi, boshqa domenga brauzerning o'zi o'tkaziladi.
+// replace: "orqaga" tugmasi foydalanuvchini yana shu yo'naltirishga qaytarmasin.
+function PortfolioRedirect() {
+  useEffect(() => window.location.replace(PORTFOLIO_URL), []);
+  return null;
+}
+
 export default function App() {
   return (
     <ThemeProvider>
@@ -53,9 +62,9 @@ export default function App() {
                 <Route index element={<Home />} />
                 <Route path="about" element={<About />} />
                 <Route path="professions/:slug" element={<ProfessionPageRoute />} />
-                {/* Portfolio saytdan olindi, lekin eski havolalar (CV, LinkedIn,
-                    Google) 404 ga emas, shu tildagi bosh sahifaga tushsin. */}
-                <Route path="portfolio" element={<Navigate to=".." replace />} />
+                {/* Loyihalar ALTIV saytida: eski /portfolio havolalari (CV, LinkedIn,
+                    Google) 404 ga emas, o'sha ro'yxatga olib borsin. */}
+                <Route path="portfolio" element={<PortfolioRedirect />} />
                 <Route path="research" element={<ResearchPage />} />
                 <Route path="cv" element={<CvPage />} />
                 <Route path="contact" element={<ContactPage />} />

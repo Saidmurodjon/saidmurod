@@ -5,3 +5,6 @@
 export const API_BASE_URL = import.meta.env.PROD
   ? "https://api.saidmurod.com"
   : (import.meta.env.VITE_API_URL ?? "http://localhost:8787");
+
+// Loyihalar shu saytda takrorlanmaydi: ularning yagona ro'yxati ALTIV saytida yuritiladi.
+export const PORTFOLIO_URL = "https://altiv.uz/projects";

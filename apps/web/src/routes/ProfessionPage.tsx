@@ -1,5 +1,7 @@
 // /:locale/professions/:slug: bitta yo'nalish haqida batafsil sahifa.
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { PORTFOLIO_URL } from "../config";
 import { PageShell } from "../components/PageShell";
 import { Seo } from "../components/Seo";
 import { useLocale } from "../i18n/LocaleContext";
@@ -21,7 +23,7 @@ const STATIC_FALLBACK_KEY: Record<string, ProfessionKey> = {
 };
 
 // Yo'nalish matnidan keyingi qism: auditorda malakani tasdiqlovchi sertifikatlar,
-// hammasida bog'lanish tugmasi, aks holda sahifa o'quvchini hech qayerga olib bormasdi.
+// dasturchida ALTIV'dagi loyihalar havolasi, hammasida bog'lanish tugmasi, aks holda sahifa o'quvchini hech qayerga olib bormasdi.
 function ProfessionFooter({ slug }: { slug: string }) {
   const { t, locale } = useLocale();
   return (
@@ -37,6 +39,17 @@ function ProfessionFooter({ slug }: { slug: string }) {
             ))}
           </ul>
         </section>
+      )}
+      {slug === "developer" && (
+        <a
+          href={PORTFOLIO_URL}
+          target="_blank"
+          rel="noopener"
+          className="mr-3 mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-[var(--pill-primary-ink)] no-underline transition-opacity hover:opacity-90"
+        >
+          {t("nav.portfolio")}
+          <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+        </a>
       )}
       <Link
         to={`/${locale}/contact`}
