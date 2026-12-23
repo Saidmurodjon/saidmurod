@@ -10,7 +10,7 @@ import App from "./App.tsx";
 if (!window.location.pathname.startsWith("/admin")) {
   document.head
     .querySelectorAll(
-      'title, meta[name="description"], meta[name="robots"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"]',
+      'title, meta[name="description"], meta[name="robots"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"], link[rel="alternate"][hreflang]',
     )
     .forEach((el) => el.remove());
 }

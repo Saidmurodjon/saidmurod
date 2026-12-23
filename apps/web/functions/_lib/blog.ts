@@ -17,6 +17,10 @@ export interface Env {
   API_URL?: string;
 }
 
+export type Locale = "uz" | "en" | "ru";
+
+const OG_LOCALE: Record<Locale, string> = { uz: "uz_UZ", en: "en_US", ru: "ru_RU" };
+
 export interface PostSummary {
   slug: string;
   publishedAt: string | null;
@@ -34,6 +38,12 @@ export interface Meta {
   description: string;
   path: string;
   type: "website" | "article";
+  /** Ko'rsatilmasa "uz": blog faqat o'zbekcha. */
+  locale?: Locale;
+  /** `title` allaqachon to'liq (bosh sahifa): oxiriga yana ism qo'shilmasin. */
+  titleIncludesSiteName?: boolean;
+  /** Boshqa tildagi nusxalar uchun hreflang havolalari. */
+  alternates?: { hreflang: string; href: string }[];
   image?: string | null;
   publishedAt?: string | null;
   updatedAt?: string | null;
@@ -86,24 +96,29 @@ export function escapeHtml(value: string): string {
 function renderTags(meta: Meta): string {
   const url = `${SITE_URL}${meta.path}`;
   const image = meta.image ? new URL(meta.image, SITE_URL).href : FALLBACK_IMAGE;
+  const fullTitle = meta.titleIncludesSiteName ? meta.title : `${meta.title} · ${SITE_NAME}`;
+  // O'lcham faqat o'zimiz yasagan rasmlar uchun ma'lum.
+  const isOwnImage = image.startsWith(`${SITE_URL}/og-`);
   const tag = (attr: "name" | "property", key: string, content: string) =>
     `<meta ${attr}="${key}" content="${escapeHtml(content)}">`;
 
   return [
-    `<title>${escapeHtml(`${meta.title} · ${SITE_NAME}`)}</title>`,
+    `<title>${escapeHtml(fullTitle)}</title>`,
     tag("name", "description", meta.description),
     tag("name", "robots", meta.noindex ? "noindex, nofollow" : "index, follow"),
     meta.noindex ? "" : `<link rel="canonical" href="${escapeHtml(url)}">`,
     tag("property", "og:type", meta.type),
     tag("property", "og:site_name", SITE_NAME),
-    tag("property", "og:locale", "uz_UZ"),
+    ...(meta.noindex ? [] : (meta.alternates ?? [])).map(
+      ({ hreflang, href }) => `<link rel="alternate" hreflang="${hreflang}" href="${escapeHtml(href)}">`,
+    ),
+    tag("property", "og:locale", OG_LOCALE[meta.locale ?? "uz"]),
     tag("property", "og:title", meta.title),
     tag("property", "og:description", meta.description),
     tag("property", "og:url", url),
     tag("property", "og:image", image),
-    // O'lcham faqat o'zimiz yasagan rasm uchun ma'lum.
-    image === FALLBACK_IMAGE ? tag("property", "og:image:width", "1200") : "",
-    image === FALLBACK_IMAGE ? tag("property", "og:image:height", "630") : "",
+    isOwnImage ? tag("property", "og:image:width", "1200") : "",
+    isOwnImage ? tag("property", "og:image:height", "630") : "",
     tag("name", "twitter:card", "summary_large_image"),
     tag("name", "twitter:title", meta.title),
     tag("name", "twitter:description", meta.description),
@@ -142,7 +157,7 @@ export async function renderPage(request: Request, env: Env, meta: Meta, status 
 
   const remove = { element: (element: Element) => void element.remove() };
   return new HTMLRewriter()
-    .on("html", { element: (element) => void element.setAttribute("lang", "uz") })
+    .on("html", { element: (element) => void element.setAttribute("lang", meta.locale ?? "uz") })
     .on("title", remove)
     .on('meta[name="description"]', remove)
     .on('meta[name="robots"]', remove)

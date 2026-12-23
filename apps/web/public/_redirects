@@ -1,6 +1,6 @@
-# Bu yerda qoida ATAYLAB yo'q. 404.html bo'lmagani uchun Pages noma'lum
-# yo'llarga o'zi index.html ni 200 bilan beradi (SPA rejimi).
-# Avvalgi "/uz /index.html 200" kabi qoidalar zarar qilardi: Pages /index.html ni
-# "/" ga 308 qiladi, natijada /uz va /ru ni ochgan odam inglizcha bosh sahifaga
-# tushardi; "/* /index.html 404" esa qo'llab-quvvatlanmaydi va e'tiborsiz qolardi.
-# Yo'q blog postiga haqiqiy 404 ni functions/blog/[slug].ts qaytaradi.
+# Build 404.html yasaydi (vite.config.ts), shuning uchun noma'lum manzil haqiqiy 404 oladi.
+# /uz, /en, /ru va /blog ni Pages Function'lar ochadi (functions/). Admin panel esa faqat
+# brauzerda ishlaydi, uning manzillari shu yerda bosh HTML'ga ulanadi.
+# Nishon "/index.html" EMAS, "/": Pages /index.html ni "/" ga 308 qiladi va sahifa manzili yo'qoladi.
+/admin / 200
+/admin/* / 200

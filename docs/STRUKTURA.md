@@ -65,7 +65,8 @@ saidmurod/
 │   │   │   └── config.ts                         # API_BASE_URL
 │   │   ├── functions/                        # Cloudflare Pages Functions (botlar JS ishlatmaydi)
 │   │   │   ├── blog/index.ts, blog/[slug].ts # /blog va /blog/:slug meta teglari, yo'q postga 404
-│   │   │   ├── sitemap.xml.ts                # statik sahifalar + chiqarilgan postlar
+│   │   │   ├── {uz,en,ru}/[[path]].ts        # til sahifalari meta teglari, yo'q manzilga 404 (_lib/page.ts)
+│   │   │   ├── sitemap.xml.ts                # statik sahifalar, yo'nalishlar, chiqarilgan postlar
 │   │   │   └── _lib/blog.ts                  # umumiy qism; API_URL bilan API manzili almashtiriladi
 │   │   ├── index.html, vite.config.ts, package.json
 │   │
@@ -225,7 +226,7 @@ Lokal dev (`wrangler dev`) sirlarni `apps/api/.dev.vars`dan o'qiydi (`.gitignore
 
 ## 12. Deploy (kod tomoni tayyor — hisob ulanishi kutilmoqda)
 
-- `apps/web` → Cloudflare Pages (build: `bun run build`, chiqish papkasi: `dist`). `/en/contact` kabi ichki sahifalarni Pages o'zi `index.html` bilan ochadi (SPA rejimi, `404.html` yo'q). `public/_redirects`ga `/index.html` manzilli qoida yozilmaydi — sababi o'sha fayl ichida.
+- `apps/web` → Cloudflare Pages (build: `bun run build`, chiqish papkasi: `dist`). `/en/contact` kabi til sahifalarini `functions/{uz,en,ru}` ochadi: yangi sahifa qo'shilsa `functions/_lib/page.ts`dagi `PAGES`ga ham yoziladi, aks holda 404 bo'ladi. Boshqa noma'lum manzilga build yasagan `404.html` chiqadi, `/admin/*` esa `_redirects` orqali ochiladi. `public/_redirects`ga `/index.html` manzilli qoida yozilmaydi — sababi o'sha fayl ichida.
 - `apps/api` → Cloudflare Workers (`bun run deploy` / `wrangler deploy`, dry-run uchun `bun run deploy:dry-run`). `wrangler` devDependency va bu ikki script `apps/api/package.json`ga qo'shildi.
 - **Muhim tuzatish**: parol hash'lash avval `Bun.password.hash/.verify` (argon2id) edi — bu Workers runtime'ida (`workerd`) mavjud emas (`Bun` global yo'q), production'da har bir login xatolik bergan bo'lardi. `apps/api/src/utils/password.ts` Web Crypto (`crypto.subtle`, PBKDF2-SHA256, 100 000 iteratsiya: Cloudflare production bundan kattasini rad etadi) ga o'tkazildi — bu ham Bun'da, ham Workers'da ishlaydi. Format: `pbkdf2$<iteratsiya>$<saltHex>$<hashHex>`. **Eslatma**: eski (agar mavjud bo'lsa) argon2id hash'lar endi mos kelmaydi — production'ga chiqishdan oldin `bun run db:seed` ichidagi/`seedAdmin.ts` orqali admin parolini qayta o'rnatish kerak.
 - `wrangler.toml`ga `compatibility_flags = ["nodejs_compat"]` qo'shildi — bu bo'lmasa `process.env` Workers'da `undefined` bo'lib, birinchi so'rovdayoq server yiqiladi. Shu faylga `[vars]` ostida `CONTACT_NOTIFY_EMAIL` va `WEB_BASE_URL` (maxfiy emas, shuning uchun commit qilinadi) ham qo'shildi — deploy'dan oldin `WEB_BASE_URL`ni haqiqiy domenga tekshirib qo'ying.

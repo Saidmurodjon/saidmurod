@@ -31,6 +31,8 @@ export function Seo({
 }) {
   const { locale } = useLocale();
   const canonical = localized ? `${SITE_URL}/${locale}${path}` : `${SITE_URL}${path}`;
+  // Rasm berilmasa umumiy kartochka: ulashilgan havola rasmsiz chiqmasin.
+  const ogImage = image ?? `${SITE_URL}/${localized ? `og-${locale}` : "og-blog"}.png`;
   const fullTitle = titleIncludesSiteName ? title : `${title} · ${SITE_NAME}`;
 
   return (
@@ -60,9 +62,9 @@ export function Seo({
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
       <meta property="og:locale" content={locale} />
-      {image && <meta property="og:image" content={image} />}
-      <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
-      {image && <meta name="twitter:image" content={image} />}
+      <meta property="og:image" content={ogImage} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:image" content={ogImage} />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
     </>
