@@ -8,10 +8,11 @@ import {
   removeProfileLink,
 } from "../../controllers/admin/researchProfileLinks.controller";
 import { requireAdminAuth } from "../../middlewares/requireAdminAuth";
+import { httpUrl } from "../../utils/httpUrl";
 
 const createProfileLinkSchema = z.object({
   label: z.string().min(1),
-  href: z.string().url(),
+  href: httpUrl,
   mono: z.string().min(1).max(3),
   tone: z.enum(["accent", "pulse"]).default("accent"),
   sub: z.string().nullable().optional(),
@@ -21,7 +22,7 @@ const createProfileLinkSchema = z.object({
 
 export const patchProfileLinkSchema = z.object({
   label: z.string().min(1).optional(),
-  href: z.string().url().optional(),
+  href: httpUrl.optional(),
   mono: z.string().min(1).max(3).optional(),
   tone: z.enum(["accent", "pulse"]).optional(),
   sub: z.string().nullable().optional(),

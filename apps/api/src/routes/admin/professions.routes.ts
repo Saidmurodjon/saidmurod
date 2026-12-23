@@ -14,10 +14,13 @@ const slugField = z
   .min(1)
   .regex(/^[a-z0-9-]+$/, "slug: only lowercase letters, numbers and hyphens");
 
+// A page of this site ("/contact") or a web address; "javascript:…" would run as a script.
+const ctaPath = z.string().regex(/^(\/(?![\/\\])|https?:\/\/)/i, "ctaPath: must start with / or https://");
+
 const createProfessionSchema = z.object({
   slug: slugField,
   icon: z.string().min(1).default("code"),
-  ctaPath: z.string().nullable().optional(),
+  ctaPath: ctaPath.nullable().optional(),
   status: z.enum(["draft", "published"]).default("draft"),
   sortOrder: z.number().int().default(0),
   titleUz: z.string().min(1),
@@ -46,7 +49,7 @@ const createProfessionSchema = z.object({
 export const patchProfessionSchema = z.object({
   slug: slugField.optional(),
   icon: z.string().min(1).optional(),
-  ctaPath: z.string().nullable().optional(),
+  ctaPath: ctaPath.nullable().optional(),
   status: z.enum(["draft", "published"]).optional(),
   sortOrder: z.number().int().optional(),
   titleUz: z.string().min(1).optional(),

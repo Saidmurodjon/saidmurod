@@ -11,11 +11,12 @@ import {
 } from "../../controllers/admin/blog.controller";
 import { requireAdminAuth } from "../../middlewares/requireAdminAuth";
 import { BLOG_IMAGE_EXTENSIONS, MAX_IMAGE_BYTES } from "../../services/blogImage.service";
+import { httpUrl } from "../../utils/httpUrl";
 
 export const createBlogPostSchema = z.object({
   title: z.string().trim().min(1).max(200),
   content: z.string().min(1),
-  coverImage: z.string().url().nullable().optional(),
+  coverImage: httpUrl.nullable().optional(),
   category: z.string().trim().min(1).max(60).nullable().optional(),
   status: z.enum(["draft", "published"]).default("draft"),
 });

@@ -8,19 +8,29 @@ export type AdminTokenPayload = {
   [key: string]: unknown;
   sub: number;
   email: string;
+  // Hash of the password hash at sign-in (see isAdminSessionCurrent); absent for Google.
+  stamp?: string;
   exp: number;
 };
 
-export function signAdminToken(adminId: number, email: string) {
+// Refuses to work without a secret: tokens signed with an empty one could be
+// forged by anybody.
+function getSecret(): string {
+  if (!env.jwtSecret) throw new Error("JWT_SECRET is not set");
+  return env.jwtSecret;
+}
+
+export async function signAdminToken(adminId: number, email: string, stamp?: string) {
   const payload: AdminTokenPayload = {
     sub: adminId,
     email,
+    ...(stamp ? { stamp } : {}),
     exp: Math.floor(Date.now() / 1000) + SEVEN_DAYS_SECONDS,
   };
-  return sign(payload, env.jwtSecret, ALG);
+  return sign(payload, getSecret(), ALG);
 }
 
 export async function verifyAdminToken(token: string): Promise<AdminTokenPayload> {
-  const payload = await verify(token, env.jwtSecret, ALG);
+  const payload = await verify(token, getSecret(), ALG);
   return payload as AdminTokenPayload;
 }

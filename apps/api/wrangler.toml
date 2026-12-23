@@ -12,9 +12,10 @@ compatibility_flags = ["nodejs_compat", "nodejs_compat_populate_process_env"]
 
 # API sayt bilan bitta domenda (saidmurod.com) turishi shart: admin cookie'si
 # SameSite=Lax, workers.dev esa brauzer uchun boshqa sayt — cookie yuborilmaydi.
-# workers_dev ochiq qoldirilgan (route qo'shilsa standart o'chadi): saytning
-# hozirgi jonli versiyasi hali eski manzildan foydalanadi.
-workers_dev = true
+# workers.dev va preview manzillari yopiq: ular saidmurod.com zonasidagi Cloudflare
+# himoyasini (WAF, bot filtri) chetlab o'tadigan ikkinchi eshik bo'lardi.
+workers_dev = false
+preview_urls = false
 routes = [{ pattern = "api.saidmurod.com", custom_domain = true }]
 
 # Non-secret config — safe to commit, override per environment if needed.

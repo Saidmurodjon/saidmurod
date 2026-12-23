@@ -94,6 +94,15 @@
 - SEO teglari: shaxs haqidagi JSON-LD endi server HTML'ida (avval faqat JS ishlagach chiqardi), unga `WebSite` va `ProfilePage` qo'shildi. Sahifa sarlavha va tavsiflari uch tilda to'ldirildi. API uzilganda post va yo'nalish sahifalari canonical sifatida `/en` ni ko'rsatmaydi.
 - Blog posti matni JS ishlatmaydigan botlar uchun `<noscript>` ichida ham beriladi. `www.saidmurod.com` asosiy manzilga 301 bilan yo'naltiriladi (`apps/www-redirect`, qo'lda `wrangler deploy`).
 
+## 2026-12-23 — Xavfsizlikni kuchaytirish
+
+- Aloqa formasiga chegara qo'yildi: bitta tarmoqdan soatiga 5 ta xabar, kuniga ko'pi bilan 15 ta email bildirishnoma (qolgani admin panelda ko'rinadi). Avval chegara yo'q edi.
+- Sahifalar va API xavfsizlik sarlavhalarini beradi: CSP, HSTS, iframe ichida ochish taqiqi.
+- Admin sessiyasi parol yoki `ADMIN_GOOGLE_EMAIL` o'zgarganda darhol tugaydi (avval 7 kungacha ishlardi). Admin so'rovlarida `Origin` tekshiriladi.
+- Kirish chegaralari IPv6'da butun /64 tarmoqni bitta mijoz deb sanaydi. Kirishga javob vaqti email mavjudligini bildirmaydi.
+- Havola maydonlari faqat `http(s)` manzilni qabul qiladi. API'ning `workers.dev` manzili yopildi, production'da `localhost` uchun CORS olib tashlandi.
+- Paketlar yangilandi: `bun audit` ogohlantirishlari 77 tadan 4 taga tushdi.
+
 ## Push holati
 
-Barcha yuqoridagi commitlar `main` branch orqali `github.com/Saidmurodjon/saidmurod`ga push qilingan va **production'da jonli**: `https://saidmurod.com` (Cloudflare Pages) + `https://saidmurod-api.saidmurodjon1020.workers.dev` (Cloudflare Workers).
+Barcha yuqoridagi commitlar `main` branch orqali `github.com/Saidmurodjon/saidmurod`ga push qilingan va **production'da jonli**: `https://saidmurod.com` (Cloudflare Pages) + `https://api.saidmurod.com` (Cloudflare Workers).

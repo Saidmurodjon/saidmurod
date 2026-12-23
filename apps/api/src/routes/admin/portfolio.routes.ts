@@ -3,6 +3,7 @@ import { zValidator } from "@hono/zod-validator";
 import { z } from "zod";
 import { listAllPortfolioItems, postPortfolioItem, patchPortfolioItem, removePortfolioItem } from "../../controllers/admin/portfolio.controller";
 import { requireAdminAuth } from "../../middlewares/requireAdminAuth";
+import { httpUrl } from "../../utils/httpUrl";
 
 const categorySlug = z
   .string()
@@ -19,9 +20,9 @@ export const createPortfolioItemSchema = z.object({
   description: z.string().min(1),
   categories,
   techStack: z.array(z.string()).default([]),
-  demoUrl: z.string().url().nullable().optional(),
-  githubUrl: z.string().url().nullable().optional(),
-  imageUrl: z.string().url().nullable().optional(),
+  demoUrl: httpUrl.nullable().optional(),
+  githubUrl: httpUrl.nullable().optional(),
+  imageUrl: httpUrl.nullable().optional(),
   status: z.enum(["draft", "published"]).default("draft"),
   isFeatured: z.boolean().default(false),
   sortOrder: z.number().int().default(0),
@@ -34,9 +35,9 @@ export const patchPortfolioItemSchema = z.object({
   status: z.enum(["draft", "published"]).optional(),
   isFeatured: z.boolean().optional(),
   techStack: z.array(z.string()).optional(),
-  demoUrl: z.string().url().nullable().optional(),
-  githubUrl: z.string().url().nullable().optional(),
-  imageUrl: z.string().url().nullable().optional(),
+  demoUrl: httpUrl.nullable().optional(),
+  githubUrl: httpUrl.nullable().optional(),
+  imageUrl: httpUrl.nullable().optional(),
   sortOrder: z.number().int().optional(),
 });
 

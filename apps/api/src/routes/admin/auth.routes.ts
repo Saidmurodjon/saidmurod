@@ -6,8 +6,9 @@ import { requireAdminAuth } from "../../middlewares/requireAdminAuth";
 import { rateLimit } from "../../middlewares/rateLimit";
 
 const loginSchema = z.object({
-  email: z.string().email(),
-  password: z.string().min(1),
+  email: z.string().max(254).email(),
+  // The cap only keeps absurd input away from the hash function.
+  password: z.string().min(1).max(1024),
 });
 
 const loginRateLimit = rateLimit({ name: "adminlogin", windowMinutes: 15, max: 10 });

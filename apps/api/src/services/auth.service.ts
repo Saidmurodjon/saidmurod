@@ -4,7 +4,7 @@ import { and, eq, gt, inArray, lte } from "drizzle-orm";
 import type { AuthUser } from "@saidmurod/shared";
 import { getDb } from "../db/client";
 import { telegramLogins, userIdentities, users, userSessions, userTokens } from "../db/schema";
-import { hashPassword, verifyPassword } from "../utils/password";
+import { hashPassword, UNKNOWN_ACCOUNT_HASH, verifyPassword } from "../utils/password";
 import { randomToken, sha256 } from "../utils/token";
 
 type TokenPurpose = "verify" | "reset";
@@ -60,7 +60,8 @@ export type PasswordLoginResult =
 // it to find out which emails have accounts.
 export async function checkPasswordLogin(email: string, password: string): Promise<PasswordLoginResult> {
   const user = (await getDb().select().from(users).where(eq(users.email, email)))[0];
-  if (!user?.passwordHash || !(await verifyPassword(password, user.passwordHash))) {
+  const isCorrect = await verifyPassword(password, user?.passwordHash ?? UNKNOWN_ACCOUNT_HASH);
+  if (!user || !isCorrect) {
     return { ok: false, reason: "bad_credentials" };
   }
   return user.blockedAt ? { ok: false, reason: "blocked" } : { ok: true, userId: user.id };

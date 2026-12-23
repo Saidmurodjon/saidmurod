@@ -12,6 +12,11 @@ const ITERATIONS = 100_000;
 const SALT_BYTES = 16;
 const HASH_BYTES = 32;
 
+// Checked when an email has no account or no password, so that a refusal takes
+// the same time either way and doesn't reveal which emails exist. An all-zero
+// hash matches no password.
+export const UNKNOWN_ACCOUNT_HASH = `pbkdf2$${ITERATIONS}$${"0".repeat(SALT_BYTES * 2)}$${"0".repeat(HASH_BYTES * 2)}`;
+
 function toHex(bytes: Uint8Array): string {
   return Array.from(bytes)
     .map((b) => b.toString(16).padStart(2, "0"))
