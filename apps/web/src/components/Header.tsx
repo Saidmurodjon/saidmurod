@@ -32,7 +32,7 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-20 border-b border-line-soft bg-bg/80 backdrop-blur-md">
+      <header className="sticky top-0 z-20 bg-bg/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1160px] items-center justify-between gap-6 px-5 py-3 sm:px-8 sm:py-4">
           <Link to={base} className="whitespace-nowrap text-base font-semibold text-ink no-underline">
             Saidmurod Hamdam
