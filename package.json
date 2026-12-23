@@ -12,6 +12,8 @@
     "test": "bun test"
   },
   "overrides": {
+    "@tiptap/core": "3.22.5",
+    "zod": "3.25.76",
     "@tiptap/extension-blockquote": "3.22.5",
     "@tiptap/extension-bold": "3.22.5",
     "@tiptap/extension-bubble-menu": "3.22.5",

@@ -19,7 +19,7 @@
     "@hono/zod-validator": "^0.4.0",
     "@modelcontextprotocol/sdk": "^1.32.3",
     "@saidmurod/shared": "workspace:*",
-    "drizzle-orm": "^0.36.0",
+    "drizzle-orm": "^0.45.2",
     "hono": "^4.6.0",
     "resend": "^6.18.0",
     "zod": "^3.23.0"
@@ -27,7 +27,7 @@
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260927.1",
     "@types/bun": "latest",
-    "drizzle-kit": "^0.28.0",
-    "wrangler": "^4.0.0"
+    "drizzle-kit": "^0.31.0",
+    "wrangler": "^4.177.0"
   }
 }
