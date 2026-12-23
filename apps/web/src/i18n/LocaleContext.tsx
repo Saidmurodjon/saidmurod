@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Locale } from "@saidmurod/shared";
+import { isLocale } from "./paths";
 import en from "./en.json";
 import uz from "./uz.json";
 import ru from "./ru.json";
@@ -8,6 +9,13 @@ const dictionaries: Record<Locale, typeof en> = { en, uz, ru };
 
 const STORAGE_KEY = "saidmurod:locale";
 const DEFAULT_LOCALE: Locale = "en";
+
+/** Tashrifchining tili: saqlangan tanlov, bo'lmasa brauzer tillaridan sayt bilgan birinchisi. */
+export function preferredLocale(): Locale {
+  const stored = window.localStorage.getItem(STORAGE_KEY) ?? undefined;
+  if (isLocale(stored)) return stored;
+  return navigator.languages.map((tag) => tag.slice(0, 2).toLowerCase()).find(isLocale) ?? DEFAULT_LOCALE;
+}
 
 function translate(locale: Locale, key: string): string {
   const found = readValue(dictionaries[locale], key);

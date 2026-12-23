@@ -1,6 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes, useParams } from "react-router-dom";
 import { ThemeProvider } from "./theme/ThemeContext";
-import { LocaleProvider } from "./i18n/LocaleContext";
+import { LocaleProvider, preferredLocale } from "./i18n/LocaleContext";
 import { LocaleLayout } from "./i18n/LocaleLayout";
 import { AuthProvider } from "./hooks/useAuth";
 import { Home } from "./routes/Home";
@@ -34,6 +34,12 @@ function ProfessionPageRoute() {
   return <ProfessionPage slug={slug ?? ""} />;
 }
 
+// Tilsiz manzil: avval tanlangan til, keyin brauzer tili. Eski deploy /uz va /ru ni "/" ga
+// doimiy (308) yo'naltirgan, uni keshlab qolgan brauzerlar ham shu yerga keladi.
+function RootRedirect() {
+  return <Navigate to={`/${preferredLocale()}`} replace />;
+}
+
 export default function App() {
   return (
     <ThemeProvider>
@@ -41,7 +47,7 @@ export default function App() {
         <LocaleProvider>
           <AuthProvider>
             <Routes>
-              <Route path="/" element={<Navigate to="/en" replace />} />
+              <Route path="/" element={<RootRedirect />} />
 
               <Route path="/:locale" element={<LocaleLayout />}>
                 <Route index element={<Home />} />
