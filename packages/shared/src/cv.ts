@@ -4,9 +4,16 @@ export interface CvInfo {
   uploadedAt: string;
 }
 
-/** What the owner allowed when answering a request; null means the visitor has to ask first. */
-export type CvAccess = "view" | "download" | null;
+/** What the owner allowed: "view" shows the CV on the site, "download" also lets the PDF be saved. */
+export type CvAccess = "view" | "download";
 
-export interface CvStatus extends CvInfo {
+/** Outcome of opening an emailed CV link: too many devices is told apart, asking again fixes it. */
+export type CvOpenResult = CvAccess | "invalid" | "too_many_devices";
+
+/** A link that still works, as the admin panel lists it. */
+export interface CvLinkInfo {
+  messageId: number;
   access: CvAccess;
+  devices: number;
+  expiresAt: string;
 }

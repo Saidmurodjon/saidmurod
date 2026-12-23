@@ -6,7 +6,7 @@ import { Download, ExternalLink } from "lucide-react";
 import { CvRequestForm } from "../components/CvRequestForm";
 import { PageShell } from "../components/PageShell";
 import { Seo } from "../components/Seo";
-import { cvFileUrl, useCv } from "../hooks/useCv";
+import { cvFileUrl, useCv, useCvLink } from "../hooks/useCv";
 import { useLocale } from "../i18n/LocaleContext";
 
 // pdf.js faqat shu sahifaga kerak, qolganlari uning og'irligini ko'tarmasin.
@@ -19,15 +19,18 @@ export function CvPage() {
   const { t } = useLocale();
   const [params] = useSearchParams();
   const accessKey = params.get("access") ?? "";
-  const { cv, failed } = useCv(accessKey);
+  const { cv, failed: cvFailed } = useCv();
+  const link = useCvLink(accessKey);
+  const failed = cvFailed || link === "failed";
+  const isAllowed = link === "view" || link === "download";
 
   return (
-    <PageShell pending={!failed && cv === undefined}>
+    <PageShell pending={!failed && (cv === undefined || link === undefined)}>
       <Seo title={t("seo.cv.title")} description={t("seo.cv.description")} path="/cv" />
       <div className="mx-auto max-w-[964px] px-5 py-9 sm:px-8 sm:py-16">
         <div className="flex flex-wrap items-center justify-between gap-5">
           <h1 className="text-4xl font-semibold tracking-tight text-ink">{t("cv.title")}</h1>
-          {cv?.access === "download" && (
+          {cv && link === "download" && (
             <div className="flex flex-wrap gap-3">
               <a href={cvFileUrl(accessKey, true)} className={`${button} bg-accent text-[var(--pill-primary-ink)]`}>
                 <Download aria-hidden="true" className="h-4 w-4" />
@@ -45,8 +48,8 @@ export function CvPage() {
             </div>
           )}
         </div>
-        {cv && !cv.access && <CvRequestForm expired={accessKey !== ""} />}
-        {cv?.access && (
+        {cv && !failed && !isAllowed && link !== undefined && <CvRequestForm problem={link} />}
+        {cv && isAllowed && (
           <Suspense fallback={null}>
             <CvDocument url={cvFileUrl(accessKey)} />
           </Suspense>

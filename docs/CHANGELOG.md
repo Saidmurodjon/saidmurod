@@ -106,7 +106,8 @@
 ## 2026-12-23 — CV so'rov bilan ochiladi
 
 - `/cv` endi CV o'rniga so'rov formasini ko'rsatadi. So'rov `/admin/messages` ga tushadi, u yerda 14 kunlik havola yuboriladi: "Faqat ko'rish" yoki "Ko'rish va yuklab olish".
-- CV fayli R2'da tasodifiy nom bilan saqlanadi. Avval `img.saidmurod.com/cv/cv.pdf` manzilida hammaga ochiq edi.
+- Havola ko'pi bilan 3 ta qurilmada ochiladi va `/admin/messages` da istalgan payt bekor qilinadi (`cv_links` jadvali, `0007_cv_links.sql`).
+- CV fayli ommaviy domeni yo'q `saidmurod-private` R2 omborida (`PRIVATE_FILES`) saqlanadi. Avval `img.saidmurod.com/cv/cv.pdf` manzilida hammaga ochiq edi.
 - Menyu ostidagi chiziq olib tashlandi.
 
 ## Push holati

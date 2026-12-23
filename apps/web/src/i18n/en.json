@@ -194,7 +194,8 @@
       "subject": "CV request",
       "submit": "Send request",
       "success": "Your request has been sent. If it is approved, you will get a link by email.",
-      "expired": "This link has expired or is not valid. You can request the CV again."
+      "expired": "This link has expired or is not valid. You can request the CV again.",
+      "devices": "This link has already been opened on 3 devices. You can request the CV again."
     }
   },
   "auth": {
@@ -333,7 +334,7 @@
     },
     "browser": {
       "title": "In your browser",
-      "text": "When you sign in, a session cookie is set. The chosen language, the light or dark theme and a note that you are signed in are also kept in the browser itself."
+      "text": "When you sign in, a session cookie is set. The chosen language, the light or dark theme and a note that you are signed in are also kept in the browser itself. If you were sent a CV link, a cookie that lasts 14 days is also set in the browser that opens it."
     },
     "delete": {
       "title": "How to delete your account",

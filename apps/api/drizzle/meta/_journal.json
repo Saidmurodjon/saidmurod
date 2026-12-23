@@ -50,6 +50,13 @@
       "when": 1797943931314,
       "tag": "0006_expert_research_copy",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1798035828168,
+      "tag": "0007_cv_links",
+      "breakpoints": true
     }
   ]
 }

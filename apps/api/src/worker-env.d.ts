@@ -4,6 +4,7 @@ declare namespace Cloudflare {
   interface Env {
     DB: D1Database;
     BLOG_IMAGES: R2Bucket;
+    PRIVATE_FILES: R2Bucket;
     BLOG_IMAGES_PUBLIC_URL: string;
   }
 }

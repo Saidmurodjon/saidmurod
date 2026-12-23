@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { ContactMessageRecord } from "@saidmurod/shared";
+import type { ContactMessageRecord, CvLinkInfo } from "@saidmurod/shared";
 import { API_BASE_URL } from "../config";
 import { request } from "./blog/api";
 import { formatDay, formatDayTime } from "./ui/format";
@@ -9,6 +9,7 @@ const cvButton =
 
 export function AdminMessages() {
   const [items, setItems] = useState<ContactMessageRecord[] | null>(null);
+  const [cvLinks, setCvLinks] = useState<CvLinkInfo[]>([]);
   const [replyDrafts, setReplyDrafts] = useState<Record<number, string>>({});
   const [openId, setOpenId] = useState<number | null>(null);
   const [pendingId, setPendingId] = useState<number | null>(null);
@@ -18,7 +19,13 @@ export function AdminMessages() {
     fetch(`${API_BASE_URL}/api/admin/contact`, { credentials: "include" })
       .then((res) => res.json())
       .then((body: { data: ContactMessageRecord[] }) => setItems(body.data));
+    // Havolalar yuklanmasa ham xabarlarni o'qish va javob berish ishlayveradi.
+    void loadCvLinks().catch(() => setError("CV havolalari ro'yxati yuklanmadi"));
   }, []);
+
+  async function loadCvLinks() {
+    setCvLinks(await request<CvLinkInfo[]>("/api/admin/contact/cv-links"));
+  }
 
   // Javob ham, CV havolasi ham xabarni "javob berilgan" qiladi va yangilangan yozuvni qaytaradi.
   async function answer(id: number, action: "reply" | "cv", body: Record<string, string>) {
@@ -27,6 +34,7 @@ export function AdminMessages() {
     try {
       const updated = await request<ContactMessageRecord>(`/api/admin/contact/${id}/${action}`, "POST", body);
       setItems((prev) => prev?.map((it) => (it.id === id ? updated : it)) ?? prev);
+      if (action === "cv") await loadCvLinks();
       setOpenId(null);
       return true;
     } catch (err) {
@@ -42,11 +50,30 @@ export function AdminMessages() {
     if (text && (await answer(id, "reply", { message: text }))) setReplyDrafts((prev) => ({ ...prev, [id]: "" }));
   }
 
+  async function cancelCvLink(id: number) {
+    setPendingId(id);
+    setError(null);
+    try {
+      await request(`/api/admin/contact/${id}/cv`, "DELETE");
+      setCvLinks((prev) => prev.filter((link) => link.messageId !== id));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Havola bekor qilinmadi");
+    } finally {
+      setPendingId(null);
+    }
+  }
+
   return (
     <div>
+      {error && openId === null && (
+        <p role="alert" className="mb-3 text-sm text-[var(--pulse)]">
+          {error}
+        </p>
+      )}
       <div className="flex flex-col gap-3">
         {(items ?? []).map((item) => {
           const isOpen = openId === item.id;
+          const cvLink = cvLinks.find((link) => link.messageId === item.id);
           return (
             <div key={item.id} className="rounded-2xl bg-bg-raised p-4">
               <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
@@ -81,6 +108,18 @@ export function AdminMessages() {
                 <div className="mt-3 rounded-xl bg-bg p-3 text-sm text-muted">
                   <span className="font-medium text-ink">Javobingiz: </span>
                   {item.replyText}
+                </div>
+              )}
+
+              {cvLink && (
+                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
+                  <span>
+                    CV havolasi {formatDay(cvLink.expiresAt)} gacha ochiq ({cvLink.access === "download" ? "ko'rish va yuklab olish" : "faqat ko'rish"}), ochilgan
+                    qurilmalar: {cvLink.devices}/3
+                  </span>
+                  <button type="button" disabled={pendingId === item.id} onClick={() => void cancelCvLink(item.id)} className={cvButton}>
+                    Havolani bekor qilish
+                  </button>
                 </div>
               )}
 

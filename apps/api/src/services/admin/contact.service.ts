@@ -1,8 +1,7 @@
 import { desc, eq } from "drizzle-orm";
 import { getDb } from "../../db/client";
 import { contactMessages } from "../../db/schema";
-import { CV_LINK_DAYS, signCvToken } from "../../utils/cvToken";
-import { sendContactReply, sendCvLinkEmail } from "../../utils/email";
+import { sendContactReply } from "../../utils/email";
 
 export async function getAllContactMessages() {
   return getDb().select().from(contactMessages).orderBy(desc(contactMessages.createdAt));
@@ -30,14 +29,4 @@ export async function replyToMessage(id: number, replyText: string) {
   if (!original) return null;
   await sendContactReply(original.email, original.message, replyText);
   return markMessageReplied(id, replyText);
-}
-
-// Answers a CV request with a personal link. Recorded as the reply, so the
-// message shows as answered and what was allowed can be seen later.
-export async function sendCvLink(id: number, access: "view" | "download") {
-  const original = await getContactMessageById(id);
-  if (!original) return null;
-  await sendCvLinkEmail(original.email, await signCvToken(access), CV_LINK_DAYS);
-  const allowed = access === "download" ? "ko'rish va yuklab olish" : "faqat ko'rish";
-  return markMessageReplied(id, `CV havolasi yuborildi (${allowed}, ${CV_LINK_DAYS} kun).`);
 }

@@ -42,7 +42,7 @@ export function AdminCv() {
     void run(async () => {
       const form = new FormData();
       form.append("file", file);
-      setCv({ ...(await request<CvInfo>("/api/admin/cv", "PUT", form)), access: null });
+      setCv(await request<CvInfo>("/api/admin/cv", "PUT", form));
     });
   }
 

@@ -66,3 +66,9 @@ migrations_dir = "drizzle"
 [[r2_buckets]]
 binding = "BLOG_IMAGES"
 bucket_name = "blog-images"
+
+# Files that must not be reachable by address (the CV). The bucket has no public
+# domain: only the Worker reads it, after checking permission.
+[[r2_buckets]]
+binding = "PRIVATE_FILES"
+bucket_name = "saidmurod-private"

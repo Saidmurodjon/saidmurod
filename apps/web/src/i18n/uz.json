@@ -194,7 +194,8 @@
       "subject": "CV so'rovi",
       "submit": "So'rov yuborish",
       "success": "So'rovingiz yuborildi. Tasdiqlansa, emailingizga havola boradi.",
-      "expired": "Bu havola eskirgan yoki noto'g'ri. CV'ni qayta so'rashingiz mumkin."
+      "expired": "Bu havola eskirgan yoki noto'g'ri. CV'ni qayta so'rashingiz mumkin.",
+      "devices": "Bu havola 3 ta qurilmada ochib bo'lingan. CV'ni qayta so'rashingiz mumkin."
     }
   },
   "auth": {
@@ -333,7 +334,7 @@
     },
     "browser": {
       "title": "Brauzeringizda",
-      "text": "Kirganingizda brauzerga seans cookie'si yoziladi. Tanlangan til, kun yoki tun rejimi va kirganingiz haqidagi belgi ham brauzerning o'zida saqlanadi."
+      "text": "Kirganingizda brauzerga seans cookie'si yoziladi. Tanlangan til, kun yoki tun rejimi va kirganingiz haqidagi belgi ham brauzerning o'zida saqlanadi. Sizga CV havolasi yuborilgan bo'lsa, uni ochgan brauzeringizga ham 14 kunlik cookie yoziladi."
     },
     "delete": {
       "title": "Hisobni qanday o'chirish mumkin",

@@ -73,7 +73,7 @@ export function usePdfPages(url: string) {
 
   useEffect(() => {
     let cancelled = false;
-    const task = getDocument({ url });
+    const task = getDocument({ url, withCredentials: true });
     task.promise
       .then((pdf) => Promise.all(Array.from({ length: pdf.numPages }, (_, i) => pdf.getPage(i + 1))))
       .then((pages) => Promise.all(pages.map(renderPage)))

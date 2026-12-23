@@ -1,7 +1,13 @@
 import { Hono } from "hono";
 import { zValidator } from "@hono/zod-validator";
 import { z } from "zod";
-import { listContactMessages, replyToContactMessage, sendCvLinkToSender } from "../../controllers/admin/contact.controller";
+import {
+  cancelSentCvLink,
+  listContactMessages,
+  listSentCvLinks,
+  replyToContactMessage,
+  sendCvLinkToSender,
+} from "../../controllers/admin/contact.controller";
 import { requireAdminAuth } from "../../middlewares/requireAdminAuth";
 
 export const contactReplySchema = z.object({
@@ -15,4 +21,6 @@ export const adminContactRoutes = new Hono()
   .use("*", requireAdminAuth)
   .get("/", listContactMessages)
   .post("/:id/reply", zValidator("json", contactReplySchema), replyToContactMessage)
-  .post("/:id/cv", zValidator("json", cvLinkSchema), sendCvLinkToSender);
+  .post("/:id/cv", zValidator("json", cvLinkSchema), sendCvLinkToSender)
+  .get("/cv-links", listSentCvLinks)
+  .delete("/:id/cv", cancelSentCvLink);

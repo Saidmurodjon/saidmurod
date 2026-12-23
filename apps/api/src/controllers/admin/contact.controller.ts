@@ -1,6 +1,7 @@
 import type { Context } from "hono";
 import { HTTPException } from "hono/http-exception";
-import { getAllContactMessages, replyToMessage, sendCvLink } from "../../services/admin/contact.service";
+import { getAllContactMessages, replyToMessage } from "../../services/admin/contact.service";
+import { cancelCvLink, listCvLinks, sendCvLink } from "../../services/cvLink.service";
 
 export async function listContactMessages(c: Context) {
   const items = await getAllContactMessages();
@@ -34,4 +35,13 @@ export async function sendCvLinkToSender(c: Context) {
     throw new HTTPException(404, { message: "Message not found" });
   }
   return c.json({ data: updated });
+}
+
+export async function listSentCvLinks(c: Context) {
+  return c.json({ data: await listCvLinks() });
+}
+
+export async function cancelSentCvLink(c: Context) {
+  await cancelCvLink(readId(c));
+  return c.json({ data: { ok: true } });
 }

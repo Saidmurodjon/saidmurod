@@ -200,6 +200,20 @@ export const contactMessages = sqliteTable("contact_messages", {
   createdAt: createdTimestamp("created_at"),
 });
 
+// Links to the CV that the owner sent in answer to a request; at most one per
+// message. Hashed like the other emailed keys. `devices` holds the hashed cookies
+// of the browsers that opened the link (services/cvLink.service.ts).
+export const cvLinks = sqliteTable("cv_links", {
+  messageId: integer("message_id")
+    .primaryKey()
+    .references(() => contactMessages.id, { onDelete: "cascade" }),
+  tokenHash: text("token_hash").notNull().unique(),
+  access: text("access", { enum: ["view", "download"] }).notNull(),
+  devices: jsonArray("devices"),
+  expiresAt: timestamp("expires_at").notNull(),
+  createdAt: createdTimestamp("created_at"),
+});
+
 export const adminUsers = sqliteTable("admin_users", {
   id: id(),
   email: text("email").notNull().unique(),

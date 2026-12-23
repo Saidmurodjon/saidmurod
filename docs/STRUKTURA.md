@@ -177,6 +177,7 @@ Qoida: **route → controller → service → db** (backend), **sahifa → hook 
 | `blog_posts` | `id`, `slug` (**unique**), `title`, `excerpt`, `content` (HTML, brauzerda tozalanadi), `cover_image`, `category`, `status` (`draft`/`published`), `views`, `published_at`, `created_at`, `updated_at` | Ommaviy API faqat `published`ni qaytaradi |
 | `blog_subscribers` | `id`, `email` (**unique**), `unsubscribe_token` (**unique**), `unsubscribed_at`, `created_at` | Eski blogdan saqlangan ro'yxat; hozircha forma ham, xat ham yo'q |
 | `contact_messages` | `id`, `name`, `email`, `subject`, `message`, `is_read`, **`reply_text`**, **`replied_at`**, `created_at` | `reply_text`/`replied_at` — admin javobi yuborilgach to'ldiriladi |
+| `cv_links` | `message_id`, `token_hash`, `access` (`view`/`download`), `devices`, `expires_at`, `created_at` | CV so'roviga yuborilgan havola, har xabarga bittadan; kalit va qurilmalar hash holida |
 | `admin_users` | `id`, `email`, `password_hash`, `created_at` | 1 ta yozuv: `info@saidmurod.com` |
 | `users`, `user_identities`, `user_sessions`, `user_tokens`, `telegram_logins`, `auth_throttle` | Tashrifchi akkauntlari: profil, ulangan Google/GitHub/Telegram, sessiya va xat havolalari (faqat xeshi), Telegram kirish so'rovlari, urinishlar hisobi | `admin_users` bilan aloqasi yo'q |
 

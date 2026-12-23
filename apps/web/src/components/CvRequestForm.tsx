@@ -7,8 +7,8 @@ import { Notice } from "./auth/Notice";
 import { SubmitButton } from "./auth/SubmitButton";
 import { TextField } from "./auth/TextField";
 
-/** `expired`: havola bilan keldi, lekin u eskirgan yoki noto'g'ri. */
-export function CvRequestForm({ expired }: { expired: boolean }) {
+/** `problem`: havola bilan keldi, lekin u eskirgan, bekor qilingan yoki qurilmalari to'lgan. */
+export function CvRequestForm({ problem }: { problem: "invalid" | "too_many_devices" | null }) {
   const { t } = useLocale();
   const { status, send } = useCvRequest();
   const [name, setName] = useState("");
@@ -22,9 +22,9 @@ export function CvRequestForm({ expired }: { expired: boolean }) {
 
   return (
     <div className="mt-6 max-w-[520px]">
-      {expired && status !== "success" && (
+      {problem && status !== "success" && (
         <div className="mb-5">
-          <Notice tone="error">{t("cv.request.expired")}</Notice>
+          <Notice tone="error">{t(problem === "invalid" ? "cv.request.expired" : "cv.request.devices")}</Notice>
         </div>
       )}
       {status === "success" ? (
