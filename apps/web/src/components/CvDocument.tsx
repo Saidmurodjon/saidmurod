@@ -1,12 +1,11 @@
-// CV'ni brauzerning PDF oynasisiz, bitta yaxlit varaq qilib ko'rsatadi.
+// CV'ni brauzerning PDF oynasisiz, qog'ozdagidek alohida varaqlar qilib ko'rsatadi.
 import { useEffect, useRef } from "react";
 import { usePdfPages, type PdfPage } from "../hooks/usePdfPages";
 import { useLocale } from "../i18n/LocaleContext";
 import "../styles/pdf.css";
 
-function PageSlice({ page }: { page: PdfPage }) {
+function Sheet({ page }: { page: PdfPage }) {
   const sheetRef = useRef<HTMLDivElement>(null);
-  const visible = page.bottom - page.top;
 
   // Canvas va matn qatlamini pdf.js yasaydi, React ularni faqat joyiga qo'yadi.
   useEffect(() => {
@@ -26,17 +25,15 @@ function PageSlice({ page }: { page: PdfPage }) {
   }, [page]);
 
   return (
-    <div className="relative overflow-hidden" style={{ aspectRatio: `${page.width} / ${visible}` }}>
-      <div
-        ref={sheetRef}
-        className="pdf-sheet absolute inset-x-0"
-        style={{ aspectRatio: `${page.width} / ${page.height}`, top: `${(-page.top / visible) * 100}%` }}
-      >
-        {page.links.map((link, i) => (
-          // Ko'rinadigan matn canvas'da, shuning uchun havolaning nomi manzilining o'zi.
-          <a key={i} href={link.url} aria-label={link.url} target="_blank" rel="noreferrer" className="absolute z-10" style={link.box} />
-        ))}
-      </div>
+    <div
+      ref={sheetRef}
+      className="pdf-sheet relative border border-line-soft bg-white shadow-[var(--shadow)]"
+      style={{ aspectRatio: `${page.width} / ${page.height}` }}
+    >
+      {page.links.map((link, i) => (
+        // Ko'rinadigan matn canvas'da, shuning uchun havolaning nomi manzilining o'zi.
+        <a key={i} href={link.url} aria-label={link.url} target="_blank" rel="noreferrer" className="absolute z-10" style={link.box} />
+      ))}
     </div>
   );
 }
@@ -49,12 +46,10 @@ export default function CvDocument({ url }: { url: string }) {
   if (failed) return <p className="mt-6 text-muted">{t("cv.failed")}</p>;
   if (!pages) return <CvPlaceholder />;
   return (
-    <section
-      aria-label={t("cv.title")}
-      className="-mx-5 mt-6 overflow-hidden border-y border-line-soft bg-white sm:mx-0 sm:mt-8 sm:rounded-2xl sm:border-x"
-    >
+    // Telefonda varaq ekran chetigacha yaqinlashadi: A4 matni shusiz ham mayda.
+    <section aria-label={t("cv.title")} className="-mx-3 mt-6 flex flex-col gap-4 sm:mx-0 sm:mt-8 sm:gap-8">
       {pages.map((page, i) => (
-        <PageSlice key={i} page={page} />
+        <Sheet key={i} page={page} />
       ))}
     </section>
   );
@@ -66,7 +61,7 @@ function CvPlaceholder() {
     <div
       role="status"
       aria-label={t("blog.loading")}
-      className="mt-6 aspect-[1/2] animate-pulse rounded-2xl bg-bg-raised motion-reduce:animate-none sm:mt-8"
+      className="mt-6 aspect-[210/297] animate-pulse bg-bg-raised motion-reduce:animate-none sm:mt-8"
     />
   );
 }
