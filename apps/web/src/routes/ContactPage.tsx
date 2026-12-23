@@ -5,7 +5,7 @@ import { useLocale } from "../i18n/LocaleContext";
 import { API_BASE_URL } from "../config";
 import { contactIcon } from "../data/contactIcons";
 
-type Status = "idle" | "sending" | "success" | "error";
+type Status = "idle" | "sending" | "success" | "error" | "limited";
 
 // Static on purpose — see Footer.tsx for why (site-wide-ish chrome, rarely
 // changes, not worth a network round-trip + loading flicker). Mirrors the
@@ -145,6 +145,10 @@ export function ContactPage() {
           message: data.get("message"),
         }),
       });
+      if (res.status === 429) {
+        setStatus("limited");
+        return;
+      }
       if (!res.ok) throw new Error("request failed");
       setStatus("success");
       form.reset();
@@ -189,6 +193,7 @@ export function ContactPage() {
 
             {status === "success" && <p className="text-sm text-accent">{t("contact.form.success")}</p>}
             {status === "error" && <p className="text-sm text-[var(--pulse)]">{t("contact.form.error")}</p>}
+            {status === "limited" && <p className="text-sm text-[var(--pulse)]">{t("contact.form.limited")}</p>}
           </form>
 
           <div className="flex flex-col gap-5">

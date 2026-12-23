@@ -128,7 +128,8 @@
       "submit": "Send message",
       "sending": "Sending…",
       "success": "Your message has been sent. I'll reply by email.",
-      "error": "Your message wasn't sent. Try again or write to info@saidmurod.com."
+      "error": "Your message wasn't sent. Try again or write to info@saidmurod.com.",
+      "limited": "You've sent several messages already. Try again in an hour or write to info@saidmurod.com."
     },
     "channels": {
       "emailLabel": "Email",

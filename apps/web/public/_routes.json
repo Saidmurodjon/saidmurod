@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/assets/*",
+    "/favicon.svg",
+    "/icons.svg",
+    "/og-blog.png",
+    "/og-en.png",
+    "/og-ru.png",
+    "/og-uz.png",
+    "/robots.txt"
+  ]
+}

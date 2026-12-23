@@ -128,7 +128,8 @@
       "submit": "Yuborish",
       "sending": "Yuborilmoqda…",
       "success": "Xabaringiz yuborildi. Emailingizga javob yozaman.",
-      "error": "Xabar yuborilmadi. Qayta urinib ko'ring yoki info@saidmurod.com ga yozing."
+      "error": "Xabar yuborilmadi. Qayta urinib ko'ring yoki info@saidmurod.com ga yozing.",
+      "limited": "Bir necha xabar yubordingiz. Bir soatdan keyin urinib ko'ring yoki info@saidmurod.com ga yozing."
     },
     "channels": {
       "emailLabel": "Email",
