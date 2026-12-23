@@ -88,6 +88,7 @@
 - `/` endi doim inglizchaga emas, saqlangan yoki brauzer tiliga olib boradi.
 - Telefonda va yo'nalish kartalarida matn chapga tekislanadi, kengroq ekranda ikki chetga tekislash qoldi. Uchta karta qatorni to'liq egallaydi.
 - Yo'nalish sahifalariga bog'lanish tugmasi, energiya auditoriga sertifikatlar qo'shildi. Admin yashirgan yo'nalish endi zaxira matn bilan ochilmaydi.
+- CV sahifasi brauzerning PDF oynasi o'rniga varaqlarni o'zi chizadi (`pdfjs-dist`, faqat shu sahifada yuklanadi): varaqlar bitta yaxlit hujjat bo'lib tutashadi, takrorlanuvchi kolontitul yashiriladi, havolalar va matn belgilash ishlaydi. Yuklab olinadigan PDF o'zgarmaydi.
 
 ## Push holati
 
