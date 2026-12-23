@@ -92,6 +92,7 @@
 - "Men haqimda" CV bilan moslandi: "Yo'l" 2019-yildan boshlanadi, dasturlash 2021-yil fevraldan, sertifikatlarga berilgan sana va amal qilish muddati yozildi, yana ikkita sertifikat qo'shildi. Bazada PhD bosqichi to'ldirildi va 2026-yilgi maqola qo'shildi.
 - Energetika tajribasi 2019-yildan (7+ yil), energo audit 2024-yildan hisoblanadi (Saidmurod qarori, avval 2016-yildan 10+ yil edi).
 - SEO teglari: shaxs haqidagi JSON-LD endi server HTML'ida (avval faqat JS ishlagach chiqardi), unga `WebSite` va `ProfilePage` qo'shildi. Sahifa sarlavha va tavsiflari uch tilda to'ldirildi. API uzilganda post va yo'nalish sahifalari canonical sifatida `/en` ni ko'rsatmaydi.
+- Blog posti matni JS ishlatmaydigan botlar uchun `<noscript>` ichida ham beriladi. `www.saidmurod.com` asosiy manzilga 301 bilan yo'naltiriladi (`apps/www-redirect`, qo'lda `wrangler deploy`).
 
 ## Push holati
 

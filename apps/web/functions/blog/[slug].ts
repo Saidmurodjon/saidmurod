@@ -4,8 +4,10 @@
 import {
   FALLBACK_IMAGE,
   SITE_URL,
+  escapeHtml,
   fetchData,
   isPost,
+  plainArticleHtml,
   renderPage,
   renderPlainPage,
   type Env,
@@ -41,6 +43,7 @@ export const onRequestGet: PagesFunction<Env, "slug"> = async ({ request, env, p
     image: post.coverImage,
     publishedAt: post.publishedAt,
     updatedAt: post.updatedAt,
+    noscriptHtml: `<article><h1>${escapeHtml(post.title)}</h1>${plainArticleHtml(typeof post.content === "string" ? post.content : "")}</article>`,
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "BlogPosting",

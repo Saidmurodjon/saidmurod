@@ -31,6 +31,7 @@ export interface Post extends PostSummary {
   title: string;
   excerpt: string;
   coverImage: string | null;
+  content?: string;
 }
 
 export interface Meta {
@@ -49,6 +50,8 @@ export interface Meta {
   updatedAt?: string | null;
   noindex?: boolean;
   jsonLd?: Record<string, unknown>;
+  /** JS ishlatmaydigan botlar uchun matn (tayyor, xavfsiz HTML); `<noscript>` ichiga tushadi. */
+  noscriptHtml?: string;
 }
 
 /**
@@ -91,6 +94,26 @@ export function escapeHtml(value: string): string {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+const PLAIN_TAGS = /^<(\/?)(p|h[1-6]|ul|ol|li|blockquote|pre|code|strong|em|table|tr|th|td)(?=[\s>\/])/i;
+
+/**
+ * Post HTML'idan faqat matn va atributsiz oddiy teglarni qoldiradi. DOMPurify Worker'da
+ * ishlamaydi (DOM yo'q), shuning uchun tozalash emas, qayta yig'ish: ro'yxatda yo'q teg
+ * ham, birorta atribut ham chiqmaydi, demak skript o'tolmaydi.
+ */
+export function plainArticleHtml(html: string): string {
+  return html
+    .replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, "")
+    .split(/(<[^>]*>)/)
+    .map((part) => {
+      const tag = PLAIN_TAGS.exec(part);
+      if (tag) return `<${tag[1]}${tag[2]?.toLowerCase()}>`;
+      if (/^<[^>]*>$/.test(part)) return " ";
+      return part.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    })
+    .join("");
 }
 
 function renderTags(meta: Meta): string {
@@ -165,6 +188,11 @@ export async function renderPage(request: Request, env: Env, meta: Meta, status 
     .on('meta[property^="og:"]', remove)
     .on('link[rel="canonical"]', remove)
     .on("head", { element: (element) => void element.append(`    ${renderTags(meta)}\n  `, { html: true }) })
+    .on("body", {
+      element: (element) => {
+        if (meta.noscriptHtml) element.append(`<noscript>${meta.noscriptHtml}</noscript>\n  `, { html: true });
+      },
+    })
     .transform(new Response(shell.body, { status, headers }));
 }
 
