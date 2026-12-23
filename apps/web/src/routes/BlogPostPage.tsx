@@ -122,7 +122,7 @@ export function BlogPostPage() {
   if (state.status === "notFound") return <NotFound />;
 
   return (
-    <PageShell>
+    <PageShell pending={state.status === "loading"}>
       {/* Matn 760px: justify'da so'z orasi ochilmasligi uchun qator yetarlicha uzun, o'qishga esa hali qulay. */}
       <div className="mx-auto max-w-[824px] px-5 py-6 sm:px-8 sm:py-8">
         <Link to="/blog" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent no-underline hover:opacity-75">
