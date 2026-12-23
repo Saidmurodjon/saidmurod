@@ -119,6 +119,10 @@
 - Beshta katak o'z tafsilotini ochadi: energetika "Yo'l" bo'limini, dasturlash va energo audit yo'nalish sahifasini, maqolalar blogni, nashrlar ilmiy ro'yxatni.
 - Sahifadan sahifaga o'tganda ekran tepadan boshlanadi, `#bo'lim` havolalari (menyudagi "Yo'nalishlar" ham) kerakli joyga siljitadi.
 
+## 2026-12-23 — "Men haqimda" matni
+
+- Ta'lim ro'yxati eng yangisidan boshlanadi: PhD, magistr, bakalavr. "Assimetriya" o'rniga "nosimmetriya" yoziladi.
+
 ## Push holati
 
 Barcha yuqoridagi commitlar `main` branch orqali `github.com/Saidmurodjon/saidmurod`ga push qilingan va **production'da jonli**: `https://saidmurod.com` (Cloudflare Pages) + `https://api.saidmurod.com` (Cloudflare Workers).

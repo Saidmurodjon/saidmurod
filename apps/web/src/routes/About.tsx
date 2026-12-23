@@ -21,10 +21,12 @@ export function About() {
   const { t, locale } = useLocale();
   const { cv } = useCv();
   const { stages } = useEducationStages(locale);
-  const educationItems =
+  // Bosqichlar eskidan yangiga keladi. Bu yerda CV'dagidek eng yangisi (PhD) birinchi turadi.
+  const educationItems = (
     stages && stages.length > 0
       ? stages.map((s) => ({ key: s.slug, text: s.description }))
-      : (["bachelor", "master", "phd"] as const).map((key) => ({ key, text: t(`about.education.${key}`) }));
+      : (["bachelor", "master", "phd"] as const).map((key) => ({ key, text: t(`about.education.${key}`) }))
+  ).reverse();
 
   return (
     <PageShell>
