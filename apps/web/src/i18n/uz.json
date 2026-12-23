@@ -14,9 +14,9 @@
     "ctaContact": "Bog'lanish"
   },
   "stats": {
-    "energy": "yil energetika sohasida, 2016-yildan beri",
+    "energy": "yil energetika sohasida, 2019-yildan beri",
     "dev": "yil dasturlash tajribasi",
-    "audit": "yil energo audit tajribasi",
+    "audit": "yil energo audit tajribasi, 2024-yildan beri",
     "posts": "blogdagi maqola",
     "publications": "ilmiy nashr"
   },
@@ -76,10 +76,11 @@
       "item1": "2019–2023: Farg'ona politexnika instituti (hozirgi FDTU), energetika bo'yicha bakalavr",
       "item2": "2021-yil fevraldan: full-stack dasturchi, Coders jamoasi (Farg'ona). Shu vaqtdan beri 70 dan ortiq shaxsiy va mijoz loyihasi",
       "item3": "2023–2025: TIIAME Milliy tadqiqot universiteti, elektr ta'minoti bo'yicha magistr",
-      "item4": "2024–2026: elektr tarmoqlaridagi assimetriya, transformatorlarning issiqlik holati va diagnostikasi haqida ilmiy maqolalar",
-      "item5": "2025-yil yanvar – 2026-yil oktyabr: Energetika muammolari instituti, AKT mutaxassisi",
-      "item6": "2026-yil aprel va iyun: energiya auditori sertifikatlari (bino-inshootlar va sanoat)",
-      "item7": "2026-yil oktyabrdan: O'zbekiston Fanlar akademiyasi Energetika muammolari instituti, ilmiy tadqiqotchi va PhD izlanuvchisi"
+      "item4": "2024-yildan: bino va sanoat korxonalarida energo audit",
+      "item5": "2024–2026: elektr tarmoqlaridagi assimetriya, transformatorlarning issiqlik holati va diagnostikasi haqida ilmiy maqolalar",
+      "item6": "2025-yil yanvar – 2026-yil oktyabr: Energetika muammolari instituti, AKT mutaxassisi",
+      "item7": "2026-yil aprel va iyun: energiya auditori sertifikatlari (bino-inshootlar va sanoat)",
+      "item8": "2026-yil oktyabrdan: O'zbekiston Fanlar akademiyasi Energetika muammolari instituti, ilmiy tadqiqotchi va PhD izlanuvchisi"
     },
     "education": {
       "title": "Ta'lim",

@@ -90,6 +90,7 @@
 - Yo'nalish sahifalariga bog'lanish tugmasi, energiya auditoriga sertifikatlar qo'shildi. Admin yashirgan yo'nalish endi zaxira matn bilan ochilmaydi.
 - CV sahifasi brauzerning PDF oynasi o'rniga varaqlarni o'zi chizadi (`pdfjs-dist`, faqat shu sahifada yuklanadi): varaqlar qog'ozdagidek alohida turadi, havolalar va matn belgilash ishlaydi. Yuklab olinadigan PDF o'zgarmaydi.
 - "Men haqimda" CV bilan moslandi: "Yo'l" 2019-yildan boshlanadi, dasturlash 2021-yil fevraldan, sertifikatlarga berilgan sana va amal qilish muddati yozildi, yana ikkita sertifikat qo'shildi. Bazada PhD bosqichi to'ldirildi va 2026-yilgi maqola qo'shildi.
+- Energetika tajribasi 2019-yildan (7+ yil), energo audit 2024-yildan hisoblanadi (Saidmurod qarori, avval 2016-yildan 10+ yil edi).
 
 ## Push holati
 

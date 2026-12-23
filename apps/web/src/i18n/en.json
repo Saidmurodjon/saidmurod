@@ -14,9 +14,9 @@
     "ctaContact": "Get in touch"
   },
   "stats": {
-    "energy": "years in the energy sector, since 2016",
+    "energy": "years in the energy sector, since 2019",
     "dev": "years of software experience",
-    "audit": "years of energy audit experience",
+    "audit": "years of energy audit experience, since 2024",
     "posts": "blog articles",
     "publications": "publications"
   },
@@ -76,10 +76,11 @@
       "item1": "2019–2023: Bachelor's degree in Power Engineering, Fergana Polytechnic Institute (now FDTU)",
       "item2": "Since February 2021: full-stack developer, Coders team (Fergana). More than 70 personal and client projects since then",
       "item3": "2023–2025: Master's degree in Power Supply, TIIAME National Research University",
-      "item4": "2024–2026: papers on distribution-network asymmetry, transformer thermal state and transformer diagnostics",
-      "item5": "January 2025 – October 2026: ICT specialist, Institute of Energy Problems",
-      "item6": "April and June 2026: energy auditor certificates (buildings and industry)",
-      "item7": "Since October 2026: researcher and PhD candidate, Institute of Energy Problems, Academy of Sciences of Uzbekistan"
+      "item4": "Since 2024: energy audits of buildings and industrial plants",
+      "item5": "2024–2026: papers on distribution-network asymmetry, transformer thermal state and transformer diagnostics",
+      "item6": "January 2025 – October 2026: ICT specialist, Institute of Energy Problems",
+      "item7": "April and June 2026: energy auditor certificates (buildings and industry)",
+      "item8": "Since October 2026: researcher and PhD candidate, Institute of Energy Problems, Academy of Sciences of Uzbekistan"
     },
     "education": {
       "title": "Education",
