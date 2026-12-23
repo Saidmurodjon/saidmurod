@@ -1,7 +1,8 @@
 // CV faylini boshqarish: bitta PDF yuklanadi, almashtiriladi yoki o'chiriladi.
 import { useRef, useState, type ChangeEvent } from "react";
 import type { CvInfo } from "@saidmurod/shared";
-import { cvFileUrl, useCv } from "../hooks/useCv";
+import { API_BASE_URL } from "../config";
+import { useCv } from "../hooks/useCv";
 import { request } from "./blog/api";
 import { formatDayTime } from "./ui/format";
 
@@ -41,7 +42,7 @@ export function AdminCv() {
     void run(async () => {
       const form = new FormData();
       form.append("file", file);
-      setCv(await request<CvInfo>("/api/admin/cv", "PUT", form));
+      setCv({ ...(await request<CvInfo>("/api/admin/cv", "PUT", form)), access: null });
     });
   }
 
@@ -57,7 +58,7 @@ export function AdminCv() {
       <div className="rounded-2xl bg-bg-raised p-5">
         {cv === undefined && !failed && <p className="text-muted">Yuklanmoqda…</p>}
         {failed && cv === undefined && <p className="text-muted">Hozirgi CV'ni yuklab bo'lmadi.</p>}
-        {cv === null && <p className="text-muted">CV hali yo'q. PDF yuklasangiz, CV sahifasida chiqadi.</p>}
+        {cv === null && <p className="text-muted">CV hali yo'q. PDF yuklasangiz, tashrif buyuruvchilar uni so'ray oladi.</p>}
         {cv && (
           <p className="text-ink">
             Yuklangan: {formatDayTime(cv.uploadedAt)}
@@ -75,7 +76,7 @@ export function AdminCv() {
             {busy ? "Bajarilmoqda…" : cv ? "PDF'ni almashtirish" : "PDF yuklash"}
           </button>
           {cv && (
-            <a href={cvFileUrl(cv)} target="_blank" rel="noreferrer" className={outlineButton}>
+            <a href={`${API_BASE_URL}/api/admin/cv/file`} target="_blank" rel="noreferrer" className={outlineButton}>
               Ko'rish
             </a>
           )}
@@ -100,7 +101,7 @@ export function AdminCv() {
             {error}
           </p>
         )}
-        <p className="mt-4 text-sm text-muted">PDF, 10 MB gacha. Uchala tilda shu bitta fayl ko'rinadi.</p>
+        <p className="mt-4 text-sm text-muted">PDF, 10 MB gacha. CV ochiq emas: so'rovlar «Xabarlar» bo'limiga tushadi, ruxsat o'sha yerda beriladi.</p>
       </div>
     </div>
   );

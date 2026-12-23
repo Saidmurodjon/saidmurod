@@ -1,10 +1,11 @@
 // /:locale/about: tajriba, ko'nikmalar, ta'lim va sertifikatlar.
 import type { ReactNode } from "react";
-import { Download } from "lucide-react";
+import { FileText } from "lucide-react";
+import { Link } from "react-router-dom";
 import { PageShell } from "../components/PageShell";
 import { Seo } from "../components/Seo";
 import { useLocale } from "../i18n/LocaleContext";
-import { cvFileUrl, useCv } from "../hooks/useCv";
+import { useCv } from "../hooks/useCv";
 import { useEducationStages } from "../hooks/useEducationStages";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -33,16 +34,16 @@ export function About() {
         <h1 className="mt-3 text-4xl font-medium tracking-tight text-ink sm:text-5xl">{t("about.title")}</h1>
         <p className="prose-justify mt-3 text-sm text-muted">{t("about.fullName")}</p>
         <p className="mt-4 prose-justify max-w-2xl text-base sm:mt-6 sm:text-lg leading-relaxed text-muted">{t("about.bio")}</p>
-        {/* Bosh sahifadagi ikkinchi darajali tugma ko'rinishi: bu sahifada asosiy narsa matn, yuklash emas. */}
+        {/* Bosh sahifadagi ikkinchi darajali tugma ko'rinishi: bu sahifada asosiy narsa matn, CV emas. */}
         <div className="mb-8 mt-5 sm:mb-10 sm:mt-6">
           {cv && (
-            <a
-              href={cvFileUrl(cv, true)}
+            <Link
+              to={`/${locale}/cv`}
               className="inline-flex items-center gap-2 rounded-full border border-[var(--pill-secondary-border)] bg-[var(--pill-secondary-bg)] px-6 py-3 font-medium text-ink no-underline transition-colors hover:border-accent"
             >
-              <Download aria-hidden="true" className="h-4 w-4" />
-              {t("cv.aboutDownload")}
-            </a>
+              <FileText aria-hidden="true" className="h-4 w-4" />
+              {t("cv.aboutRequest")}
+            </Link>
           )}
         </div>
 

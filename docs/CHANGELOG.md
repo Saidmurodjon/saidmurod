@@ -103,6 +103,12 @@
 - Havola maydonlari faqat `http(s)` manzilni qabul qiladi. API'ning `workers.dev` manzili yopildi, production'da `localhost` uchun CORS olib tashlandi.
 - Paketlar yangilandi: `bun audit` ogohlantirishlari 77 tadan 4 taga tushdi.
 
+## 2026-12-23 — CV so'rov bilan ochiladi
+
+- `/cv` endi CV o'rniga so'rov formasini ko'rsatadi. So'rov `/admin/messages` ga tushadi, u yerda 14 kunlik havola yuboriladi: "Faqat ko'rish" yoki "Ko'rish va yuklab olish".
+- CV fayli R2'da tasodifiy nom bilan saqlanadi. Avval `img.saidmurod.com/cv/cv.pdf` manzilida hammaga ochiq edi.
+- Menyu ostidagi chiziq olib tashlandi.
+
 ## Push holati
 
 Barcha yuqoridagi commitlar `main` branch orqali `github.com/Saidmurodjon/saidmurod`ga push qilingan va **production'da jonli**: `https://saidmurod.com` (Cloudflare Pages) + `https://api.saidmurod.com` (Cloudflare Workers).

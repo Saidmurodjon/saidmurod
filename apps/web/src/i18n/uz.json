@@ -184,9 +184,18 @@
     "title": "CV",
     "download": "PDF yuklab olish",
     "open": "PDF ochish",
-    "aboutDownload": "CV yuklab olish",
     "empty": "CV hali joylanmagan.",
-    "failed": "CV yuklanmadi. Sahifani yangilab ko'ring."
+    "failed": "CV yuklanmadi. Sahifani yangilab ko'ring.",
+    "aboutRequest": "CV so'rash",
+    "request": {
+      "text": "CV so'rov bo'yicha beriladi. Kimligingizni va CV nima uchun kerakligini yozing, tasdiqlasam, emailingizga havola boradi.",
+      "reason": "CV nima uchun kerak?",
+      "reasonHint": "Tashkilot, lavozim yoki loyiha haqida qisqacha",
+      "subject": "CV so'rovi",
+      "submit": "So'rov yuborish",
+      "success": "So'rovingiz yuborildi. Tasdiqlansa, emailingizga havola boradi.",
+      "expired": "Bu havola eskirgan yoki noto'g'ri. CV'ni qayta so'rashingiz mumkin."
+    }
   },
   "auth": {
     "title": "Kirish",
@@ -295,7 +304,7 @@
   "privacy": {
     "link": "Maxfiylik siyosati",
     "title": "Maxfiylik siyosati",
-    "updated": "Oxirgi o'zgarish: 2026-yil 22-dekabr",
+    "updated": "Oxirgi o'zgarish: 2026-yil 23-dekabr",
     "intro": "Bu sahifada saidmurod.com sayti qaysi ma'lumotlarni saqlashi, ular nima uchun kerakligi va ularni qanday o'chirish mumkinligi yozilgan. Saytni hisob ochmasdan ham o'qish mumkin.",
     "stored": {
       "title": "Nimalar saqlanadi",
@@ -305,7 +314,7 @@
       "provider": "Google yoki GitHub'dagi hisobingizning ID raqami. Keyingi safar sizni shu orqali taniymiz.",
       "telegram": "Telegram orqali kirsangiz, Telegram ID raqamingiz va u yerdagi ismingiz. Botdagi so'rovni tanishingiz uchun qurilma, brauzer va taxminiy joy (shahar, davlat) ham vaqtincha yoziladi.",
       "session": "Kirish seansi, u 30 kun amal qiladi. Ko'p marta urinishni cheklash uchun IP manzil va kiritilgan email ham vaqtincha yoziladi.",
-      "contact": "Aloqa formasidan yuborilgan ism, email va xabar matni."
+      "contact": "Aloqa yoki CV so'rash formasidan yuborilgan ism, email va xabar matni."
     },
     "why": {
       "title": "Nima uchun kerak",
@@ -351,7 +360,7 @@
     },
     "cv": {
       "title": "CV: tajriba, ta'lim va sertifikatlar",
-      "description": "Saidmurod Hamdamning CV'si: ish tajribasi, ta'limi, sertifikatlari va ilmiy nashrlari. PDF shaklida yuklab olish mumkin."
+      "description": "Saidmurod Hamdamning CV'si: ish tajribasi, ta'limi, sertifikatlari va ilmiy nashrlari. So'rov bo'yicha yuboriladi."
     },
     "blog": {
       "title": "Blog: energetika, texnologiya, shaxsiy rivojlanish",

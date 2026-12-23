@@ -186,7 +186,16 @@
     "open": "Open PDF",
     "empty": "The CV has not been uploaded yet.",
     "failed": "The CV could not be loaded. Try refreshing the page.",
-    "aboutDownload": "Download CV"
+    "aboutRequest": "Request CV",
+    "request": {
+      "text": "The CV is available on request. Tell me who you are and why you need it, and if I approve, you will get a link by email.",
+      "reason": "Why do you need the CV?",
+      "reasonHint": "Your organisation, the position or the project, in short",
+      "subject": "CV request",
+      "submit": "Send request",
+      "success": "Your request has been sent. If it is approved, you will get a link by email.",
+      "expired": "This link has expired or is not valid. You can request the CV again."
+    }
   },
   "auth": {
     "title": "Sign in",
@@ -295,7 +304,7 @@
   "privacy": {
     "link": "Privacy policy",
     "title": "Privacy policy",
-    "updated": "Last updated: 22 December 2026",
+    "updated": "Last updated: 23 December 2026",
     "intro": "This page explains what saidmurod.com stores, why it is needed and how to delete it. You can read the site without an account.",
     "stored": {
       "title": "What is stored",
@@ -305,7 +314,7 @@
       "provider": "The ID of your Google or GitHub account, used to recognise you next time.",
       "telegram": "If you sign in with Telegram, your Telegram ID and the name you use there. The device, browser and approximate place (city, country) are also kept temporarily so that you can recognise the request in the bot.",
       "session": "Your sign-in session, which lasts 30 days. The IP address and the email entered are also kept temporarily to limit repeated attempts.",
-      "contact": "The name, email and message sent through the contact form."
+      "contact": "The name, email and message sent through the contact or CV request form."
     },
     "why": {
       "title": "Why it is needed",
@@ -351,7 +360,7 @@
     },
     "cv": {
       "title": "CV: experience, education and certificates",
-      "description": "CV of Saidmurod Hamdam: work experience, education, certificates and publications. Available to download as a PDF."
+      "description": "CV of Saidmurod Hamdam: work experience, education, certificates and publications. Available on request."
     },
     "blog": {
       "title": "Blog: energy, technology, personal growth",

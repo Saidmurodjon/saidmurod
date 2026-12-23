@@ -82,3 +82,25 @@ export async function sendContactReply(to: string, originalMessage: string, repl
   });
   await assertSent(result);
 }
+
+// All three languages in one mail: a contact message doesn't record which
+// language its sender was reading the site in.
+export async function sendCvLinkEmail(to: string, token: string, days: number): Promise<void> {
+  const lines = [
+    { locale: "en", text: `Here is the CV you asked for. The link works for ${days} days.`, link: "Open the CV" },
+    { locale: "uz", text: `Siz so'ragan CV. Havola ${days} kun ishlaydi.`, link: "CV'ni ochish" },
+    { locale: "ru", text: `Резюме, которое вы запросили. Ссылка действует ${days} дней.`, link: "Открыть резюме" },
+  ].map((line) => ({ ...line, href: `${env.webBaseUrl}/${line.locale}/cv?access=${token}` }));
+
+  const result = await getResendClient().emails.send({
+    from: "Saidmurod Hamdam <noreply@saidmurod.com>",
+    to,
+    replyTo: env.contactNotifyEmail,
+    subject: "CV: Saidmurod Hamdam",
+    text: lines.map((line) => `${line.text}\n${line.href}`).join("\n\n"),
+    html: lines
+      .map((line) => `<p>${escapeHtml(line.text)}<br><a href="${escapeHtml(line.href)}">${escapeHtml(line.link)}</a></p>`)
+      .join(""),
+  });
+  await assertSent(result);
+}

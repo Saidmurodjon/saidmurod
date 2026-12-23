@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import type { ContactMessageRecord } from "@saidmurod/shared";
 import { API_BASE_URL } from "../config";
+import { request } from "./blog/api";
 import { formatDay, formatDayTime } from "./ui/format";
+
+const cvButton =
+  "rounded-full border border-line-soft px-3 py-1.5 text-sm text-ink hover:border-accent hover:text-accent disabled:opacity-60";
 
 export function AdminMessages() {
   const [items, setItems] = useState<ContactMessageRecord[] | null>(null);
@@ -16,31 +20,26 @@ export function AdminMessages() {
       .then((body: { data: ContactMessageRecord[] }) => setItems(body.data));
   }, []);
 
-  async function sendReply(id: number) {
-    const text = (replyDrafts[id] ?? "").trim();
-    if (!text) return;
+  // Javob ham, CV havolasi ham xabarni "javob berilgan" qiladi va yangilangan yozuvni qaytaradi.
+  async function answer(id: number, action: "reply" | "cv", body: Record<string, string>) {
     setPendingId(id);
     setError(null);
     try {
-      const res = await fetch(`${API_BASE_URL}/api/admin/contact/${id}/reply`, {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text }),
-      });
-      if (!res.ok) {
-        const body = await res.json().catch(() => null);
-        throw new Error(body?.error?.message ?? "Javob yuborilmadi");
-      }
-      const body: { data: ContactMessageRecord } = await res.json();
-      setItems((prev) => prev?.map((it) => (it.id === id ? body.data : it)) ?? prev);
-      setReplyDrafts((prev) => ({ ...prev, [id]: "" }));
+      const updated = await request<ContactMessageRecord>(`/api/admin/contact/${id}/${action}`, "POST", body);
+      setItems((prev) => prev?.map((it) => (it.id === id ? updated : it)) ?? prev);
       setOpenId(null);
+      return true;
     } catch (err) {
       setError(err instanceof Error ? err.message : "Javob yuborilmadi");
+      return false;
     } finally {
       setPendingId(null);
     }
+  }
+
+  async function sendReply(id: number) {
+    const text = (replyDrafts[id] ?? "").trim();
+    if (text && (await answer(id, "reply", { message: text }))) setReplyDrafts((prev) => ({ ...prev, [id]: "" }));
   }
 
   return (
@@ -67,7 +66,10 @@ export function AdminMessages() {
                   )}
                   <button
                     type="button"
-                    onClick={() => setOpenId(isOpen ? null : item.id)}
+                    onClick={() => {
+                      setOpenId(isOpen ? null : item.id);
+                      setError(null);
+                    }}
                     className="rounded-full border border-line-soft px-3 py-1.5 text-sm text-ink hover:border-accent hover:text-accent"
                   >
                     {item.repliedAt ? "Yana javob berish" : "Javob berish"}
@@ -100,8 +102,21 @@ export function AdminMessages() {
                     >
                       {pendingId === item.id ? "Yuborilmoqda…" : "Javobni yuborish"}
                     </button>
-                    {error && <p className="text-sm text-[var(--pulse)]">{error}</p>}
                   </div>
+                  <div className="flex flex-wrap items-center gap-2 border-t border-line-soft pt-3">
+                    <span className="text-sm text-muted">CV havolasi (14 kun):</span>
+                    <button type="button" disabled={pendingId === item.id} onClick={() => void answer(item.id, "cv", { access: "view" })} className={cvButton}>
+                      Faqat ko'rish
+                    </button>
+                    <button type="button" disabled={pendingId === item.id} onClick={() => void answer(item.id, "cv", { access: "download" })} className={cvButton}>
+                      Ko'rish va yuklab olish
+                    </button>
+                  </div>
+                  {error && (
+                    <p role="alert" className="text-sm text-[var(--pulse)]">
+                      {error}
+                    </p>
+                  )}
                 </div>
               )}
             </div>

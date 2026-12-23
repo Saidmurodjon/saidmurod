@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { zValidator } from "@hono/zod-validator";
 import { z } from "zod";
-import { putCv, removeCv } from "../../controllers/admin/cv.controller";
+import { putCv, removeCv, viewCv } from "../../controllers/admin/cv.controller";
 import { requireAdminAuth } from "../../middlewares/requireAdminAuth";
 
 const MAX_CV_BYTES = 10 * 1024 * 1024;
@@ -13,5 +13,6 @@ const cvSchema = z.object({
 // PUT, not POST: there is one CV and an upload replaces it.
 export const adminCvRoutes = new Hono()
   .use("*", requireAdminAuth)
+  .get("/file", viewCv)
   .put("/", zValidator("form", cvSchema), putCv)
   .delete("/", removeCv);

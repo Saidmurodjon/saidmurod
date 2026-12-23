@@ -15,7 +15,7 @@ export type AdminTokenPayload = {
 
 // Refuses to work without a secret: tokens signed with an empty one could be
 // forged by anybody.
-function getSecret(): string {
+export function getJwtSecret(): string {
   if (!env.jwtSecret) throw new Error("JWT_SECRET is not set");
   return env.jwtSecret;
 }
@@ -27,10 +27,10 @@ export async function signAdminToken(adminId: number, email: string, stamp?: str
     ...(stamp ? { stamp } : {}),
     exp: Math.floor(Date.now() / 1000) + SEVEN_DAYS_SECONDS,
   };
-  return sign(payload, getSecret(), ALG);
+  return sign(payload, getJwtSecret(), ALG);
 }
 
 export async function verifyAdminToken(token: string): Promise<AdminTokenPayload> {
-  const payload = await verify(token, getSecret(), ALG);
+  const payload = await verify(token, getJwtSecret(), ALG);
   return payload as AdminTokenPayload;
 }
