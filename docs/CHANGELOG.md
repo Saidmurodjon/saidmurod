@@ -121,7 +121,7 @@
 
 ## 2026-12-23 — "Men haqimda" matni
 
-- Ta'lim ro'yxati eng yangisidan boshlanadi: PhD, magistr, bakalavr. "Assimetriya" o'rniga "nosimmetriya" yoziladi.
+- Ta'lim ro'yxati eng yangisidan boshlanadi: PhD, magistr, bakalavr. "Assimetriya" va "nomutanosiblik" o'rniga hamma joyda "nosimmetriya" yoziladi.
 
 ## Push holati
 

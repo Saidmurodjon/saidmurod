@@ -108,7 +108,7 @@ Umumiy shablon (barcha 4 sahifada bir xil tuzilma, mazmuni farqlanadi):
 - Case study bloki: obyektlarning aksariyati **strategik obyektlar** bo'lgani uchun aniq nom/manzil/ma'lumotlar **oshkor etilmaydi**. Sahifada shaxsni/obyektni aniqlab bo'lmaydigan umumiy shaklda ko'rsatiladi, masalan: "Sanoat korxonasi (nomi maxfiy) — energiya balansi audити, X% energiya tejash tavsiya qilindi" kabi anonimlashtirilgan format.
 
 **3.3 Ilmiy tadqiqotchi — `/professions/researcher`**
-- Ilmiy yo'nalish (ORCID'dagi nashrlar asosida aniqlandi): **Elektr energetikasi** — transformatorlarning issiqlik holatini modellashtirish, elektr tarmoqlarida kuchlanish nomutanosibligi (voltage unbalance) va assimetrik jarayonlarni aniqlash algoritmlari
+- Ilmiy yo'nalish (ORCID'dagi nashrlar asosida aniqlandi): **Elektr energetikasi** — transformatorlarning issiqlik holatini modellashtirish, elektr tarmoqlarida kuchlanish nosimmetriyasi (voltage unbalance) va nosimmetrik jarayonlarni aniqlash algoritmlari
 - Ilmiy profillarga qisqa havolalar (to'liq ro'yxat `/research`da)
 - "Ilmiy faoliyatni to'liq ko'rish" tugmasi → `/research`
 

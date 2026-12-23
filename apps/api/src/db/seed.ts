@@ -89,7 +89,7 @@ async function seed() {
           shortDescriptionEn: "Research on power supply reliability, renewable energy and the security of electrical grids.",
           shortDescriptionRu: "Исследования надёжности электроснабжения, возобновляемых источников энергии и безопасности электросетей.",
           detailIntroUz:
-            "Elektr ta'minoti ishonchliligi, qayta tiklanuvchi energiya manbalari va elektr tarmoqlari xavfsizligini tadqiq qilaman. Nashrlarim kuchlanish nomutanosibligi va transformatorlarning issiqlik holati haqida.",
+            "Elektr ta'minoti ishonchliligi, qayta tiklanuvchi energiya manbalari va elektr tarmoqlari xavfsizligini tadqiq qilaman. Nashrlarim kuchlanish nosimmetriyasi va transformatorlarning issiqlik holati haqida.",
           detailIntroEn:
             "I research power supply reliability, renewable energy and the security of electrical grids. My publications cover voltage unbalance and transformer heating.",
           detailIntroRu:

@@ -54,7 +54,7 @@
       "note": "Audit qilingan obyektlarning ko'pi strategik ahamiyatga ega, shuning uchun nomi va manzilini oshkor qilmayman."
     },
     "researcher": {
-      "intro": "Elektr ta'minoti ishonchliligi, qayta tiklanuvchi energiya manbalari va elektr tarmoqlari xavfsizligini tadqiq qilaman. Nashrlarim kuchlanish nomutanosibligi va transformatorlarning issiqlik holati haqida.",
+      "intro": "Elektr ta'minoti ishonchliligi, qayta tiklanuvchi energiya manbalari va elektr tarmoqlari xavfsizligini tadqiq qilaman. Nashrlarim kuchlanish nosimmetriyasi va transformatorlarning issiqlik holati haqida.",
       "cta": "To'liq ilmiy profilni ko'rish"
     },
     "dataScience": {
@@ -71,7 +71,7 @@
       "title": "Ko'nikmalar",
       "dev": "Dasturlash: JavaScript/TypeScript, Node.js, Express, React, Python, SQL, MongoDB, Tailwind CSS, Telegram Bot API",
       "energy": "Energo audit: energetik tekshiruv hisobotlari, termografiya, energiya balansi hisob-kitobi",
-      "research": "Tadqiqot: elektr tarmoqlarini modellashtirish, kuchlanish nomutanosibligini tahlil qilish",
+      "research": "Tadqiqot: elektr tarmoqlarini modellashtirish, kuchlanish nosimmetriyasini tahlil qilish",
       "data": "Data science: Python, Pandas, SQL, ma'lumotlarni tozalash va vizualizatsiya"
     },
     "timeline": {
