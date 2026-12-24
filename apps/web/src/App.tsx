@@ -27,6 +27,7 @@ import { AdminProfessions } from "./admin/AdminProfessions";
 import { AdminResearch } from "./admin/AdminResearch";
 import { AdminUsers } from "./admin/AdminUsers";
 import { AdminMessages } from "./admin/AdminMessages";
+import { AdminMistakes } from "./admin/AdminMistakes";
 import { AdminCv } from "./admin/AdminCv";
 import { AdminBlog } from "./admin/AdminBlog";
 import { AdminBlogEditor } from "./admin/AdminBlogEditor";
@@ -126,6 +127,14 @@ export default function App() {
                 element={
                   <AdminLayout>
                     <AdminMessages />
+                  </AdminLayout>
+                }
+              />
+              <Route
+                path="/admin/mistakes"
+                element={
+                  <AdminLayout>
+                    <AdminMistakes />
                   </AdminLayout>
                 }
               />

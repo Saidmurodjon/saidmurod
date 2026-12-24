@@ -152,6 +152,7 @@ Qoida: **route → controller → service → db** (backend), **sahifa → hook 
 | `/admin/professions` | Professions: publish/draft + to'liq tahrirlash (ro'yxat kartasi va batafsil sahifa matni) | ✅ |
 | `/admin/research` | Research: profil formasi + profil havolalari/ta'lim bosqichlari/nashrlar uchun publish/draft CRUD | ✅ |
 | `/admin/messages` | Kelgan xabarlar ro'yxati + javob yozish (Resend orqali) | ✅ |
+| `/admin/mistakes` | Tashrif buyuruvchilar ko'rsatgan xatolar (Ctrl+Enter yoki footer'dagi yozuv), "Tuzatildi" belgisi bilan | ✅ |
 
 ## 5. i18n
 
@@ -177,6 +178,7 @@ Qoida: **route → controller → service → db** (backend), **sahifa → hook 
 | `blog_posts` | `id`, `slug` (**unique**), `title`, `excerpt`, `content` (HTML, brauzerda tozalanadi), `cover_image`, `category`, `status` (`draft`/`published`), `views`, `published_at`, `created_at`, `updated_at` | Ommaviy API faqat `published`ni qaytaradi |
 | `blog_subscribers` | `id`, `email` (**unique**), `unsubscribe_token` (**unique**), `unsubscribed_at`, `created_at` | Eski blogdan saqlangan ro'yxat; hozircha forma ham, xat ham yo'q |
 | `contact_messages` | `id`, `name`, `email`, `subject`, `message`, `is_read`, **`reply_text`**, **`replied_at`**, `created_at` | `reply_text`/`replied_at` — admin javobi yuborilgach to'ldiriladi |
+| `mistake_reports` | `id`, `page_path`, `quote`, `context`, `comment`, `resolved_at`, `created_at` | `POST /api/mistakes`, admin: `/api/admin/mistakes`. Ism va email yo'q, email bildirishnoma yuborilmaydi |
 | `cv_links` | `message_id`, `token_hash`, `access` (`view`/`download`), `devices`, `expires_at`, `created_at` | CV so'roviga yuborilgan havola, har xabarga bittadan; kalit va qurilmalar hash holida |
 | `admin_users` | `id`, `email`, `password_hash`, `created_at` | 1 ta yozuv: `info@saidmurod.com` |
 | `users`, `user_identities`, `user_sessions`, `user_tokens`, `telegram_logins`, `auth_throttle` | Tashrifchi akkauntlari: profil, ulangan Google/GitHub/Telegram, sessiya va xat havolalari (faqat xeshi), Telegram kirish so'rovlari, urinishlar hisobi | `admin_users` bilan aloqasi yo'q |

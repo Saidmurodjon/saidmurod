@@ -153,6 +153,20 @@
     "description": "Bunday sahifa yo'q yoki uning manzili o'zgargan.",
     "cta": "Bosh sahifaga qaytish"
   },
+  "mistake": {
+    "question": "Xato topdingizmi?",
+    "action": "Xabar bering",
+    "hint": "yoki matnni belgilab, {keys} bosing.",
+    "title": "Xato haqida xabar berish",
+    "comment": "Xato qayerda va nimada?",
+    "commentOptional": "Izoh (ixtiyoriy)",
+    "submit": "Yuborish",
+    "cancel": "Bekor qilish",
+    "close": "Yopish",
+    "success": "Rahmat! Xabaringiz yuborildi, xatoni ko'rib chiqaman.",
+    "error": "Xabar yuborilmadi. Internetni tekshirib, qayta urinib ko'ring.",
+    "limited": "Bir soat ichida juda ko'p xabar yuborildi. Keyinroq urinib ko'ring."
+  },
   "blog": {
     "title": "Blog",
     "lede": "Energetika, texnologiya va shaxsiy rivojlanish haqida yozuvlarim.",
@@ -307,17 +321,18 @@
   "privacy": {
     "link": "Maxfiylik siyosati",
     "title": "Maxfiylik siyosati",
-    "updated": "Oxirgi o'zgarish: 2026-yil 23-dekabr",
+    "updated": "Oxirgi o'zgarish: 2026-yil 24-dekabr",
     "intro": "Bu sahifada saidmurod.com sayti qaysi ma'lumotlarni saqlashi, ular nima uchun kerakligi va ularni qanday o'chirish mumkinligi yozilgan. Saytni hisob ochmasdan ham o'qish mumkin.",
     "stored": {
       "title": "Nimalar saqlanadi",
-      "text": "Hisob ochsangiz yoki aloqa formasidan yozsangiz, quyidagilar saqlanadi:",
+      "text": "Hisob ochsangiz yoki saytdagi formalardan yozsangiz, quyidagilar saqlanadi:",
       "profile": "Ismingiz, email manzilingiz va profil rasmingizning havolasi (Google yoki GitHub bergan bo'lsa).",
       "password": "Parol bilan ro'yxatdan o'tsangiz, parolning o'zi emas, undan hisoblangan xesh.",
       "provider": "Google yoki GitHub'dagi hisobingizning ID raqami. Keyingi safar sizni shu orqali taniymiz.",
       "telegram": "Telegram orqali kirsangiz, Telegram ID raqamingiz va u yerdagi ismingiz. Botdagi so'rovni tanishingiz uchun qurilma, brauzer va taxminiy joy (shahar, davlat) ham vaqtincha yoziladi.",
       "session": "Kirish seansi, u 30 kun amal qiladi. Ko'p marta urinishni cheklash uchun IP manzil va kiritilgan email ham vaqtincha yoziladi.",
-      "contact": "Aloqa yoki CV so'rash formasidan yuborilgan ism, email va xabar matni."
+      "contact": "Aloqa yoki CV so'rash formasidan yuborilgan ism, email va xabar matni.",
+      "mistake": "Xato haqida xabar bersangiz: belgilangan matn, uning atrofidagi matn, izohingiz va sahifa manzili. Ism va email so'ralmaydi."
     },
     "why": {
       "title": "Nima uchun kerak",

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useLocale } from "../i18n/LocaleContext";
+import { ReportMistake } from "./ReportMistake";
 
 // Static on purpose: this is site-wide chrome shown on every single page
 // load, and this info (email/phone/socials) changes maybe once a year —
@@ -59,6 +60,7 @@ export function Footer() {
         </div>
         <div className="mt-5 flex flex-wrap sm:mt-9 items-center justify-between gap-x-6 gap-y-1 border-t border-line-soft pt-3 text-xs text-muted">
           <p>{t("footer.copyright")}</p>
+          <ReportMistake />
           <Link to={`/${linkLocale}/privacy`} className="inline-flex min-h-11 items-center hover:text-accent">
             {t("privacy.link")}
           </Link>

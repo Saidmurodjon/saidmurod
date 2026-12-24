@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Eye, Plus } from "lucide-react";
-import type { AdminUserRecord, ContactMessageRecord, PortfolioItem } from "@saidmurod/shared";
+import type { AdminUserRecord, ContactMessageRecord, MistakeReportRecord, PortfolioItem } from "@saidmurod/shared";
 import { request, type PostSummary } from "./blog/api";
 import { formatDay } from "./ui/format";
 
@@ -11,6 +11,7 @@ interface DashboardData {
   messages: ContactMessageRecord[] | null;
   portfolio: PortfolioItem[] | null;
   users: AdminUserRecord[] | null;
+  mistakes: MistakeReportRecord[] | null;
 }
 
 // Bitta bo'lim yuklanmasa, qolganlari baribir ko'rinsin.
@@ -26,8 +27,9 @@ export function AdminDashboard() {
       load<ContactMessageRecord[]>("/api/admin/contact"),
       load<PortfolioItem[]>("/api/admin/portfolio"),
       load<AdminUserRecord[]>("/api/admin/users"),
-    ]).then(([posts, messages, portfolio, users]) => {
-      if (!cancelled) setData({ posts, messages, portfolio, users });
+      load<MistakeReportRecord[]>("/api/admin/mistakes"),
+    ]).then(([posts, messages, portfolio, users, mistakes]) => {
+      if (!cancelled) setData({ posts, messages, portfolio, users, mistakes });
     });
     return () => {
       cancelled = true;
@@ -105,6 +107,18 @@ export function AdminDashboard() {
                 </li>
               ))}
               {recentMessages.length === 0 && <li className="text-muted">{!data ? "Yuklanmoqda…" : data.messages ? "Xabar yo'q." : "Yuklab bo'lmadi."}</li>}
+            </ul>
+          </section>
+          <section className="adm-card">
+            <div className="adm-card-head">
+              <h2>Saytdagi xatolar</h2>
+              <Link to="/admin/mistakes">Ochish</Link>
+            </div>
+            <ul className="adm-list">
+              <li>
+                <span className="grow">Hali tuzatilmagan</span>
+                <span className="tabular-nums">{data?.mistakes?.filter((m) => !m.resolvedAt).length ?? "–"}</span>
+              </li>
             </ul>
           </section>
           <section className="adm-card">

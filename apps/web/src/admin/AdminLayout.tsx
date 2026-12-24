@@ -15,6 +15,7 @@ import {
   Newspaper,
   PanelLeft,
   PenLine,
+  SpellCheck,
   Sun,
   Users,
 } from "lucide-react";
@@ -29,6 +30,7 @@ const NAV = [
     items: [
       { to: "/admin/dashboard", label: "Umumiy ko'rinish", icon: LayoutGrid },
       { to: "/admin/messages", label: "Xabarlar", icon: MessageSquare },
+      { to: "/admin/mistakes", label: "Xatolar", icon: SpellCheck },
       { to: "/admin/users", label: "Foydalanuvchilar", icon: Users },
     ],
   },

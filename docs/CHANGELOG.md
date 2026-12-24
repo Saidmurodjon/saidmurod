@@ -123,6 +123,11 @@
 
 - Ta'lim ro'yxati eng yangisidan boshlanadi: PhD, magistr, bakalavr. "Assimetriya" va "nomutanosiblik" o'rniga hamma joyda "nosimmetriya" yoziladi.
 
+## 2026-12-24 — Xato haqida xabar berish
+
+- Matnni belgilab Ctrl+Enter (Mac'da ⌘+Enter) yoki footer'dagi "Xabar bering" bosilsa, xabar oynasi ochiladi. Ism va email so'ralmaydi. Suzuvchi tugma ataylab yo'q (loyiha egasining qarori).
+- Xabarlar `mistake_reports` jadvaliga (`0008_mistake_reports.sql`) yoziladi va `/admin/mistakes` da ko'rinadi.
+
 ## Push holati
 
 Barcha yuqoridagi commitlar `main` branch orqali `github.com/Saidmurodjon/saidmurod`ga push qilingan va **production'da jonli**: `https://saidmurod.com` (Cloudflare Pages) + `https://api.saidmurod.com` (Cloudflare Workers).

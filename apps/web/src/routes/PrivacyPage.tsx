@@ -10,7 +10,7 @@ import { useScrollTop } from "../components/auth/useScrollTop";
 import { useLocale } from "../i18n/LocaleContext";
 
 const SECTIONS: { key: string; items: string[] }[] = [
-  { key: "stored", items: ["profile", "password", "provider", "telegram", "session", "contact"] },
+  { key: "stored", items: ["profile", "password", "provider", "telegram", "session", "contact", "mistake"] },
   { key: "why", items: [] },
   { key: "notStored", items: [] },
   { key: "services", items: ["cloudflare", "resend", "providers"] },

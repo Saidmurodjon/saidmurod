@@ -5,6 +5,7 @@ import { adminAuthRoutes } from "./auth.routes";
 import { adminPortfolioRoutes } from "./portfolio.routes";
 import { adminProfessionsRoutes } from "./professions.routes";
 import { adminContactRoutes } from "./contact.routes";
+import { adminMistakesRoutes } from "./mistakes.routes";
 import { adminResearchProfileRoutes } from "./researchProfile.routes";
 import { adminResearchProfileLinksRoutes } from "./researchProfileLinks.routes";
 import { adminEducationStagesRoutes } from "./educationStages.routes";
@@ -22,6 +23,7 @@ export const adminRoutes = new Hono()
   .route("/portfolio", adminPortfolioRoutes)
   .route("/professions", adminProfessionsRoutes)
   .route("/contact", adminContactRoutes)
+  .route("/mistakes", adminMistakesRoutes)
   .route("/research-profile", adminResearchProfileRoutes)
   .route("/research-links", adminResearchProfileLinksRoutes)
   .route("/education-stages", adminEducationStagesRoutes)

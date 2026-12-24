@@ -17,6 +17,7 @@ https://saidmurod.com/blog
 https://saidmurod.com/blog/:slug
 https://saidmurod.com/admin/blog
 https://saidmurod.com/admin/users (ro'yxatdan o'tganlar, faqat ko'rish)
+https://saidmurod.com/admin/mistakes (tashrif buyuruvchilar ko'rsatgan xatolar)
 
 CV va akkaunt sahifalari (har biri uz, en, ru tilida)
 https://saidmurod.com/:locale/cv (so'rov formasi; `?access=<kalit>` bilan CV ochiladi. PDF `/admin/cv` da yuklanadi, ruxsat `/admin/messages` da beriladi)

@@ -200,6 +200,19 @@ export const contactMessages = sqliteTable("contact_messages", {
   createdAt: createdTimestamp("created_at"),
 });
 
+// Mistakes that visitors point out on the page (Ctrl+Enter or the footer link).
+// Separate from contact_messages: there is no sender to reply to.
+export const mistakeReports = sqliteTable("mistake_reports", {
+  id: id(),
+  pagePath: text("page_path").notNull(),
+  quote: text("quote"),
+  // Text around the quote: a single word can occur many times on a page.
+  context: text("context"),
+  comment: text("comment"),
+  resolvedAt: timestamp("resolved_at"),
+  createdAt: createdTimestamp("created_at"),
+});
+
 // Links to the CV that the owner sent in answer to a request; at most one per
 // message. Hashed like the other emailed keys. `devices` holds the hashed cookies
 // of the browsers that opened the link (services/cvLink.service.ts).

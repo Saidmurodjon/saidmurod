@@ -153,6 +153,20 @@
     "description": "There is no page at this address, or it has moved.",
     "cta": "Back to homepage"
   },
+  "mistake": {
+    "question": "Found a mistake?",
+    "action": "Report it",
+    "hint": "or select the text and press {keys}.",
+    "title": "Report a mistake",
+    "comment": "Where is the mistake and what is wrong?",
+    "commentOptional": "Comment (optional)",
+    "submit": "Send",
+    "cancel": "Cancel",
+    "close": "Close",
+    "success": "Thank you! Your report was sent and I will look into it.",
+    "error": "The report was not sent. Check your connection and try again.",
+    "limited": "Too many reports were sent within an hour. Please try again later."
+  },
   "blog": {
     "title": "Blog",
     "lede": "Notes on energy, technology and personal growth.",
@@ -307,17 +321,18 @@
   "privacy": {
     "link": "Privacy policy",
     "title": "Privacy policy",
-    "updated": "Last updated: 23 December 2026",
+    "updated": "Last updated: 24 December 2026",
     "intro": "This page explains what saidmurod.com stores, why it is needed and how to delete it. You can read the site without an account.",
     "stored": {
       "title": "What is stored",
-      "text": "If you create an account or write through the contact form, the following is stored:",
+      "text": "If you create an account or use a form on the site, the following is stored:",
       "profile": "Your name, email address and the link to your profile picture, if Google or GitHub provides one.",
       "password": "If you register with a password, a hash of it, not the password itself.",
       "provider": "The ID of your Google or GitHub account, used to recognise you next time.",
       "telegram": "If you sign in with Telegram, your Telegram ID and the name you use there. The device, browser and approximate place (city, country) are also kept temporarily so that you can recognise the request in the bot.",
       "session": "Your sign-in session, which lasts 30 days. The IP address and the email entered are also kept temporarily to limit repeated attempts.",
-      "contact": "The name, email and message sent through the contact or CV request form."
+      "contact": "The name, email and message sent through the contact or CV request form.",
+      "mistake": "If you report a mistake: the selected text, the text around it, your comment and the page address. Your name and email are not requested."
     },
     "why": {
       "title": "Why it is needed",

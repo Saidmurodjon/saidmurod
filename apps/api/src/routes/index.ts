@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { portfolioRoutes } from "./portfolio.routes";
 import { professionsRoutes } from "./professions.routes";
 import { contactRoutes } from "./contact.routes";
+import { mistakesRoutes } from "./mistakes.routes";
 import { publicationsRoutes } from "./publications.routes";
 import { researchProfileRoutes } from "./researchProfile.routes";
 import { researchProfileLinksRoutes } from "./researchProfileLinks.routes";
@@ -17,6 +18,7 @@ export const routes = new Hono()
   .route("/portfolio", portfolioRoutes)
   .route("/professions", professionsRoutes)
   .route("/contact", contactRoutes)
+  .route("/mistakes", mistakesRoutes)
   .route("/publications", publicationsRoutes)
   .route("/research-profile", researchProfileRoutes)
   .route("/research-links", researchProfileLinksRoutes)
