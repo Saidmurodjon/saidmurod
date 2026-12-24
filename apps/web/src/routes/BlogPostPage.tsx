@@ -16,6 +16,8 @@ import { NotFound } from "./NotFound";
 import "../styles/reader.css";
 
 const RELATED_COUNT = 3;
+// Bir mavzudagilar ro'yxat pastida ham bo'lishi mumkin, shuning uchun ko'proq olinadi.
+const RELATED_POOL = 50;
 
 // Telefonda tizimning ulashish oynasi, u yo'q joyda havolani nusxalash.
 function ShareButton({ title }: { title: string }) {
@@ -54,8 +56,12 @@ function ShareButton({ title }: { title: string }) {
 function Article({ post }: { post: BlogPost }) {
   const { t, locale } = useLocale();
   const html = useMemo(() => sanitizeContent(post.content), [post.content]);
-  const { posts } = useBlogPosts(RELATED_COUNT + 1);
-  const related = (posts ?? []).filter((p) => p.slug !== post.slug).slice(0, RELATED_COUNT);
+  const { posts } = useBlogPosts(RELATED_POOL);
+  const others = (posts ?? []).filter((p) => p.slug !== post.slug);
+  const sameTopic = hasCategory(post.category) ? others.filter((p) => p.category === post.category) : [];
+  // Mavzuda bittagina yozuv bo'lsa bo'lim bo'm-bo'sh ko'rinadi, unda boshqalari bilan to'ldiriladi.
+  const isTopical = sameTopic.length >= 2;
+  const related = (isTopical ? sameTopic : [...new Set([...sameTopic, ...others])]).slice(0, RELATED_COUNT);
 
   return (
     <>
@@ -99,7 +105,7 @@ function Article({ post }: { post: BlogPost }) {
       </article>
       {related.length > 0 && (
         <section className="mt-8 border-t border-line-soft pt-6">
-          <h2 className="mb-4 text-lg font-medium text-ink">{t("blog.more")}</h2>
+          <h2 className="mb-4 text-lg font-medium text-ink">{t(isTopical ? "blog.sameTopic" : "blog.more")}</h2>
           <ul className="flex flex-col gap-3">
             {related.map((p) => (
               <li key={p.id}>

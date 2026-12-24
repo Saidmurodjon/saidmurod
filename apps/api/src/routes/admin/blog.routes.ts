@@ -16,6 +16,12 @@ import { httpUrl } from "../../utils/httpUrl";
 export const createBlogPostSchema = z.object({
   title: z.string().trim().min(1).max(200),
   content: z.string().min(1),
+  excerpt: z
+    .string()
+    .trim()
+    .max(200)
+    .optional()
+    .describe("Description for search results and link previews, best under 155 characters. Empty: taken from the start of the text."),
   coverImage: httpUrl.nullable().optional(),
   category: z.string().trim().min(1).max(60).nullable().optional(),
   status: z.enum(["draft", "published"]).default("draft"),

@@ -98,6 +98,8 @@ async function findFreeSlug(title: string, exceptId = 0) {
 export interface NewBlogPost {
   title: string;
   content: string;
+  /** Empty or missing: cut from the start of the text. */
+  excerpt?: string;
   coverImage?: string | null;
   category?: string | null;
   status?: "draft" | "published";
@@ -109,7 +111,7 @@ export async function createBlogPost(post: NewBlogPost) {
     .values({
       ...post,
       slug: await findFreeSlug(post.title),
-      excerpt: toExcerpt(post.content),
+      excerpt: post.excerpt || toExcerpt(post.content),
       publishedAt: post.status === "published" ? new Date() : null,
     })
     .returning();
@@ -117,6 +119,15 @@ export async function createBlogPost(post: NewBlogPost) {
 }
 
 export type BlogPostPatch = Partial<NewBlogPost>;
+
+// A description somebody wrote must survive edits to the text; one that was cut
+// from the text follows it. Undefined leaves the column alone.
+function nextExcerpt(existing: { content: string; excerpt: string }, patch: BlogPostPatch): string | undefined {
+  if (patch.excerpt) return patch.excerpt;
+  const wasAutomatic = existing.excerpt === toExcerpt(existing.content);
+  if (patch.excerpt === "" || (patch.content !== undefined && wasAutomatic)) return toExcerpt(patch.content ?? existing.content);
+  return undefined;
+}
 
 // The slug follows the title only until the first publish; after that it is
 // frozen, because there are no redirects and shared links must keep working.
@@ -130,7 +141,7 @@ export async function updateBlogPost(id: number, patch: BlogPostPatch) {
     .update(blogPosts)
     .set({
       ...patch,
-      ...(patch.content !== undefined ? { excerpt: toExcerpt(patch.content) } : {}),
+      excerpt: nextExcerpt(existing, patch),
       ...(isRetitledDraft ? { slug: await findFreeSlug(patch.title!, id) } : {}),
       ...(isFirstPublish ? { publishedAt: new Date() } : {}),
       updatedAt: new Date(),

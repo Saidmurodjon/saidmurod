@@ -134,6 +134,12 @@
 
 - `/admin/login` sahifasi olib tashlandi: admin ham umumiy `/{locale}/login` dan Google yoki admin paroli bilan kiradi va so'ragan bo'limiga qaytadi. Admin va tashrif buyuruvchi hisoblari bazada alohida qoladi.
 
+## 2026-12-24 — Blog qidiruvda ko'proq chiqishi uchun
+
+- Maqolaga qo'lda tavsif yozish mumkin (admin muharrirdagi "Tavsif" va Claude ulagichidagi `excerpt`). Qo'lda yozilgan tavsif matn o'zgarganda saqlanadi, bo'sh qoldirilsa avvalgidek matn boshidan olinadi. Yetti maqolaning tavsifi `0009_post_descriptions.sql` bilan yozildi.
+- Maqola ostida avval shu mavzudagi yozuvlar chiqadi. `/blog` ro'yxati JS ishlatmaydigan botlarga ham ko'rinadi.
+- `blog.saidmurod.com` yangi manzillarga 301 bilan yo'naltiriladi (eski blog repo'sida). 2026-12-22 dagi "301 qilinmaydi" qarori bekor qilindi.
+
 ## Push holati
 
 Barcha yuqoridagi commitlar `main` branch orqali `github.com/Saidmurodjon/saidmurod`ga push qilingan va **production'da jonli**: `https://saidmurod.com` (Cloudflare Pages) + `https://api.saidmurod.com` (Cloudflare Workers).

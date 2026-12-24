@@ -1,7 +1,7 @@
 # blog.saidmurod.com ni saidmurod.com/blog ga köçiriş rejasi
 
 Qaror (Saidmurod, 2026-12-22). Ikki sayt birlaşadi, blog `saidmurod.com/blog` da turadi.
-301 yönaltiriş qilinmaydi. Telegramdagi havolalar qölda yangi manzilga almaştiriladi.
+301 yönaltiriş qilinmaydi (**2026-12-24 da özgardi:** eski manzillar 301 bilan yangisiga ötadi, egasining roziligi bilan). Telegramdagi havolalar qölda yangi manzilga almaştiriladi.
 Postlar saidmurod.com bazasiga köçiriladi, blog ilovasi (`~/Desktop/blog`) keyin töxtatiladi.
 
 Saidmurod aytgan: birlaştiriş, `/blog` manzili, 301 yöqligi, Telegram havolalari qölda.

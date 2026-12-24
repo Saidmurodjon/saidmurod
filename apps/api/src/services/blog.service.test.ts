@@ -69,6 +69,16 @@ describe("blog.service", () => {
     });
   });
 
+  test("a written description survives text edits, an automatic one follows them", async () => {
+    const post = await createBlogPost({ title: "A", content: "<p>Eski matn</p>" });
+    expect((await updateBlogPost(post!.id, { content: "<p>Yangi matn</p>" }))!.excerpt).toBe("Yangi matn");
+
+    await updateBlogPost(post!.id, { excerpt: "Qo'lda yozilgan" });
+    expect((await updateBlogPost(post!.id, { content: "<p>Uchinchi</p>" }))!.excerpt).toBe("Qo'lda yozilgan");
+    expect((await updateBlogPost(post!.id, { title: "B" }))!.excerpt).toBe("Qo'lda yozilgan");
+    expect((await updateBlogPost(post!.id, { excerpt: "" }))!.excerpt).toBe("Uchinchi");
+  });
+
   test("updateBlogPost returns null when the id doesn't exist", async () => {
     expect(await updateBlogPost(999, { title: "x" })).toBeNull();
   });

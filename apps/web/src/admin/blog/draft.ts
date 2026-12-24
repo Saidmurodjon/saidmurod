@@ -3,6 +3,7 @@
 
 export interface PostFields {
   title: string;
+  excerpt: string;
   category: string;
   coverImage: string;
   content: string;

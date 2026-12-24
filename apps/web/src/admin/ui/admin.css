@@ -159,6 +159,7 @@ a.adm-kpi:hover { border-color: var(--line); }
 .adm-search .adm-input { padding-left: 32px; }
 .adm-input { width: 100%; height: var(--adm-ctl); padding: 0 10px; border: 1px solid var(--adm-field); border-radius: 8px; background: var(--adm-surface); color: var(--ink); font-size: 13px; }
 .adm-filters > select.adm-input { flex: 0 1 auto; width: auto; min-width: 150px; }
+.adm-input.ped-excerpt { height: auto; padding: 8px 10px; line-height: 1.45; font-weight: 400; resize: vertical; }
 .adm-input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px var(--adm-ring); }
 .adm-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; }
 .adm-tabs { display: flex; gap: 4px; margin-bottom: 12px; border-bottom: 1px solid var(--line-soft); overflow-x: auto; }

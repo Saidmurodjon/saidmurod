@@ -13,23 +13,25 @@ import { adminCategoryLabel, formatDayTime } from "./ui/format";
 
 const RichTextEditor = lazy(() => import("./blog/RichTextEditor"));
 
-const EMPTY: PostFields = { title: "", category: "", coverImage: "", content: "<p></p>" };
+const EMPTY: PostFields = { title: "", excerpt: "", category: "", coverImage: "", content: "<p></p>" };
 const AUTOSAVE_MS = 600;
 
 const toFields = (post: Post): PostFields => ({
   title: post.title,
+  excerpt: post.excerpt,
   category: post.category ?? "",
   coverImage: post.coverImage ?? "",
   content: post.content,
 });
 
 const isSame = (a: PostFields, b: PostFields) =>
-  a.title === b.title && a.category === b.category && a.coverImage === b.coverImage && a.content === b.content;
+  a.title === b.title && a.excerpt === b.excerpt && a.category === b.category && a.coverImage === b.coverImage && a.content === b.content;
 
 // Faqat o'zgargan maydonlar yuboriladi: sarlavha tahriri eski matnni qayta formatlab yubormasin.
 function changedFields(fields: PostFields, base: PostFields) {
   return {
     ...(fields.title !== base.title ? { title: fields.title.trim() } : {}),
+    ...(fields.excerpt !== base.excerpt ? { excerpt: fields.excerpt.trim() } : {}),
     ...(fields.category !== base.category ? { category: fields.category || null } : {}),
     ...(fields.coverImage !== base.coverImage ? { coverImage: fields.coverImage || null } : {}),
     ...(fields.content !== base.content ? { content: fields.content } : {}),
@@ -121,7 +123,8 @@ export function AdminBlogEditor() {
     const server = loaded ? toFields(loaded) : EMPTY;
     const stored = readDraft(key);
     // Bo'sh content = "matnga tegilmagan": serverdagi asl HTML olinadi (persist'ga qarang).
-    const draft = stored && { ...stored, content: stored.content || server.content };
+    // Tavsif maydoni chiqishidan oldingi zaxirada excerpt yo'q.
+    const draft = stored && { ...stored, excerpt: stored.excerpt ?? server.excerpt, content: stored.content || server.content };
     loadedId.current = key;
     setPost(loaded);
     setBase(server);
@@ -211,6 +214,7 @@ export function AdminBlogEditor() {
           : request<Post>("/api/admin/blog", "POST", {
               title: sent.title.trim(),
               content: sent.content,
+              excerpt: sent.excerpt.trim(),
               category: sent.category || null,
               coverImage: sent.coverImage || null,
               status: status ?? "draft",
@@ -219,8 +223,9 @@ export function AdminBlogEditor() {
       const key = String(saved.id);
       // So'rov ketayotganda yozishda davom etilgan bo'lsa, o'sha o'zgarishlar "saqlanmagan" bo'lib qoladi.
       const now = latest.current.fields ?? sent;
-      const stored: PostFields = { ...sent, title: saved.title };
-      const next = isSame(now, sent) ? stored : now;
+      // Tavsif bo'sh yoki avtomatik bo'lsa, uni server matndan oladi: forma ham o'shani ko'rsatsin.
+      const stored: PostFields = { ...sent, title: saved.title, excerpt: saved.excerpt };
+      const next = isSame(now, sent) ? stored : { ...now, excerpt: now.excerpt === sent.excerpt ? saved.excerpt : now.excerpt };
       if (loadedId.current) removeDraft(loadedId.current);
       latest.current = { fields: next, base: stored, dirty: !isSame(next, stored) };
       if (!post) {
@@ -279,8 +284,8 @@ export function AdminBlogEditor() {
             type="button"
             className="adm-btn primary"
             onClick={() => {
-              const { title, category, coverImage, content } = offer;
-              setFields({ title, category, coverImage, content });
+              const { title, excerpt, category, coverImage, content } = offer;
+              setFields({ title, excerpt, category, coverImage, content });
               setLossy(false);
               setOffer(null);
             }}
@@ -396,6 +401,17 @@ export function AdminBlogEditor() {
                   </option>
                 ))}
               </select>
+            </label>
+            <label className="adm-field">
+              Tavsif
+              <textarea
+                className="adm-input ped-excerpt"
+                rows={4}
+                maxLength={160}
+                value={fields.excerpt}
+                onChange={(e) => update({ excerpt: e.target.value.replace(/\n/g, " ") })}
+              />
+              <span className="adm-help font-normal">Google natijasida va havola ulashilganda chiqadi: {fields.excerpt.length}/160. Bo'sh qoldirilsa, matn boshidan olinadi.</span>
             </label>
             {post && (
               <div className="adm-field">
