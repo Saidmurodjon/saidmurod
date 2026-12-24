@@ -153,6 +153,11 @@
     "description": "There is no page at this address, or it has moved.",
     "cta": "Back to homepage"
   },
+  "crash": {
+    "title": "Something went wrong on this page",
+    "text": "Try reloading the page. If that does not help, write what you were doing.",
+    "reload": "Reload the page"
+  },
   "mistake": {
     "question": "Found a mistake?",
     "action": "Report it",

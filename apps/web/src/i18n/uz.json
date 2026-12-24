@@ -153,6 +153,11 @@
     "description": "Bunday sahifa yo'q yoki uning manzili o'zgargan.",
     "cta": "Bosh sahifaga qaytish"
   },
+  "crash": {
+    "title": "Sahifada xatolik yuz berdi",
+    "text": "Sahifani yangilab ko'ring. Yordam bermasa, nima qilganingizni yozib yuboring.",
+    "reload": "Sahifani yangilash"
+  },
   "mistake": {
     "question": "Xato topdingizmi?",
     "action": "Xabar bering",

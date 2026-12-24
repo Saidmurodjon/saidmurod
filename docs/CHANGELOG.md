@@ -127,6 +127,7 @@
 
 - Matnni belgilab Ctrl+Enter (Mac'da ⌘+Enter) yoki footer'dagi "Xabar bering" bosilsa, xabar oynasi ochiladi. Ism va email so'ralmaydi. Suzuvchi tugma ataylab yo'q (loyiha egasining qarori).
 - Xabarlar `mistake_reports` jadvaliga (`0008_mistake_reports.sql`) yoziladi va `/admin/mistakes` da ko'rinadi.
+- Sahifa chizilishida xato chiqsa, oq ekran o'rniga xabar va "Sahifani yangilash" tugmasi chiqadi (`ErrorBoundary`).
 
 ## Push holati
 
