@@ -59,7 +59,10 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-5 flex flex-wrap sm:mt-9 items-center justify-between gap-x-6 gap-y-1 border-t border-line-soft pt-3 text-xs text-muted">
-          <p>{t("footer.copyright")}</p>
+          <div className="leading-relaxed">
+            <p>{t("footer.copyright")}</p>
+            <p>{t("footer.reuse")}</p>
+          </div>
           <ReportMistake />
           <Link to={`/${linkLocale}/privacy`} className="inline-flex min-h-11 items-center hover:text-accent">
             {t("privacy.link")}
