@@ -1,8 +1,10 @@
 // /:locale/login — Google, GitHub, Telegram yoki email va parol bilan kirish,
-// ro'yxatdan o'tish va parolni tiklash so'rovi (bitta kartada).
+// ro'yxatdan o'tish va parolni tiklash so'rovi (bitta kartada). Admin panel ham shu
+// sahifadan ochiladi (?next=/admin/...): unda faqat panelni ocha oladigan usullar chiqadi.
 import { useState } from "react";
 import type { AuthUser } from "@saidmurod/shared";
-import { Navigate, useLocation, useSearchParams } from "react-router-dom";
+import { Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { adminLogin } from "../admin/useAdminAuth";
 import { AuthLayout } from "../components/auth/AuthLayout";
 import { AuthTabs, type AuthTab } from "../components/auth/AuthTabs";
 import { ForgotForm } from "../components/auth/ForgotForm";
@@ -26,7 +28,7 @@ interface PageNotice {
 
 // API qaytargan ?status= / ?error= qiymatlari. Ro'yxatda yo'q qiymat matnga
 // chiqmaydi, havola orqali begona matn ko'rsatib bo'lmasin.
-const REDIRECT_ERRORS = ["state", "google", "github", "blocked", "verify", "not_configured"];
+const REDIRECT_ERRORS = ["state", "google", "github", "blocked", "verify", "not_configured", "not_admin"];
 
 function readNotice(params: URLSearchParams, wasDeleted: boolean): PageNotice | null {
   if (wasDeleted) return { tone: "success", key: "account.deleted" };
@@ -38,8 +40,9 @@ function readNotice(params: URLSearchParams, wasDeleted: boolean): PageNotice | 
 
 export function LoginPage() {
   const { t, locale } = useLocale();
-  const { status, user, likelySignedIn, acceptUser } = useAuth();
-  const { providers, settled } = useAuthProviders();
+  const { status, user, likelySignedIn, acceptUser, login } = useAuth();
+  const { providers: allProviders, settled } = useAuthProviders();
+  const navigate = useNavigate();
   const [params] = useSearchParams();
   const location = useLocation();
   const [view, setView] = useState<AuthTab | "forgot">("signin");
@@ -52,7 +55,12 @@ export function LoginPage() {
   useScrollTop();
 
   const next = requestedNext ?? `/${locale}/account`;
-  if (user) {
+  const isAdminLogin = /^\/admin(\/|$)/.test(next);
+  // Serverda admin huquqini faqat Google hisobi yoki admin paroli beradi.
+  const providers = isAdminLogin ? { ...allProviders, github: false, telegram: null } : allProviders;
+
+  // Oddiy hisob panelni ochmaydi: uni panelga yuborsak, panel yana shu yerga qaytarib aylanib qolardi.
+  if (user && !isAdminLogin) {
     // Xatdagi havola kirgan odamni ham shu yerga keltiradi: natijasi hisob sahifasida ko'rinsin.
     if (notice) return <Navigate to={`/${locale}/account`} replace state={{ notice }} />;
     return <Navigate to={next} replace />;
@@ -60,7 +68,12 @@ export function LoginPage() {
 
   const hasProvider = providers.google || providers.github || providers.telegram !== null;
   // Oldin kirgan odamga /me javobigacha forma ko'rsatilmaydi: u baribir yo'naltiriladi.
-  const ready = settled && !(status === "loading" && likelySignedIn);
+  const ready = settled && (isAdminLogin || !(status === "loading" && likelySignedIn));
+
+  async function signInAsAdmin(input: { email: string; password: string }) {
+    await adminLogin(input);
+    navigate(next, { replace: true });
+  }
 
   function changeView(nextView: AuthTab | "forgot") {
     setNotice(null);
@@ -81,7 +94,7 @@ export function LoginPage() {
       ) : (
         <div className="auth-rise">
           <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("auth.title")}</h1>
-          <p className="mb-4 mt-1.5 text-sm leading-relaxed text-muted sm:mb-5 sm:mt-2 sm:text-base">{t(hasProvider ? "auth.lead" : "auth.leadEmail")}</p>
+          <p className="mb-4 mt-1.5 text-sm leading-relaxed text-muted sm:mb-5 sm:mt-2 sm:text-base">{t(isAdminLogin ? "auth.leadAdmin" : hasProvider ? "auth.lead" : "auth.leadEmail")}</p>
           {notice && (
             <div className="mb-4">
               <Notice tone={notice.tone}>{t(notice.key)}</Notice>
@@ -95,19 +108,25 @@ export function LoginPage() {
               </p>
             </div>
           )}
-          <AuthTabs value={view} onChange={changeView} />
-          <div id="auth-tabpanel" role="tabpanel" aria-labelledby={`auth-tab-${view}`}>
-            {view === "signin" ? (
-              <>
-                <SignInForm email={email} onEmailChange={setEmail} onSubmit={() => setNotice(null)} />
-                <button type="button" onClick={() => changeView("forgot")} className={`${textButton} mt-2`}>
-                  {t("auth.forgotLink")}
-                </button>
-              </>
-            ) : (
-              <RegisterForm email={email} onEmailChange={setEmail} onSubmit={() => setNotice(null)} />
-            )}
-          </div>
+          {isAdminLogin ? (
+            <SignInForm email={email} onEmailChange={setEmail} onSubmit={() => setNotice(null)} login={signInAsAdmin} />
+          ) : (
+            <>
+              <AuthTabs value={view} onChange={changeView} />
+              <div id="auth-tabpanel" role="tabpanel" aria-labelledby={`auth-tab-${view}`}>
+                {view === "signin" ? (
+                  <>
+                    <SignInForm email={email} onEmailChange={setEmail} onSubmit={() => setNotice(null)} login={login} />
+                    <button type="button" onClick={() => changeView("forgot")} className={`${textButton} mt-2`}>
+                      {t("auth.forgotLink")}
+                    </button>
+                  </>
+                ) : (
+                  <RegisterForm email={email} onEmailChange={setEmail} onSubmit={() => setNotice(null)} />
+                )}
+              </div>
+            </>
+          )}
           <p className="mt-2 text-xs leading-relaxed text-muted sm:mt-4 sm:text-sm">
             <PrivacyText textKey="auth.privacyNote" />
           </p>

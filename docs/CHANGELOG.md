@@ -130,6 +130,10 @@
 - Sahifa chizilishida xato chiqsa, oq ekran o'rniga xabar va "Sahifani yangilash" tugmasi chiqadi (`ErrorBoundary`).
 - Footer'ga sayt ma'lumotlaridan foydalanganda saidmurod.com ga havola berish sharti yozildi.
 
+## 2026-12-24 — Bitta kirish sahifasi
+
+- `/admin/login` sahifasi olib tashlandi: admin ham umumiy `/{locale}/login` dan Google yoki admin paroli bilan kiradi va so'ragan bo'limiga qaytadi. Admin va tashrif buyuruvchi hisoblari bazada alohida qoladi.
+
 ## Push holati
 
 Barcha yuqoridagi commitlar `main` branch orqali `github.com/Saidmurodjon/saidmurod`ga push qilingan va **production'da jonli**: `https://saidmurod.com` (Cloudflare Pages) + `https://api.saidmurod.com` (Cloudflare Workers).

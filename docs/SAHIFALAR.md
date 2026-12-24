@@ -154,7 +154,7 @@ Foydalanuvchi qarori bilan qo'shildi: barcha portfolio yozuvlari DB'da saqlanadi
 
 | Bo'lim | Mazmuni |
 |---|---|
-| Kirish (`/admin/login`) | Faqat sayt egasi uchun autentifikatsiya (parol/token) |
+| Kirish | Umumiy `/{locale}/login` sahifasi: Google (admin hisobi) yoki admin paroli |
 | Portfolio boshqaruvi (`/admin/portfolio`) | Har bir loyiha yozuvi uchun: ko'rsatish/yashirish (`published`/`draft`), tavsifni tahrirlash, rasm yuklash, tartibni o'zgartirish |
 | Nashrlar boshqaruvi (ixtiyoriy) | Ilmiy nashrlar ro'yxatini qo'lda tahrirlash (Scholar/Scopus qo'lda sinxronlanmagani uchun) |
 | Aloqa formasi xabarlari (`/admin/messages`) | Kelgan xabarlar ro'yxati + **javob yozish** (Resend orqali yuboriladi, "Replied" belgisi bilan) |

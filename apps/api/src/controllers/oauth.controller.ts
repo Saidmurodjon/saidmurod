@@ -35,7 +35,12 @@ function getClient(provider: OAuthProvider): OAuthClient | null {
   return { clientId, clientSecret, redirectUri: `${env.apiBaseUrl}/api/auth/${provider}/callback` };
 }
 
-const loginErrorUrl = (locale: AuthLocale, error: string) => `${env.webBaseUrl}/${locale}/login?error=${error}`;
+// The sign-in page also opens the admin panel (?next=/admin/...). That target is
+// kept, so that after a failure the page still offers the admin sign-in.
+function loginErrorUrl(locale: AuthLocale, error: string, next = ""): string {
+  const query = new URLSearchParams({ error, ...(next.startsWith("/admin") ? { next } : {}) });
+  return `${env.webBaseUrl}/${locale}/login?${query}`;
+}
 
 function readFlowCookie(c: Context, provider: OAuthProvider) {
   try {
@@ -80,18 +85,18 @@ export function finishOAuth(provider: OAuthProvider) {
     // Without the cookie the language is unknown too; English is the site's default.
     if (!flow || flow.state !== state) return c.redirect(loginErrorUrl(flow?.locale ?? "en", "state"));
     const client = getClient(provider);
-    if (!client) return c.redirect(loginErrorUrl(flow.locale, "not_configured"));
+    if (!client) return c.redirect(loginErrorUrl(flow.locale, "not_configured", flow.next));
     // No code means the visitor pressed "cancel" at the provider.
-    if (!code) return c.redirect(loginErrorUrl(flow.locale, provider));
+    if (!code) return c.redirect(loginErrorUrl(flow.locale, provider, flow.next));
 
     const profile =
       provider === "google"
         ? await fetchGoogleProfile(code, flow.verifier, client)
         : await fetchGithubProfile(code, client);
-    if (!profile) return c.redirect(loginErrorUrl(flow.locale, provider));
+    if (!profile) return c.redirect(loginErrorUrl(flow.locale, provider, flow.next));
 
     const result = await loginWithExternalAccount({ provider, ...profile });
-    if (result.blocked) return c.redirect(loginErrorUrl(flow.locale, "blocked"));
+    if (result.blocked) return c.redirect(loginErrorUrl(flow.locale, "blocked", flow.next));
     await startUserSession(c, result.userId);
 
     const isAdmin = isAdminGoogleEmail(provider, profile.email, env.adminGoogleEmail);
@@ -100,7 +105,7 @@ export function finishOAuth(provider: OAuthProvider) {
       await startAdminSession(c, 0, profile.email);
       // Signing in from the public page would otherwise leave the owner on the visitor's account page.
       if (flow.next === `/${flow.locale}/account`) return c.redirect(`${env.webBaseUrl}/admin/dashboard`);
-    } else if (flow.next.startsWith("/admin")) return c.redirect(`${env.webBaseUrl}/admin/login?error=not_admin`);
+    } else if (flow.next.startsWith("/admin")) return c.redirect(loginErrorUrl(flow.locale, "not_admin", flow.next));
 
     // Checked again although the cookie is ours: cookies can be edited.
     return c.redirect(env.webBaseUrl + safeNext(flow.next, `/${flow.locale}/account`));

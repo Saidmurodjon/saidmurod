@@ -37,7 +37,6 @@ saidmurod/
 │   │   │   │   ├── ResearchPage.tsx            # /api/research-profile, /api/research-links, /api/education-stages, /api/publications (barchasi DB'dan, statik fallback bilan)
 │   │   │   │   └── ContactPage.tsx             # Ishlaydigan forma (→ /api/contact) + statik email/telefon/ijtimoiy kartalar (qasddan DB'dan emas — pastga qarang)
 │   │   │   ├── admin/                        # Himoyalangan, i18n'siz, public nav'da yo'q
-│   │   │   │   ├── AdminLogin.tsx              # /admin/login
 │   │   │   │   ├── AdminLayout.tsx             # useAdminAuth orqali himoya + Portfolio/Messages nav
 │   │   │   │   ├── AdminPortfolio.tsx          # /admin/portfolio — to'liq tahrirlash + publish/draft
 │   │   │   │   ├── AdminProfessions.tsx        # /admin/professions — to'liq CRUD (ro'yxat kartasi + batafsil sahifa matni)
@@ -147,7 +146,7 @@ Qoida: **route → controller → service → db** (backend), **sahifa → hook 
 | `/blog` | Blog ro'yxati: kategoriya filtri, qidiruv (tilsiz, o'zbekcha) | ✅ |
 | `/blog/:slug` | Bitta post | ✅ |
 | `/admin/blog` | Postlar: ro'yxat, muharrir, qoralama/chiqarish, muqova | ✅ |
-| `/admin/login` | Admin kirish | ✅ |
+| `/admin/login` | Eski manzil: umumiy `/{locale}/login?next=/admin/...` sahifasiga o'tkazadi | ✅ |
 | `/admin/portfolio` | Portfolio: publish/draft + to'liq tahrirlash formasi | ✅ |
 | `/admin/professions` | Professions: publish/draft + to'liq tahrirlash (ro'yxat kartasi va batafsil sahifa matni) | ✅ |
 | `/admin/research` | Research: profil formasi + profil havolalari/ta'lim bosqichlari/nashrlar uchun publish/draft CRUD | ✅ |
@@ -194,7 +193,7 @@ Migratsiyalar: `apps/api/drizzle/0000_init_d1.sql` — 2026-09-27da Neon (Postgr
 1. `POST /api/admin/auth/login` — email+parol, `verifyPassword` (PBKDF2-SHA256) bilan tekshiradi, `rateLimit` (15 daqiqada 10 urinish) ostida.
 2. To'g'ri bo'lsa `hono/jwt` bilan imzolangan token (`HS256`, 7 kun) **httpOnly, SameSite=Lax cookie**ga yoziladi (`saidmurod_admin_session`).
 3. `requireAdminAuth` middleware — barcha `/api/admin/*` (portfolio, contact) so'rovlarida cookie'dagi JWT'ni tekshiradi.
-4. Frontend: `useAdminAuth` hook `/api/admin/auth/me`ni chaqiradi (`credentials:"include"`); `AdminLayout` sessiya yo'q bo'lsa `/admin/login`ga yo'naltiradi.
+4. Frontend: `useAdminAuth` hook `/api/admin/auth/me`ni chaqiradi (`credentials:"include"`); `AdminLayout` sessiya yo'q bo'lsa umumiy `/{locale}/login?next=/admin/...` sahifasiga yo'naltiradi.
 5. `POST /api/admin/auth/logout` — cookie'ni o'chiradi.
 
 **CORS eslatma**: `localhost:5173` ↔ `localhost:8787` turli origin, lekin bitta "site" (localhost) — shuning uchun `SameSite=Lax` cookie fetch so'rovlarida ham ishlaydi. Productionda API shu sababli `api.saidmurod.com`da (`wrangler.toml` → `routes`); `workers.dev` manzilida cookie yuborilmaydi.

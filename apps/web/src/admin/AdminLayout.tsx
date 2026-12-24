@@ -19,6 +19,7 @@ import {
   Sun,
   Users,
 } from "lucide-react";
+import { preferredLocale } from "../i18n/LocaleContext";
 import { useTheme } from "../theme/ThemeContext";
 import { TopActionsSlot } from "./ui/AdminTopActions";
 import { useAdminAuth } from "./useAdminAuth";
@@ -78,7 +79,7 @@ export function AdminLayout({ children, wide = false }: { children: ReactNode; w
   }, [open]);
 
   if (loading) return null;
-  if (!email) return <Navigate to="/admin/login" replace />;
+  if (!email) return <Navigate to={`/${preferredLocale()}/login?${new URLSearchParams({ next: pathname })}`} replace />;
 
   const themeLabel = theme === "dark" ? "Kunduzgi rejim" : "Tungi rejim";
 

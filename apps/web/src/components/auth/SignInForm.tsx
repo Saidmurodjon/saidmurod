@@ -1,7 +1,6 @@
 // Email va parol bilan kirish formasi.
 import { useState, type FormEvent } from "react";
 import { Lock, Mail } from "lucide-react";
-import { useAuth } from "../../hooks/useAuth";
 import { useLocale } from "../../i18n/LocaleContext";
 import { toAuthErrorCode, type AuthErrorCode } from "./authApi";
 import { Notice } from "./Notice";
@@ -13,13 +12,15 @@ export function SignInForm({
   email,
   onEmailChange,
   onSubmit,
+  login,
 }: {
   email: string;
   onEmailChange: (email: string) => void;
   onSubmit: () => void;
+  /** Tashrif buyuruvchi yoki admin sifatida kirish: qaysi biri ekanini sahifa hal qiladi. */
+  login: (input: { email: string; password: string }) => Promise<void>;
 }) {
   const { t } = useLocale();
-  const { login } = useAuth();
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
   const [failure, setFailure] = useState<AuthErrorCode | null>(null);

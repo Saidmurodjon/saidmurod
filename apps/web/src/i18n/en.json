@@ -224,6 +224,7 @@
     "title": "Sign in",
     "lead": "Use one of the services below, or your email and password.",
     "leadEmail": "Use your email and password.",
+    "leadAdmin": "Sign in to the admin panel with Google or the admin password.",
     "signin": "Sign in",
     "register": "Create account",
     "google": "Continue with Google",
@@ -295,7 +296,8 @@
       "github": "GitHub did not confirm the sign-in. Try again or choose another method.",
       "blocked": "This account is blocked. If you have questions, write to info@saidmurod.com.",
       "not_configured": "This sign-in method is not available right now. Choose another one.",
-      "verify": "The confirmation link has expired or was already used."
+      "verify": "The confirmation link has expired or was already used.",
+      "not_admin": "This Google account is not an admin. Choose another one or use the admin password."
     }
   },
   "account": {

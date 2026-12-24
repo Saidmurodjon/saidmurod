@@ -224,6 +224,7 @@
     "title": "Kirish",
     "lead": "Quyidagi xizmatlardan biri yoki email va parol bilan kiring.",
     "leadEmail": "Email va parolingiz bilan kiring.",
+    "leadAdmin": "Boshqaruv paneliga Google yoki admin paroli bilan kiring.",
     "signin": "Kirish",
     "register": "Ro'yxatdan o'tish",
     "google": "Google bilan davom etish",
@@ -295,7 +296,8 @@
       "github": "GitHub kirishni tasdiqlamadi. Qaytadan urinib ko'ring yoki boshqa usulni tanlang.",
       "blocked": "Bu hisob bloklangan. Savol bo'lsa, info@saidmurod.com manziliga yozing.",
       "not_configured": "Bu kirish usuli hozir yoqilmagan. Boshqasini tanlang.",
-      "verify": "Tasdiqlash havolasi eskirgan yoki allaqachon ishlatilgan."
+      "verify": "Tasdiqlash havolasi eskirgan yoki allaqachon ishlatilgan.",
+      "not_admin": "Bu Google hisobi admin emas. Boshqa hisobni tanlang yoki admin paroli bilan kiring."
     }
   },
   "account": {

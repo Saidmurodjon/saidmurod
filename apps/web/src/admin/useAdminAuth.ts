@@ -1,9 +1,23 @@
 import { useCallback, useEffect, useState } from "react";
+import { AuthError } from "../components/auth/authApi";
 import { API_BASE_URL } from "../config";
 
 interface AdminAuthState {
   email: string | null;
   loading: boolean;
+}
+
+/** Admin paroli bilan kirish. Xatolar tashrif buyuruvchi formasidagi kodlarga o'giriladi: forma bitta. */
+export async function adminLogin(input: { email: string; password: string }): Promise<void> {
+  const res = await fetch(`${API_BASE_URL}/api/admin/auth/login`, {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  }).catch(() => {
+    throw new AuthError("network");
+  });
+  if (!res.ok) throw new AuthError(res.status === 401 ? "bad_credentials" : res.status === 429 ? "too_many" : "server");
 }
 
 export function useAdminAuth() {

@@ -20,7 +20,6 @@ import { NotFound } from "./routes/NotFound";
 import { BlogPage } from "./routes/BlogPage";
 import { BlogPostPage } from "./routes/BlogPostPage";
 import { BlogLayout } from "./components/blog/BlogLayout";
-import { AdminLogin } from "./admin/AdminLogin";
 import { AdminLayout } from "./admin/AdminLayout";
 import { AdminDashboard } from "./admin/AdminDashboard";
 import { AdminPortfolio } from "./admin/AdminPortfolio";
@@ -90,7 +89,8 @@ export default function App() {
                     like "/2024/05/post-slug") — without this they render blank. */}
                 <Route path="*" element={<NotFound />} />
 
-                <Route path="/admin/login" element={<AdminLogin />} />
+                {/* Eski xatcho'plar uchun: kirmagan odamni AdminLayout umumiy kirish sahifasiga yuboradi. */}
+                <Route path="/admin/login" element={<Navigate to="/admin/dashboard" replace />} />
                 <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
                 <Route
                   path="/admin/dashboard"
