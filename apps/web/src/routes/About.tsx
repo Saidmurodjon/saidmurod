@@ -34,7 +34,6 @@ export function About() {
       <div className="mx-auto max-w-[860px] px-5 py-9 sm:px-8 sm:py-20">
         <p className="text-[0.85rem] font-medium text-muted">{t("about.role")}</p>
         <h1 className="mt-3 text-4xl font-medium tracking-tight text-ink sm:text-5xl">{t("about.title")}</h1>
-        <p className="prose-justify mt-3 text-sm text-muted">{t("about.fullName")}</p>
         <p className="mt-4 prose-justify max-w-2xl text-base sm:mt-6 sm:text-lg leading-relaxed text-muted">{t("about.bio")}</p>
         {/* Bosh sahifadagi ikkinchi darajali tugma ko'rinishi: bu sahifada asosiy narsa matn, CV emas. */}
         <div className="mb-8 mt-5 sm:mb-10 sm:mt-6">
